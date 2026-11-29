@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">Не удалось сохранить</string>
   <string name="common_error_unknown">Неизвестная ошибка</string>
   <string name="common_export">Экспорт</string>
+  <string name="common_filter">Фильтр</string>
   <string name="common_import">Импорт</string>
   <string name="common_install">Установить</string>
   <string name="common_move">Переместить</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">Удалить %1$s из чата</string>
   <string name="setting_files_page_delete_failed_toast">Не удалось удалить</string>
   <string name="setting_files_page_deleted_toast">Удалено</string>
+  <string name="setting_files_page_filter_document">Документы</string>
+  <string name="setting_files_page_filter_image">Изображения</string>
+  <string name="setting_files_page_filter_other">Другое</string>
   <string name="setting_files_page_folder_unused">Неиспользуемые вложения</string>
-  <string name="setting_files_page_folder_upload">Загрузить</string>
+  <string name="setting_files_page_folder_used">Используемые вложения</string>
   <string name="setting_files_page_no_files">Нет файлов</string>
   <string name="setting_files_page_open_reference">Перейти к сообщению со вложением</string>
   <string name="setting_files_page_rebuild_index">Пересоздать индекс вложений чата</string>
+  <string name="setting_files_page_search_placeholder">Поиск вложений...</string>
   <string name="setting_files_page_sort">Сортировка</string>
   <string name="setting_files_page_sort_latest_reference">Сначала новые ссылки</string>
   <string name="setting_files_page_sort_oldest_reference">Сначала старые ссылки</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">Инструмент</string>
   <string name="log_page_empty">Нет журналов запросов</string>
   <string name="log_page_enable_markdown_rendering">Рендеринг Markdown</string>
-  <string name="log_page_filter">Фильтр</string>
   <string name="log_page_filter_llm_only">Только LLM-вызовы</string>
   <string name="log_page_filter_non_llm_only">Не-LLM вызовы</string>
   <string name="log_page_intercept_desc">Показывать диалог подтверждения перед отправкой сетевых запросов</string>

@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">Save failed</string>
   <string name="common_error_unknown">Unknown error</string>
   <string name="common_export">Export</string>
+  <string name="common_filter">Filter</string>
   <string name="common_import">Import</string>
   <string name="common_install">Install</string>
   <string name="common_move">Move</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">Delete chat %1$s</string>
   <string name="setting_files_page_delete_failed_toast">Delete Failed</string>
   <string name="setting_files_page_deleted_toast">Deleted</string>
+  <string name="setting_files_page_filter_document">Documents</string>
+  <string name="setting_files_page_filter_image">Images</string>
+  <string name="setting_files_page_filter_other">Other</string>
   <string name="setting_files_page_folder_unused">Unused Attachments</string>
-  <string name="setting_files_page_folder_upload">Upload</string>
+  <string name="setting_files_page_folder_used">Used Attachments</string>
   <string name="setting_files_page_no_files">No Files</string>
   <string name="setting_files_page_open_reference">Go to referenced message</string>
   <string name="setting_files_page_rebuild_index">Rebuild Chat Attachment Index</string>
+  <string name="setting_files_page_search_placeholder">Search attachments...</string>
   <string name="setting_files_page_sort">Sort</string>
   <string name="setting_files_page_sort_latest_reference">Latest reference first</string>
   <string name="setting_files_page_sort_oldest_reference">Oldest reference first</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">Tool</string>
   <string name="log_page_empty">No request logs</string>
   <string name="log_page_enable_markdown_rendering">Markdown Rendering</string>
-  <string name="log_page_filter">Filter</string>
   <string name="log_page_filter_llm_only">LLM calls only</string>
   <string name="log_page_filter_non_llm_only">Non-LLM calls</string>
   <string name="log_page_intercept_desc">Show a confirmation dialog before sending network requests</string>

@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">保存失败</string>
   <string name="common_error_unknown">未知错误</string>
   <string name="common_export">导出</string>
+  <string name="common_filter">筛选</string>
   <string name="common_import">导入</string>
   <string name="common_install">安装</string>
   <string name="common_move">移动</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">删除聊天%1$s</string>
   <string name="setting_files_page_delete_failed_toast">删除失败</string>
   <string name="setting_files_page_deleted_toast">已删除</string>
+  <string name="setting_files_page_filter_document">文档</string>
+  <string name="setting_files_page_filter_image">图片</string>
+  <string name="setting_files_page_filter_other">其它</string>
   <string name="setting_files_page_folder_unused">未使用的附件</string>
-  <string name="setting_files_page_folder_upload">上传</string>
+  <string name="setting_files_page_folder_used">已使用的附件</string>
   <string name="setting_files_page_no_files">无文件</string>
   <string name="setting_files_page_open_reference">跳转到引用消息</string>
   <string name="setting_files_page_rebuild_index">重建聊天附件索引</string>
+  <string name="setting_files_page_search_placeholder">搜索附件...</string>
   <string name="setting_files_page_sort">排序</string>
   <string name="setting_files_page_sort_latest_reference">按最新的引用排序</string>
   <string name="setting_files_page_sort_oldest_reference">按最旧的引用排序</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">工具</string>
   <string name="log_page_empty">暂无请求记录</string>
   <string name="log_page_enable_markdown_rendering">Markdown 渲染</string>
-  <string name="log_page_filter">筛选</string>
   <string name="log_page_filter_llm_only">仅 LLM 调用</string>
   <string name="log_page_filter_non_llm_only">非 LLM 调用</string>
   <string name="log_page_intercept_desc">在发送网络请求前弹出确认弹窗</string>

@@ -10,8 +10,10 @@ import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.File01
 import me.rerere.hugeicons.stroke.FileAudio
 import me.rerere.hugeicons.stroke.FileVideo
+import me.rerere.hugeicons.stroke.Filter
 import me.rerere.hugeicons.stroke.FolderOpen
 import me.rerere.hugeicons.stroke.Refresh01
+import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Share04
 import me.rerere.hugeicons.stroke.Sorting01
 import androidx.compose.foundation.layout.Arrangement
@@ -46,17 +48,20 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBarDefaults
@@ -72,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalContext
@@ -97,7 +103,6 @@ import me.rerere.rikkahub.data.db.entity.FileUsageType
 import me.rerere.rikkahub.data.db.fts.MessagePreviewKey
 import me.rerere.rikkahub.data.db.fts.MessageSearchResult
 import me.rerere.rikkahub.data.files.CasAttachment
-import me.rerere.rikkahub.data.files.FileFolders
 import me.rerere.rikkahub.data.files.FilesManager
 import me.rerere.rikkahub.data.files.attachmentShaFromUrl
 import me.rerere.rikkahub.data.model.Avatar
@@ -124,9 +129,22 @@ import org.koin.compose.koinInject
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.uuid.Uuid
+import me.rerere.rikkahub.ui.components.ui.SearchFieldShape
 import me.rerere.rikkahub.ui.components.ui.bottomSheetMaxHeight
 
-private const val UNUSED_ATTACHMENTS = "unused_attachments"
+/** 「存储管理」页的分组标识, 只用于页面内的分组切换, 与磁盘上的目录名无关。 */
+private const val USED = "used_attachments"
+
+/** 没有被任何消息或设置引用的附件分组, 仅在存在这类内容时出现。 */
+private const val UNUSED = "unused_attachments"
+
+/** 可以被解析成文字的文档 MIME（与 `DocumentAsPromptTransformer` 解析的格式一致）。 */
+private val PARSEABLE_DOCUMENT_MIME_TYPES = setOf(
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/epub+zip",
+)
 
 /** 附件排序方式在整个应用启动期间有效, 进程重启后回到默认值。 */
 private var sessionAttachmentSortOrder by mutableStateOf(AttachmentSortOrder.LATEST_REFERENCE)
@@ -154,7 +172,9 @@ fun SettingFilesPage(
     val cleanedToast = stringResource(R.string.setting_files_page_cleaned_toast)
     val cleanFailedToast = stringResource(R.string.setting_files_page_clean_failed_toast)
 
-    var selectedFolder by remember { mutableStateOf(FileFolders.UPLOAD) }
+    var selectedFolder by remember { mutableStateOf(USED) }
+    var typeFilter by remember { mutableStateOf(AttachmentTypeFilter.ALL) }
+    var searchQuery by remember { mutableStateOf("") }
     val sortOrder = sessionAttachmentSortOrder
     var pendingDelete by remember { mutableStateOf<CasAttachment?>(null) }
     var referenceAttachment by remember { mutableStateOf<CasAttachment?>(null) }
@@ -169,24 +189,28 @@ fun SettingFilesPage(
     val hasUnusedAttachments = loadedFiles?.any { it.isUnused } == true
     val folders = remember(hasUnusedAttachments) {
         if (hasUnusedAttachments) {
-            listOf(FileFolders.UPLOAD, UNUSED_ATTACHMENTS)
+            listOf(USED, UNUSED)
         } else {
-            listOf(FileFolders.UPLOAD)
+            listOf(USED)
         }
     }
     LaunchedEffect(hasUnusedAttachments) {
-        if (!hasUnusedAttachments && selectedFolder == UNUSED_ATTACHMENTS) {
-            selectedFolder = FileFolders.UPLOAD
+        if (!hasUnusedAttachments && selectedFolder == UNUSED) {
+            selectedFolder = USED
         }
     }
     // 切换排序后回到顶部, 否则列表会停留在切换前的索引位置
     LaunchedEffect(sortOrder) {
         gridState.scrollToItem(0)
     }
+    // 切换类型筛选或搜索词后同样回到顶部
+    LaunchedEffect(typeFilter, searchQuery) {
+        gridState.scrollToItem(0)
+    }
     val files = loadedFiles.orEmpty()
         .filter {
             // 消息与设置类（头像/背景、用户头像）使用都算引用；「未使用」只放完全没有引用的
-            if (selectedFolder == UNUSED_ATTACHMENTS) it.isUnused else it.hasReferences
+            if (selectedFolder == UNUSED) it.isUnused else it.hasReferences
         }
         .sortedWith(
             when (sortOrder) {
@@ -199,6 +223,12 @@ fun SettingFilesPage(
             }
         )
     val loading = loadedFiles == null
+    // 类型筛选与搜索只影响列表显示, 不改变清理与统计使用的分类
+    val keyword = searchQuery.trim()
+    val visibleFiles = files.filter { attachment ->
+        attachment.matchesTypeFilter(typeFilter) &&
+            (keyword.isEmpty() || attachment.matchesKeyword(keyword))
+    }
 
     if (showRebuildDialog) {
         AlertDialog(
@@ -328,7 +358,7 @@ fun SettingFilesPage(
                             System.currentTimeMillis() - TimeUnit.DAYS.toMillis(days.toLong())
                         }
                         // 全量清理时被删的是当前列表里的全部内容，否则是时间范围内那份
-                        val targets = if (cutoff == null && selectedFolder != UNUSED_ATTACHMENTS) {
+                        val targets = if (cutoff == null && selectedFolder != UNUSED) {
                             null
                         } else {
                             files.filter { attachment -> cutoff == null || attachment.latestManagedAt < cutoff }
@@ -368,7 +398,10 @@ fun SettingFilesPage(
                     }
                     IconButton(
                         onClick = { showCleanSheet = true },
-                        enabled = files.isNotEmpty(),
+                        // 清理始终作用于整个分组（不受类型筛选与搜索限制）, 因此筛选或搜索时禁用
+                        enabled = files.isNotEmpty() &&
+                            typeFilter == AttachmentTypeFilter.ALL &&
+                            searchQuery.isBlank(),
                     ) {
                         Icon(
                             imageVector = HugeIcons.Clean,
@@ -378,6 +411,10 @@ fun SettingFilesPage(
                     AttachmentSortMenu(
                         sortOrder = sortOrder,
                         onSortOrderChange = { sessionAttachmentSortOrder = it },
+                    )
+                    AttachmentTypeFilterMenu(
+                        filter = typeFilter,
+                        onFilterChange = { typeFilter = it },
                     )
                 },
                 scrollBehavior = scrollBehavior,
@@ -405,12 +442,21 @@ fun SettingFilesPage(
                     CircularProgressIndicator()
                 }
             } else {
-                FolderRow(
-                    folders = folders,
-                    selectedFolder = selectedFolder,
-                    onFolderSelected = { selectedFolder = it }
+                // 只剩「已使用的附件」一个分组时不再显示分组切换
+                if (folders.size > 1) {
+                    FolderRow(
+                        folders = folders,
+                        selectedFolder = selectedFolder,
+                        onFolderSelected = { selectedFolder = it }
+                    )
+                }
+                // 搜索框与分组切换一样固定在页面顶端, 不随列表滚出屏幕
+                AttachmentSearchField(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
-                if (files.isEmpty()) {
+                if (visibleFiles.isEmpty()) {
                     ExtensionEmptyState(
                         message = stringResource(R.string.setting_files_page_no_files),
                         icon = HugeIcons.FolderOpen,
@@ -429,7 +475,7 @@ fun SettingFilesPage(
                         state = gridState,
                         columns = StaggeredGridCells.Fixed(2)
                     ) {
-                        items(files, key = { it.sha256 }) { item ->
+                        items(visibleFiles, key = { it.sha256 }) { item ->
                             FileItem(
                                 attachment = item,
                                 fileOnDisk = item.file,
@@ -472,6 +518,125 @@ private enum class AttachmentSortOrder {
 
     /** 取每个附件最早一次使用的消息时间作为它的时间, 较新的卡片在上方。 */
     OLDEST_REFERENCE,
+}
+
+/** 「存储管理」页的类型筛选, 仅本次页面状态内有效, 不做持久化。 */
+private enum class AttachmentTypeFilter {
+    ALL,
+    IMAGE,
+
+    /** 可以被解析成文字的附件（PDF、DOCX、PPTX、EPUB 与各类文本）。 */
+    DOCUMENT,
+
+    /** 图片与文档以外的附件，如音频、视频及无法解析的二进制文件。 */
+    OTHER,
+}
+
+/** 按 MIME 判断附件是否能被当作文档解析成文字（文本类型或 `DocumentAsPromptTransformer` 支持的格式）。 */
+private fun String.isParseableDocumentMime(): Boolean =
+    startsWith("text/") ||
+        this in PARSEABLE_DOCUMENT_MIME_TYPES ||
+        this == "application/json" || this == "application/xml" ||
+        endsWith("+json") || endsWith("+xml")
+
+private fun CasAttachment.matchesTypeFilter(filter: AttachmentTypeFilter): Boolean {
+    val isImage = mimeType.startsWith("image/")
+    val isDocument = !isImage && mimeType.isParseableDocumentMime()
+    return when (filter) {
+        AttachmentTypeFilter.ALL -> true
+        AttachmentTypeFilter.IMAGE -> isImage
+        AttachmentTypeFilter.DOCUMENT -> isDocument
+        AttachmentTypeFilter.OTHER -> !isImage && !isDocument
+    }
+}
+
+/** 搜索框匹配卡片的展示名（多个展示名时只取第一个）。 */
+private fun CasAttachment.matchesKeyword(keyword: String): Boolean =
+    displayName.contains(keyword, ignoreCase = true)
+
+@Composable
+private fun AttachmentSearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // 与「选择模型」抽屉同一套搜索框: SearchFieldShape 的描边输入框 + 透明输入区
+    Surface(
+        shape = SearchFieldShape,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(stringResource(R.string.setting_files_page_search_placeholder)) },
+            shape = SearchFieldShape,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+            ),
+            leadingIcon = { Icon(HugeIcons.Search01, null) },
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun AttachmentTypeFilterMenu(
+    filter: AttachmentTypeFilter,
+    onFilterChange: (AttachmentTypeFilter) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        val onClick = { expanded = true }
+        val icon: @Composable () -> Unit = {
+            Icon(
+                imageVector = HugeIcons.Filter,
+                contentDescription = stringResource(R.string.common_filter),
+            )
+        }
+        // 启用筛选（非「全部」）时才用带底色的块状键, 未筛选时与旁边的普通图标键一致
+        if (filter == AttachmentTypeFilter.ALL) {
+            IconButton(onClick = onClick, content = icon)
+        } else {
+            FilledTonalIconButton(onClick = onClick, content = icon)
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            shape = rememberScreenEdgeCornerShape(),
+        ) {
+            AttachmentTypeFilter.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            stringResource(
+                                when (option) {
+                                    AttachmentTypeFilter.ALL -> R.string.common_all
+                                    AttachmentTypeFilter.IMAGE ->
+                                        R.string.setting_files_page_filter_image
+                                    AttachmentTypeFilter.DOCUMENT ->
+                                        R.string.setting_files_page_filter_document
+                                    AttachmentTypeFilter.OTHER ->
+                                        R.string.setting_files_page_filter_other
+                                }
+                            )
+                        )
+                    },
+                    leadingIcon = {
+                        RadioButton(
+                            selected = option == filter,
+                            onClick = null,
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        onFilterChange(option)
+                    },
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -630,8 +795,8 @@ private fun FolderRow(
 
 @Composable
 private fun folderDisplayName(folder: String): String = when (folder) {
-    FileFolders.UPLOAD -> stringResource(R.string.setting_files_page_folder_upload)
-    UNUSED_ATTACHMENTS -> stringResource(R.string.setting_files_page_folder_unused)
+    USED -> stringResource(R.string.setting_files_page_folder_used)
+    UNUSED -> stringResource(R.string.setting_files_page_folder_unused)
     else -> folder
 }
 

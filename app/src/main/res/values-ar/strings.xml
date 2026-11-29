@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">فشل الحفظ</string>
   <string name="common_error_unknown">خطأ غير معروف</string>
   <string name="common_export">تصدير</string>
+  <string name="common_filter">تصفية</string>
   <string name="common_import">استيراد</string>
   <string name="common_install">تثبيت</string>
   <string name="common_move">نقل</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">حذف %1$s الدردشة</string>
   <string name="setting_files_page_delete_failed_toast">فشل الحذف</string>
   <string name="setting_files_page_deleted_toast">تم الحذف</string>
+  <string name="setting_files_page_filter_document">المستندات</string>
+  <string name="setting_files_page_filter_image">الصور</string>
+  <string name="setting_files_page_filter_other">أخرى</string>
   <string name="setting_files_page_folder_unused">المرفقات غير المستخدمة</string>
-  <string name="setting_files_page_folder_upload">رفع</string>
+  <string name="setting_files_page_folder_used">المرفقات المستخدمة</string>
   <string name="setting_files_page_no_files">لا توجد ملفات</string>
   <string name="setting_files_page_open_reference">الانتقال إلى الرسالة المرجعية</string>
   <string name="setting_files_page_rebuild_index">إعادة بناء فهرس مرفقات الدردشة</string>
+  <string name="setting_files_page_search_placeholder">بحث في المرفقات...</string>
   <string name="setting_files_page_sort">ترتيب</string>
   <string name="setting_files_page_sort_latest_reference">الأحدث مرجعًا أولًا</string>
   <string name="setting_files_page_sort_oldest_reference">الأقدم مرجعًا أولًا</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">أداة</string>
   <string name="log_page_empty">لا توجد سجلات طلبات</string>
   <string name="log_page_enable_markdown_rendering">عرض Markdown</string>
-  <string name="log_page_filter">تصفية</string>
   <string name="log_page_filter_llm_only">استدعاءات LLM فقط</string>
   <string name="log_page_filter_non_llm_only">استدعاءات غير LLM</string>
   <string name="log_page_intercept_desc">عرض مربع حوار تأكيد قبل إرسال طلبات الشبكة</string>

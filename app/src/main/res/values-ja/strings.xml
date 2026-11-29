@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">保存に失敗しました</string>
   <string name="common_error_unknown">不明なエラー</string>
   <string name="common_export">エクスポート</string>
+  <string name="common_filter">フィルター</string>
   <string name="common_import">インポート</string>
   <string name="common_install">インストール</string>
   <string name="common_move">移動</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">チャット%1$sを削除</string>
   <string name="setting_files_page_delete_failed_toast">削除に失敗しました</string>
   <string name="setting_files_page_deleted_toast">削除しました</string>
+  <string name="setting_files_page_filter_document">ドキュメント</string>
+  <string name="setting_files_page_filter_image">画像</string>
+  <string name="setting_files_page_filter_other">その他</string>
   <string name="setting_files_page_folder_unused">未使用の添付ファイル</string>
-  <string name="setting_files_page_folder_upload">アップロード</string>
+  <string name="setting_files_page_folder_used">使用中の添付ファイル</string>
   <string name="setting_files_page_no_files">ファイルがありません</string>
   <string name="setting_files_page_open_reference">参照元のメッセージへ移動</string>
   <string name="setting_files_page_rebuild_index">チャット添付ファイルインデックスを再構築</string>
+  <string name="setting_files_page_search_placeholder">添付ファイルを検索...</string>
   <string name="setting_files_page_sort">並べ替え</string>
   <string name="setting_files_page_sort_latest_reference">最新の参照順</string>
   <string name="setting_files_page_sort_oldest_reference">最古の参照順</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">ツール</string>
   <string name="log_page_empty">リクエストログはありません</string>
   <string name="log_page_enable_markdown_rendering">Markdown レンダリング</string>
-  <string name="log_page_filter">フィルター</string>
   <string name="log_page_filter_llm_only">LLM呼び出しのみ</string>
   <string name="log_page_filter_non_llm_only">LLM以外の呼び出し</string>
   <string name="log_page_intercept_desc">ネットワークリクエストを送信する前に確認ダイアログを表示します</string>

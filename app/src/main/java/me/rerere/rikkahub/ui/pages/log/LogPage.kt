@@ -138,7 +138,7 @@ fun LogPage() {
                         ) {
                             Icon(
                                 HugeIcons.Filter,
-                                contentDescription = stringResource(R.string.log_page_filter),
+                                contentDescription = stringResource(R.string.common_filter),
                             )
                         }
                         DropdownMenu(

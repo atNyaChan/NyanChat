@@ -47,6 +47,7 @@
   <string name="common_error_save_failed">Speichern fehlgeschlagen</string>
   <string name="common_error_unknown">Unbekannter Fehler</string>
   <string name="common_export">Exportieren</string>
+  <string name="common_filter">Filter</string>
   <string name="common_import">Importieren</string>
   <string name="common_install">Installieren</string>
   <string name="common_move">Verschieben</string>
@@ -1702,11 +1703,15 @@
   <string name="setting_files_page_delete_attachment_title">Chat-%1$s löschen</string>
   <string name="setting_files_page_delete_failed_toast">Löschen fehlgeschlagen</string>
   <string name="setting_files_page_deleted_toast">Gelöscht</string>
+  <string name="setting_files_page_filter_document">Dokumente</string>
+  <string name="setting_files_page_filter_image">Bilder</string>
+  <string name="setting_files_page_filter_other">Sonstiges</string>
   <string name="setting_files_page_folder_unused">Ungenutzte Anhänge</string>
-  <string name="setting_files_page_folder_upload">Hochladen</string>
+  <string name="setting_files_page_folder_used">Genutzte Anhänge</string>
   <string name="setting_files_page_no_files">Keine Dateien</string>
   <string name="setting_files_page_open_reference">Zur referenzierten Nachricht springen</string>
   <string name="setting_files_page_rebuild_index">Index der Chat-Anhänge neu erstellen</string>
+  <string name="setting_files_page_search_placeholder">Anhänge suchen...</string>
   <string name="setting_files_page_sort">Sortieren</string>
   <string name="setting_files_page_sort_latest_reference">Neueste Referenz zuerst</string>
   <string name="setting_files_page_sort_oldest_reference">Älteste Referenz zuerst</string>
@@ -1852,7 +1857,6 @@
   <string name="log_page_content_tool">Tool</string>
   <string name="log_page_empty">Keine Anfrageprotokolle</string>
   <string name="log_page_enable_markdown_rendering">Markdown-Darstellung</string>
-  <string name="log_page_filter">Filter</string>
   <string name="log_page_filter_llm_only">Nur LLM-Aufrufe</string>
   <string name="log_page_filter_non_llm_only">Nicht-LLM-Aufrufe</string>
   <string name="log_page_intercept_desc">Vor dem Senden von Netzwerkanfragen einen Bestätigungsdialog anzeigen</string>
