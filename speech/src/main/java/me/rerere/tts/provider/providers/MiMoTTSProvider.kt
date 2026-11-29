@@ -79,7 +79,7 @@ internal class MiMoSseProcessor(
         return when (event) {
             is SseEvent.Open -> null
             is SseEvent.Event -> {
-                // 只处理包含 audio.data 的增量事件 其他事件忽略
+                // 只处理包含 audio.data 的增量事件 其它事件忽略
                 val pcmData = decodeMiMoAudioData(event.data) ?: return null
                 hasAudio = true
                 AudioChunk(

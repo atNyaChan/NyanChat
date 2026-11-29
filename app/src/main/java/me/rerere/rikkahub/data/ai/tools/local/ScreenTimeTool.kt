@@ -240,7 +240,7 @@ private fun computeForegroundTime(
             }
 
             UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                // 只结算当前正在计时的前台包; 其他包的 background 一律忽略(避免重叠/高估)
+                // 只结算当前正在计时的前台包; 其它包的 background 一律忽略(避免重叠/高估)
                 if (event.packageName == currentPkg) {
                     settle(event.timeStamp)
                 }
@@ -259,7 +259,7 @@ private fun computeForegroundTime(
 
 /**
  * 解析设备上所有桌面(HOME)应用的包名, 用于在屏幕使用时间里排除 launcher.
- * 查询所有响应 HOME intent 的 Activity, 覆盖默认及其他已安装的桌面应用.
+ * 查询所有响应 HOME intent 的 Activity, 覆盖默认及其它已安装的桌面应用.
  */
 private fun resolveLauncherPackages(pm: PackageManager): Set<String> {
     val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)

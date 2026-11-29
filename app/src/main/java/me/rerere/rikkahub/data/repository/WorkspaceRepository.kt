@@ -190,7 +190,7 @@ class WorkspaceRepository(
         return true
     }
 
-    /** 名字是否已被其他 workspace 占用（trim 后精确匹配，排除 [excludeId] 自身） */
+    /** 名字是否已被其它 workspace 占用（trim 后精确匹配，排除 [excludeId] 自身） */
     suspend fun isNameTaken(name: String, excludeId: String?): Boolean {
         val target = name.trim()
         return dao.getAll().any { it.id != excludeId && it.name.trim() == target }
@@ -202,7 +202,7 @@ class WorkspaceRepository(
 
     /**
      * 保存共享存储挂载列表, 路径规范化后按路径去重; 只对下次执行的命令和新开的终端生效。
-     * 新加入的路径必须是可访问的目录, 已保存的路径不再校验, 这样 SD 卡拔出后仍能删除或修改其他条目。
+     * 新加入的路径必须是可访问的目录, 已保存的路径不再校验, 这样 SD 卡拔出后仍能删除或修改其它条目。
      */
     suspend fun setStorageMounts(id: String, mounts: List<WorkspaceStorageMount>) {
         val workspace = dao.getById(id) ?: error("Workspace not found: $id")

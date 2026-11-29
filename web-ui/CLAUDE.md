@@ -252,7 +252,7 @@ server: {
 **特点**:
 - SPA 模式 (`react-router.config.ts: ssr: false`)
 - 文件路由自动类型生成 (`.react-router/types/`)
-- 实际 UI 在 `routes/conversations.tsx` 实现，其他路由文件 re-export
+- 实际 UI 在 `routes/conversations.tsx` 实现，其它路由文件 re-export
 - 错误边界和加载占位符在 `root.tsx`
 
 #### Internationalization (i18next)

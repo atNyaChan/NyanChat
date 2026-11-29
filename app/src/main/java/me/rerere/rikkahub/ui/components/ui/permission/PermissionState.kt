@@ -220,7 +220,7 @@ class PermissionState internal constructor(
                 // 系统显示未授权，且不能显示说明对话框
                 else -> {
                     // 如果之前是未请求状态，保持未请求
-                    // 如果之前是其他状态，则认为是永久拒绝
+                    // 如果之前是其它状态，则认为是永久拒绝
                     if (oldStatus == PermissionStatus.NotRequested || oldStatus == null) {
                         PermissionStatus.NotRequested
                     } else {

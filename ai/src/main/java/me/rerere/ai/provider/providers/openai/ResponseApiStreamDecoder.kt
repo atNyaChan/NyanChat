@@ -268,7 +268,7 @@ internal class ResponseApiStreamDecoder : StreamChunkDecoder {
         val reasoningMetadata = mutableMapOf<String, JsonObject>()
 
         // 文本 id（item:text:index）到当前 part id。xAI 在服务端工具前后都往同一个 message item 写正文，
-        // 中间插进了其他 part 时要另起一段，part 才能按生成顺序排列
+        // 中间插进了其它 part 时要另起一段，part 才能按生成顺序排列
         private val openTexts = linkedMapOf<String, String>()
         private val textSegmentCounts = mutableMapOf<String, Int>()
         private val interruptedTextIds = mutableSetOf<String>()

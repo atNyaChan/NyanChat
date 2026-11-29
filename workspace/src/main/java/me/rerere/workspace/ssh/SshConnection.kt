@@ -178,7 +178,7 @@ internal class SshConnection private constructor(
      * 等待回应超时等其余失败时命令可能已经在执行, 原样抛出, 不可重复的命令不会再执行一遍。
      *
      * 后一种情况下 JSch 不会给服务器发 channel close, 远端的 channel 和进程会一直留到连接断开,
-     * 而单独关闭这个 channel 的方法不对外开放, 所以断开整条连接, 连接上的其他操作也会随之失败。
+     * 而单独关闭这个 channel 的方法不对外开放, 所以断开整条连接, 连接上的其它操作也会随之失败。
      *
      * 被取消时的处理见 [connectChannel]。
      */

@@ -419,6 +419,8 @@ one session, STOP and ask the user before starting.
   nested quotes. Straight `'` / `"` are reserved for code, resource keys, placeholders and literal examples.
   The same quote and apostrophe conventions apply to source comments, including KDoc and commented-out code
   descriptions.
+- In Simplified and Traditional Chinese, always write 「其它」, never 「其他」 — this covers localized strings,
+  source comments, docs and issue templates; do not reintroduce `其他` anywhere.
 - If the user does not explicitly request localization, prioritize implementing functionality without considering
   localization. (e.g `Text("Hello world")`)
 - Existing locales: `values-ar`, `values-de`, `values-ja`, `values-ko-rKR`, `values-ru`, `values-zh`,

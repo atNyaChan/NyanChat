@@ -84,7 +84,7 @@ class VolcengineASRProtocolTest {
         val turn = VolcengineASRProtocol.voiceTurn(ASRVoiceTurn(), result)
         assertEquals("第一句", turn.finalText)
         assertEquals(turn, VolcengineASRProtocol.voiceTurn(turn, result))
-        assertEquals(turn, VolcengineASRProtocol.voiceTurn(turn, Json.parseToJsonElement("""{"utterances":[{"text":"其他","definite":true}]}""").jsonObject))
+        assertEquals(turn, VolcengineASRProtocol.voiceTurn(turn, Json.parseToJsonElement("""{"utterances":[{"text":"其它","definite":true}]}""").jsonObject))
     }
 
     @Test fun `preview without utterances marks active speech and empty definite completes`() {

@@ -92,7 +92,7 @@ async function detectUploadFile(
     return { allowed: true, mimeType: detected.mime };
   }
 
-  // 其他可识别的二进制格式（exe、zip 等）→ 拒绝
+  // 其它可识别的二进制格式（exe、zip 等）→ 拒绝
   return { allowed: false, mimeType: detected.mime };
 }
 

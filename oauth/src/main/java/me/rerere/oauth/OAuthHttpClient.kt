@@ -98,7 +98,7 @@ class OAuthHttpClient(
         val deviceCode: String,
     )
 
-    /** 设备授权没有完成：用户拒绝、设备码过期或令牌端点返回了其他错误。 */
+    /** 设备授权没有完成：用户拒绝、设备码过期或令牌端点返回了其它错误。 */
     class DeviceAuthorizationException(val error: String, message: String) : IOException(message)
 
     data class AuthorizationRequest(

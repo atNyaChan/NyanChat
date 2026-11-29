@@ -809,7 +809,7 @@ class ChatCompletionsAPI(
         val role = MessageRole.fromValueOrNull(jsonObject["role"]?.jsonPrimitiveOrNull?.contentOrNull)
             ?: MessageRole.ASSISTANT
 
-        // 也许支持其他模态的输出content?
+        // 也许支持其它模态的输出content?
         val parsedContent = parseChatCompletionsContent(jsonObject["content"])
         val content = parsedContent.text
         val reasoning = jsonObject["reasoning_content"]?.jsonPrimitiveOrNull?.contentOrNull

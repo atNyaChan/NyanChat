@@ -321,7 +321,7 @@ internal class InteractionsAPI(
                 is PartGroup.Content -> group.parts.forEach { part ->
                     when (part) {
                         is UIMessagePart.Reasoning -> {
-                            // 没有 Interactions 签名的思考来自其他协议，无法作为 thought step 回传
+                            // 没有 Interactions 签名的思考来自其它协议，无法作为 thought step 回传
                             val signature = part.metadataAs<GoogleInteractionsMetadata>()?.signature
                                 ?: return@forEach
                             flushContent()

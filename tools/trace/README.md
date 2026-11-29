@@ -29,7 +29,7 @@ DEEPSEEK_API_KEY=...
 ```
 
 `.env` 已被子项目的 `.gitignore` 排除。也可以在单条 trace 中用 `apiKeyEnv`
-指定其他环境变量名。
+指定其它环境变量名。
 
 ## 生成轨迹
 

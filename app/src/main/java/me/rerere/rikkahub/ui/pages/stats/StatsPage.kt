@@ -81,7 +81,7 @@ import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
-// 排行里单独列出的条目数，其余并成「其他」
+// 排行里单独列出的条目数，其余并成「其它」
 private const val RANKING_LIMIT = 8
 
 @Composable

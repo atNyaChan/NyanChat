@@ -46,7 +46,7 @@ data class MemoryFile(
     /**
      * 用编辑页分开填的各项拼出新的文件内容。
      *
-     * name 跟着路径走，不由用户填；留空的项不写；frontmatter 里其他的键原样保留。
+     * name 跟着路径走，不由用户填；留空的项不写；frontmatter 里其它的键原样保留。
      */
     fun contentWith(title: String, description: String, aliases: List<String>, body: String): String {
         val values = linkedMapOf<String, Any?>("name" to name)

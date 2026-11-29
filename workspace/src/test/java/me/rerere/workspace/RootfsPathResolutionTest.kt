@@ -74,7 +74,7 @@ class RootfsPathResolutionTest {
         assertEquals(12L, manager.rootfsFileSize(root, "/storage/emulated/0/Documents/a.txt", extra))
         assertTrue(manager.layout(extra).isWritable("/storage/emulated/0/Documents/a.txt"))
 
-        // 不传工作区挂载时落到 Rootfs 目录, 其他工作区看不到
+        // 不传工作区挂载时落到 Rootfs 目录, 其它工作区看不到
         assertEquals(
             manager.linuxDir(root),
             manager.resolveRootfsPath(root, "/storage/emulated/0/Documents/a.txt").rootDir

@@ -203,7 +203,7 @@ class ChatFloatingWindows(
         systemHost(context) {
             permission(FxPermissionStrategy.skip())
             layoutParams {
-                // 面板里有输入框，窗口要能获得焦点才能弹键盘；收起时窗口是 GONE，不会抢走其他应用的焦点
+                // 面板里有输入框，窗口要能获得焦点才能弹键盘；收起时窗口是 GONE，不会抢走其它应用的焦点
                 it.flags = it.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE.inv()
                 // wrap_content 的窗口会先按对话框宽度（约 320dp）测量，面板会被压窄
                 it.width = WindowManager.LayoutParams.MATCH_PARENT

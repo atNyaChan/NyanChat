@@ -83,7 +83,7 @@
   <string name="take_picture">拍照</string>
   <string name="video">影片</string>
   <string name="video_player_error">無法播放此影片</string>
-  <string name="video_player_open_with">使用其他應用程式開啟</string>
+  <string name="video_player_open_with">使用其它應用程式開啟</string>
   <!-- Avatars, emoji and tags -->
   <string name="avatar_change_avatar">更換頭像</string>
   <string name="avatar_input_url">輸入連結</string>
@@ -109,7 +109,7 @@
   <string name="export_image_warning">「以上內容由人工智慧生成，可能包含不準確之處。」</string>
   <string name="export_import_failed">匯入失敗：%s</string>
   <string name="export_import_success">匯入成功</string>
-  <string name="export_share_desc">透過其他應用程式分享</string>
+  <string name="export_share_desc">透過其它應用程式分享</string>
   <string name="export_to_file">匯出至檔案</string>
   <string name="export_to_file_desc">另存為 JSON 檔案</string>
   <string name="markdown_table_title">表格</string>
@@ -580,7 +580,7 @@
   <string name="assistant_page_local_tools_javascript_engine_title">JavaScript 引擎</string>
   <string name="assistant_page_local_tools_location_desc">讓 AI 讀取裝置最後一次已知位置</string>
   <string name="assistant_page_local_tools_location_title">位置資訊</string>
-<string name="assistant_page_local_tools_phone_use_desc">讓 AI 讀取螢幕並操作此手機上的其他應用程式</string>
+<string name="assistant_page_local_tools_phone_use_desc">讓 AI 讀取螢幕並操作此手機上的其它應用程式</string>
 <string name="assistant_page_local_tools_phone_use_enable_service">在無障礙設定中開啟「NyanChat Phone Use」</string>
 <string name="assistant_page_local_tools_phone_use_floating_window_required">請先開啟背景懸浮視窗</string>
 <string name="assistant_page_local_tools_phone_use_manual_desc">「每次授權」只會在每個回答裡第一次使用 Phone Use 時詢問，之後的操作不再彈出授權。</string>
@@ -1351,7 +1351,7 @@
   <string name="setting_model_page_enable_auto_title">自動生成對話標題</string>
   <string name="setting_model_page_enable_suggestion">聊天建議</string>
   <string name="setting_model_page_fast_model">快速模型</string>
-  <string name="setting_model_page_fast_model_desc">用於生成標題、聊天建議以及執行其他快速或背景任務</string>
+  <string name="setting_model_page_fast_model_desc">用於生成標題、聊天建議以及執行其它快速或背景任務</string>
   <string name="setting_model_page_memory_model">記憶整理模型</string>
   <string name="setting_model_page_memory_model_desc">用於在背景將對話整理為長期記憶的模型；未設定時會使用快速模型</string>
   <string name="setting_model_page_memory_model_follow_fast">跟隨快速模型</string>
@@ -1426,7 +1426,7 @@
   <string name="setting_provider_page_migrate_id_confirm_desc">要將現有回覆中記錄的模型從「%1$s」（%2$s）改為「%3$s」（%4$s）嗎？替換後無法還原。</string>
   <string name="setting_provider_page_migrate_id_confirm_title">確認遷移模型 ID？</string>
   <string name="setting_provider_page_migrate_id_current_messages_prefix">此模型目前有</string>
-  <string name="setting_provider_page_migrate_id_desc">將現有聊天記錄中此模型回覆所記錄的模型名稱改為其他模型</string>
+  <string name="setting_provider_page_migrate_id_desc">將現有聊天記錄中此模型回覆所記錄的模型名稱改為其它模型</string>
   <string name="setting_provider_page_migrate_id_failed">遷移失敗：%1$s</string>
   <string name="setting_provider_page_migrate_id_no_messages">聊天記錄中沒有此模型的訊息</string>
   <string name="setting_provider_page_migrate_id_success">已遷移 %1$d 則回覆</string>
@@ -1800,7 +1800,7 @@
   <string name="backup_page_import_from_chatbox">從 ChatBox 導入</string>
   <string name="backup_page_import_from_cherry_studio">從 Cherry Studio 導入</string>
   <string name="backup_page_import_from_deepseek">從 DeepSeek 匯入</string>
-  <string name="backup_page_import_from_other_app">從其他 APP 導入</string>
+  <string name="backup_page_import_from_other_app">從其它 APP 導入</string>
   <string name="backup_page_import_local">匯入本機檔案</string>
   <string name="backup_page_importing">正在恢復...</string>
   <string name="backup_page_legacy_export">匯出舊版格式（相容 RikkaHub 3.3.0+）</string>
@@ -1904,7 +1904,7 @@
   <string name="permission_required">必要</string>
 <string name="phone_use_accessibility_description">啟用「Phone Use」工具後，AI 助理即可讀取螢幕內容，並代替你執行點按、滑動和文字輸入。除非助理正在執行你指派的任務，否則不會進行任何操作。</string>
   <string name="setting_page_permission_local_network">本地網路</string>
-  <string name="setting_page_permission_local_network_desc">連線區域網路內的自建服務，以及讓其他裝置存取 Web 伺服器時需要此權限</string>
+  <string name="setting_page_permission_local_network_desc">連線區域網路內的自建服務，以及讓其它裝置存取 Web 伺服器時需要此權限</string>
   <string name="setting_page_permission_notification">通知</string>
 <string name="setting_page_permission_notification_card_desc">允許通知，以便在通知欄查看 AI 生成、Web 伺服器等背景任務的進度</string>
   <!-- Web server -->
@@ -1934,7 +1934,7 @@
   <string name="stats_page_input_tokens">輸入詞元</string>
   <string name="stats_page_launch_count">應用程式啟動次數</string>
   <string name="stats_page_no_usage">此期間沒有 Token 使用量</string>
-  <string name="stats_page_other">其他</string>
+  <string name="stats_page_other">其它</string>
   <string name="stats_page_output_tokens">輸出詞元</string>
   <string name="stats_page_range_30d">30 天</string>
   <string name="stats_page_range_7d">7 天</string>

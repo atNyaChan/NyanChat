@@ -581,7 +581,7 @@ private fun AttachmentChip(
     }
 }
 
-// 概览里空间有限：当天只显示时间，其他日子用短日期 + 时间，不带秒
+// 概览里空间有限：当天只显示时间，其它日子用短日期 + 时间，不带秒
 private fun LocalDateTime.toPreviewTimeString(): String {
     val style = if (toLocalDate() == LocalDate.now()) {
         DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)

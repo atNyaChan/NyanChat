@@ -371,5 +371,5 @@ private class Type0Font(private val file: PdfFile, dict: PdfDict) : PdfFont() {
     }
 }
 
-// 有些生成器在 ToUnicode 里把字形映射到 U+0000，这种映射当作不存在，改用字形名等其他来源
+// 有些生成器在 ToUnicode 里把字形映射到 U+0000，这种映射当作不存在，改用字形名等其它来源
 private fun String.meaningful(): String? = takeUnless { it.all { c -> c == '\u0000' } }

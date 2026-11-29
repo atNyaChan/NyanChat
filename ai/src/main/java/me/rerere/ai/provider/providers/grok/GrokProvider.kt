@@ -65,7 +65,7 @@ private val MODELS_WITHOUT_REASONING_EFFORT = Regex("""^grok-4\.20(-\d{4})?-(non
 
 /**
  * 与 Vercel AI SDK 的 xAI provider 一致：关闭发 `none`（grok-4.3 及更新的推理模型支持），
- * `xhigh` 只有 grok-4.6 支持，其他模型落到 `high`。
+ * `xhigh` 只有 grok-4.6 支持，其它模型落到 `high`。
  */
 private fun grokEffort(level: ReasoningLevel, modelId: String): String? {
     if (MODELS_WITHOUT_REASONING_EFFORT.matches(modelId)) return null

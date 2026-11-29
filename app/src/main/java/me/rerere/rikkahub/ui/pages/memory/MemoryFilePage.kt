@@ -105,7 +105,7 @@ fun MemoryFilePage(memoryId: String, path: String?) {
 
     val normalizedDraftPath = MemoryFile.normalizePath(draftPath)
     val draftPathValid = normalizedDraftPath != null
-    // 拼内容时的底稿：已有文件用来保留 frontmatter 里的其他键，路径用草稿里的，name 跟着路径走；
+    // 拼内容时的底稿：已有文件用来保留 frontmatter 里的其它键，路径用草稿里的，name 跟着路径走；
     // 新建时还没有文件，拿路径造一个空的
     val effectivePath = normalizedDraftPath ?: file?.path.orEmpty()
     val base = remember(file, effectivePath) {

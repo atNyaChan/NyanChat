@@ -327,7 +327,7 @@ private fun StorageMountDialog(
 
 private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 
-/** 系统文件选择器返回的目录 URI 转成真实路径, 只认外部存储提供方, 其他来源 (如网盘) 返回 null */
+/** 系统文件选择器返回的目录 URI 转成真实路径, 只认外部存储提供方, 其它来源 (如网盘) 返回 null */
 private fun Uri.toStoragePath(): String? {
     if (authority != EXTERNAL_STORAGE_AUTHORITY) return null
     val documentId = runCatching { DocumentsContract.getTreeDocumentId(this) }.getOrNull() ?: return null

@@ -88,7 +88,7 @@ pnpm --dir web-ui install \
 ### 步骤 5：持久化环境变量
 
 上述步骤中的环境变量在终端关闭后会丢失。将以下内容追加到 shell 配置文件中
-（`~/.bashrc`、`~/.zshrc` 或其他对应的配置文件）：
+（`~/.bashrc`、`~/.zshrc` 或其它对应的配置文件）：
 
 ```bash
 export ANDROID_HOME="$HOME/Android/Sdk"
