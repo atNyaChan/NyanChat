@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">تحويل النص إلى كلام والتعرف على الكلام</string>
   <string name="setting_page_tts_service_desc">تكوين مزوّدي تحويل النص إلى كلام والتعرّف على الكلام</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">يحتاج NyanChat إلى مزوّد نماذج للدردشة. اتبع البدء السريع لإعداد مزوّد ونموذج افتراضي، أو انقل سجل محادثاتك من DeepSeek.</string>
-  <string name="quick_start_card_title">لا توجد نماذج متاحة بعد</string>
   <string name="quick_start_page_current_service">الحالي: %1$s</string>
   <string name="quick_start_page_deepseek_api_desc">يُفوتر حسابك على الموقع وAPI بشكل منفصل: أنشئ مفتاح API واشحن الرصيد على منصة DeepSeek، وأدخله في مزوّد DeepSeek المدمج وأضف النماذج، ثم عيّنه كنموذج افتراضي في علامة التبويب «عام».</string>
   <string name="quick_start_page_deepseek_api_title">ربط DeepSeek API</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">خط الدردشة</string>
   <string name="setting_display_page_chat_list_model_icon_desc">إظهار أيقونات النموذج في صفحة الدردشة</string>
   <string name="setting_display_page_chat_list_model_icon_title">إظهار أيقونة النموذج</string>
+<string name="setting_display_page_chat_scroll_mode_desc">أبقِ رسالتك في الأعلى، أو تابع الرد بالتمرير</string>
+<string name="setting_display_page_chat_scroll_mode_follow">متابعة الرد</string>
+<string name="setting_display_page_chat_scroll_mode_pin">تثبيت رسالتي</string>
+<string name="setting_display_page_chat_scroll_mode_title">بعد الإرسال</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">طي كتل التعليمات البرمجية تلقائيًا افتراضيًا</string>
   <string name="setting_display_page_code_block_auto_collapse_title">الطي التلقائي لكتل التعليمات البرمجية</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">التفاف الأسطر الطويلة تلقائيًا في كتل التعليمات البرمجية</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">خط مخصص</string>
   <string name="setting_display_page_default_font_weight_desc">تعيين وزن الخط. النطاق: 100 - 900، اتركه فارغًا لاستخدام الافتراضي.</string>
   <string name="setting_display_page_default_font_weight_title">الوزن الافتراضي للخط</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">التمرير تلقائيًا إلى الأسفل أثناء إنشاء الذكاء الاصطناعي للرد</string>
-  <string name="setting_display_page_enable_auto_scroll_title">تمرير تلقائي</string>
   <string name="setting_display_page_enable_blur_effect_desc">إضافة تأثير ضبابي أو زجاجي إلى عناصر واجهة الصفحة الرئيسية</string>
   <string name="setting_display_page_enable_blur_effect_title">تأثير الضبابية / الزجاج</string>
   <string name="setting_display_page_enable_latex_rendering_desc">عرض التعابير الرياضية والصيغ باستخدام صيغة LaTeX</string>

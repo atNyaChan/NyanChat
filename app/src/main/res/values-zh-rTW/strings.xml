@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">語音合成與語音辨識</string>
   <string name="setting_page_tts_service_desc">配置語音合成與語音識別服務提供商</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">NyanChat 需要模型供應商才能進行對話。請依照快速入門設定供應商與預設模型，或從 DeepSeek 移轉您的聊天記錄。</string>
-  <string name="quick_start_card_title">尚無可用模型</string>
   <string name="quick_start_page_current_service">目前：%1$s</string>
   <string name="quick_start_page_deepseek_api_desc">您的網站帳號與 API 是分開計費的：請在 DeepSeek 平台建立 API 金鑰並儲值，將其填入內建的 DeepSeek 供應商並新增模型，然後在「一般」分頁中設為預設模型。</string>
   <string name="quick_start_page_deepseek_api_title">連接 DeepSeek API</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">聊天字型</string>
   <string name="setting_display_page_chat_list_model_icon_desc">在聊天頁面顯示模型圖標</string>
   <string name="setting_display_page_chat_list_model_icon_title">顯示模型圖標</string>
+<string name="setting_display_page_chat_scroll_mode_desc">讓您的訊息保持在頂端，或隨回覆一起捲動</string>
+<string name="setting_display_page_chat_scroll_mode_follow">跟隨回覆</string>
+<string name="setting_display_page_chat_scroll_mode_pin">釘選我的訊息</string>
+<string name="setting_display_page_chat_scroll_mode_title">傳送後</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">預設自動摺疊程式碼區塊</string>
   <string name="setting_display_page_code_block_auto_collapse_title">程式碼區塊自動摺疊</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">自動換行程式碼區塊中的長行</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">自訂字型</string>
   <string name="setting_display_page_default_font_weight_desc">設定字體的字重。範圍：100 - 900，留空則使用預設值。</string>
   <string name="setting_display_page_default_font_weight_title">預設字體字重</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">AI 生成回覆時自動捲動至底部</string>
-  <string name="setting_display_page_enable_auto_scroll_title">自動滾動</string>
   <string name="setting_display_page_enable_blur_effect_desc">為主頁的 UI 元素加上模糊或玻璃效果</string>
   <string name="setting_display_page_enable_blur_effect_title">模糊/玻璃效果</string>
   <string name="setting_display_page_enable_latex_rendering_desc">使用 LaTeX 語法呈現數學表達式與公式</string>

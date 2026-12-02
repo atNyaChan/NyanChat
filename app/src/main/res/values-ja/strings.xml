@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">音声合成と音声認識</string>
   <string name="setting_page_tts_service_desc">音声合成と音声認識のプロバイダーを設定</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">NyanChatでチャットするにはモデルプロバイダーが必要です。クイックスタートに従ってプロバイダーとデフォルトモデルを設定するか、DeepSeekからチャット履歴を移行してください。</string>
-  <string name="quick_start_card_title">利用可能なモデルがまだありません</string>
   <string name="quick_start_page_current_service">現在: %1$s</string>
   <string name="quick_start_page_deepseek_api_desc">ウェブサイトのアカウントとAPIは別々に課金されます。DeepSeek PlatformでAPIキーを作成して残高を追加し、内蔵のDeepSeekプロバイダーに入力してモデルを追加したうえで、一般タブでデフォルトモデルに設定してください。</string>
   <string name="quick_start_page_deepseek_api_title">DeepSeek APIに接続</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">チャットフォント</string>
   <string name="setting_display_page_chat_list_model_icon_desc">チャットページにモデルアイコンを表示</string>
   <string name="setting_display_page_chat_list_model_icon_title">モデルアイコンを表示</string>
+<string name="setting_display_page_chat_scroll_mode_desc">自分のメッセージを上部に固定するか、返信に合わせてスクロールします</string>
+<string name="setting_display_page_chat_scroll_mode_follow">返信に追従</string>
+<string name="setting_display_page_chat_scroll_mode_pin">自分のメッセージをピン留め</string>
+<string name="setting_display_page_chat_scroll_mode_title">送信後</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">デフォルトでコードブロックを自動的に折りたたむ</string>
   <string name="setting_display_page_code_block_auto_collapse_title">コードブロックの自動折りたたみ</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">コードブロック内の長い行を自動的に折り返す</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">カスタムフォント</string>
   <string name="setting_display_page_default_font_weight_desc">フォントのウェイトを設定します。範囲：100 - 900、空欄の場合はデフォルトを使用します。</string>
   <string name="setting_display_page_default_font_weight_title">デフォルトのフォントウェイト</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">AIが返信を生成するとき自動で下までスクロールする</string>
-  <string name="setting_display_page_enable_auto_scroll_title">自動スクロール</string>
   <string name="setting_display_page_enable_blur_effect_desc">ホーム画面のUI要素にぼかしまたはガラス効果を追加</string>
   <string name="setting_display_page_enable_blur_effect_title">ぼかし/ガラス効果</string>
   <string name="setting_display_page_enable_latex_rendering_desc">LaTeX構文を使用して数式や数値表現をレンダリングする</string>

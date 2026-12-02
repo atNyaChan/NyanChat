@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">Speech Synthesis and Recognition</string>
   <string name="setting_page_tts_service_desc">Configure text-to-speech and speech recognition providers</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">NyanChat needs a model provider to chat. Follow the quick start to set up a provider and default model, or migrate your chat history from DeepSeek.</string>
-  <string name="quick_start_card_title">No models available yet</string>
   <string name="quick_start_page_current_service">Current: %1$s</string>
   <string name="quick_start_page_deepseek_api_desc">Your website account and the API are billed separately: create an API key and top up on the DeepSeek Platform, enter it in the built-in DeepSeek provider and add models, then set it as the default model on the General tab.</string>
   <string name="quick_start_page_deepseek_api_title">Connect the DeepSeek API</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">Chat Font</string>
   <string name="setting_display_page_chat_list_model_icon_desc">Show model icons in the chat page</string>
   <string name="setting_display_page_chat_list_model_icon_title">Show Model Icon</string>
+<string name="setting_display_page_chat_scroll_mode_desc">Keep your message at the top, or scroll along with the reply</string>
+<string name="setting_display_page_chat_scroll_mode_follow">Follow reply</string>
+<string name="setting_display_page_chat_scroll_mode_pin">Pin my message</string>
+<string name="setting_display_page_chat_scroll_mode_title">After sending</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">Automatically collapse code blocks by default</string>
   <string name="setting_display_page_code_block_auto_collapse_title">Code Block Auto Collapse</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">Automatically wrap long lines in code blocks</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">Custom Font</string>
   <string name="setting_display_page_default_font_weight_desc">Set the font weight of the font. Range: 100 - 900, leave blank to use the default.</string>
   <string name="setting_display_page_default_font_weight_title">Default Font Weight</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">Automatically scroll to the bottom while AI is generating a reply</string>
-  <string name="setting_display_page_enable_auto_scroll_title">Auto Scroll</string>
   <string name="setting_display_page_enable_blur_effect_desc">Add a blur or glass effect to home page UI elements</string>
   <string name="setting_display_page_enable_blur_effect_title">Blur / Glass Effect</string>
   <string name="setting_display_page_enable_latex_rendering_desc">Render mathematical expressions and formulas using LaTeX syntax</string>

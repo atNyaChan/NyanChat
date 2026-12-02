@@ -27,6 +27,7 @@ import me.rerere.common.android.appTempFolder
 import me.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.files.AttachmentCas
+import me.rerere.rikkahub.data.files.ChatDraftStore
 import me.rerere.rikkahub.data.files.FileFolders
 import me.rerere.rikkahub.data.files.FilesManager
 import me.rerere.rikkahub.data.remote.ModelsDevUpdater
@@ -107,6 +108,9 @@ class RikkaHubApp : Application() {
 
         // sync upload files to DB
         syncManagedFiles()
+
+        // 丢弃上一次运行留下的输入草稿
+        clearChatDrafts()
 
         // rebuild assistant avatar/background and user avatar usages only after a restore
         if (restoredAtStartup) {
@@ -227,6 +231,15 @@ class RikkaHubApp : Application() {
             }.onFailure {
                 Log.e(TAG, "syncManagedFiles failed", it)
             }
+        }
+    }
+
+    private fun clearChatDrafts() {
+        // 同步清理：草稿目录很小，且要赶在聊天页恢复草稿之前删完
+        runCatching {
+            runBlocking(Dispatchers.IO) { get<ChatDraftStore>().clearAll() }
+        }.onFailure {
+            Log.e(TAG, "clearChatDrafts failed", it)
         }
     }
 

@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">语音合成与语音识别</string>
   <string name="setting_page_tts_service_desc">配置语音合成与语音识别服务提供商</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">NyanChat 需要接入模型服务商才能聊天。跟着快速入门配置提供商和默认模型，也可以从 DeepSeek 迁移聊天记录。</string>
-  <string name="quick_start_card_title">还没有可用的模型</string>
   <string name="quick_start_page_current_service">当前：%1$s</string>
   <string name="quick_start_page_deepseek_api_desc">网页版账号和 API 是分开计费的：在 DeepSeek 开放平台创建 API Key 并充值，填进内置的 DeepSeek 提供商并添加模型，再到「通用」页把它设为默认模型。</string>
   <string name="quick_start_page_deepseek_api_title">接入 DeepSeek API</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">聊天字体</string>
   <string name="setting_display_page_chat_list_model_icon_desc">在聊天页面显示模型图标</string>
   <string name="setting_display_page_chat_list_model_icon_title">显示模型图标</string>
+<string name="setting_display_page_chat_scroll_mode_desc">将你的消息固定在顶部，或跟随回复一起滚动</string>
+<string name="setting_display_page_chat_scroll_mode_follow">跟随回复</string>
+<string name="setting_display_page_chat_scroll_mode_pin">置顶我的消息</string>
+<string name="setting_display_page_chat_scroll_mode_title">发送后</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">默认自动折叠代码块</string>
   <string name="setting_display_page_code_block_auto_collapse_title">代码块自动折叠</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">自动换行代码块中的长行</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">自定义字体</string>
   <string name="setting_display_page_default_font_weight_desc">设置字体的字重。范围：100 - 900，留空则使用默认值。</string>
   <string name="setting_display_page_default_font_weight_title">默认字体字重</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">AI 生成回复时自动滚动到底部</string>
-  <string name="setting_display_page_enable_auto_scroll_title">自动滚动</string>
   <string name="setting_display_page_enable_blur_effect_desc">为主页的 UI 元素加上模糊或玻璃效果</string>
   <string name="setting_display_page_enable_blur_effect_title">模糊/玻璃效果</string>
   <string name="setting_display_page_enable_latex_rendering_desc">使用 LaTeX 语法渲染数学表达式和公式</string>

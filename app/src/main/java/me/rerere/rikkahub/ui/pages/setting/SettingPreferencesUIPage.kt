@@ -81,6 +81,7 @@ import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.datastore.AUTO_COMPRESS_THRESHOLD_RANGE
 import me.rerere.rikkahub.data.datastore.BackgroundEffectSelection
 import me.rerere.rikkahub.data.datastore.ChatFontFamily
+import me.rerere.rikkahub.data.datastore.ChatScrollMode
 import me.rerere.rikkahub.data.datastore.DisplaySetting
 import me.rerere.rikkahub.data.datastore.effectiveBackgroundEffectSelection
 import me.rerere.rikkahub.data.datastore.filterHeaderValueChars
@@ -378,14 +379,6 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text(stringResource(R.string.setting_display_page_send_on_enter_title)) },
                     )
                     switchItem(
-                        checked = displaySetting.enableAutoScroll,
-                        onCheckedChange = {
-                            updateDisplaySetting(displaySetting.copy(enableAutoScroll = it))
-                        },
-                        supportingContent = { Text(stringResource(R.string.setting_display_page_enable_auto_scroll_desc)) },
-                        headlineContent = { Text(stringResource(R.string.setting_display_page_enable_auto_scroll_title)) },
-                    )
-                    switchItem(
                         checked = settings.enableAutoCompress,
                         onCheckedChange = {
                             vm.updateSettings { latest -> latest.copy(enableAutoCompress = it) }
@@ -494,6 +487,26 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                             Icon(HugeIcons.ArrowRight01, contentDescription = null)
                         },
                     )
+                    FormItem(
+                        label = { Text(stringResource(R.string.setting_display_page_chat_scroll_mode_title)) },
+                        description = { Text(stringResource(R.string.setting_display_page_chat_scroll_mode_desc)) },
+                    ) {
+                        ConnectedChoiceButtons(
+                            options = ChatScrollMode.entries,
+                            selected = displaySetting.chatScrollMode,
+                            onSelect = { updateDisplaySetting(displaySetting.copy(chatScrollMode = it)) },
+                        ) { mode, selected ->
+                            ConnectedChoiceLabel(
+                                text = stringResource(
+                                    when (mode) {
+                                        ChatScrollMode.PIN_MESSAGE -> R.string.setting_display_page_chat_scroll_mode_pin
+                                        ChatScrollMode.FOLLOW_REPLY -> R.string.setting_display_page_chat_scroll_mode_follow
+                                    }
+                                ),
+                                selected = selected,
+                            )
+                        }
+                    }
                     FormItem(
                         label = { Text(stringResource(R.string.setting_display_page_notification_message_generated)) },
                         description = { Text(stringResource(R.string.setting_display_page_notification_message_generated_desc)) },
@@ -1536,6 +1549,7 @@ internal enum class AppLanguage(val tag: String, val labelRes: Int? = null, val 
     RUSSIAN("ru", label = "🇷🇺 Русский"),
     ARABIC("ar", label = "🇸🇦 العربية"),
     GERMAN("de", label = "🇩🇪 Deutsch"),
+    THAI("th", label = "🇹🇭 ไทย"),
 }
 
 @Composable

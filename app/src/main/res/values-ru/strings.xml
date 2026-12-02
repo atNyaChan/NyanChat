@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">Синтез и распознавание речи</string>
   <string name="setting_page_tts_service_desc">Настроить поставщиков службы преобразования текста в речь</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">Для чата NyanChat нужен провайдер моделей. Следуйте инструкции быстрого старта, чтобы настроить провайдера и модель по умолчанию, или перенесите историю чатов из DeepSeek.</string>
-  <string name="quick_start_card_title">Модели пока недоступны</string>
   <string name="quick_start_page_current_service">Текущий: %1$s</string>
   <string name="quick_start_page_deepseek_api_desc">Аккаунт на сайте и API оплачиваются отдельно: создайте API-ключ и пополните баланс на платформе DeepSeek, введите его во встроенном провайдере DeepSeek и добавьте модели, затем установите её как модель по умолчанию на вкладке «Общие».</string>
   <string name="quick_start_page_deepseek_api_title">Подключите API DeepSeek</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">Шрифт чата</string>
   <string name="setting_display_page_chat_list_model_icon_desc">Показывать значки моделей на странице чата</string>
   <string name="setting_display_page_chat_list_model_icon_title">Показывать значок модели</string>
+<string name="setting_display_page_chat_scroll_mode_desc">Оставляйте сообщение вверху или прокручивайте вместе с ответом</string>
+<string name="setting_display_page_chat_scroll_mode_follow">Следовать за ответом</string>
+<string name="setting_display_page_chat_scroll_mode_pin">Закрепить моё сообщение</string>
+<string name="setting_display_page_chat_scroll_mode_title">После отправки</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">Автоматически сворачивать блоки кода по умолчанию</string>
   <string name="setting_display_page_code_block_auto_collapse_title">Автосворачивание блоков кода</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">Автоматически переносить длинные строки в блоках кода</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">Пользовательский шрифт</string>
   <string name="setting_display_page_default_font_weight_desc">Установить вес шрифта. Диапазон: 100 - 900, оставьте пустым для значения по умолчанию.</string>
   <string name="setting_display_page_default_font_weight_title">Вес шрифта по умолчанию</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">Автоматически прокручивать вниз при генерации ответа ИИ</string>
-  <string name="setting_display_page_enable_auto_scroll_title">Автопрокрутка</string>
   <string name="setting_display_page_enable_blur_effect_desc">Добавить эффект размытия или стекла элементам главного экрана</string>
   <string name="setting_display_page_enable_blur_effect_title">Эффект размытия/стекла</string>
   <string name="setting_display_page_enable_latex_rendering_desc">Отображать математические выражения и формулы с использованием синтаксиса LaTeX</string>

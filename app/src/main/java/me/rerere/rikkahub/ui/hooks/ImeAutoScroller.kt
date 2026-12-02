@@ -17,26 +17,27 @@ import androidx.compose.ui.platform.LocalDensity
 /**
  * 键盘弹出时把列表往下滚一段，保证输入框上方的最后一条消息不会被挡住。
  *
- * [enabled] 返回 false 时只记下当前键盘高度、不做滚动：聊天页在把某条用户消息置顶期间会关掉它，
- * 否则键盘收起时的滚动会抢走滚动动画的半路，把锚点挤下去。跳过滚动时也同步高度，
- * 再打开时才不会把攒下的位移一次滚出来。
+ * [canScroll] 按键盘高度变化 delta 决定要不要跟着滚；不滚时高度照样记下，下次按新的差值算。
+ * 聊天页在把某条用户消息置顶期间会关掉收起方向的滚动，否则键盘收起时的滚动会抢走滚动动画的半路，
+ * 把锚点挤下去；弹出键盘（delta > 0）照常往上滚。
  */
 @Composable
 fun ImeLazyListAutoScroller(
     lazyListState: LazyListState,
-    enabled: () -> Boolean = { true },
+    canScroll: (delta: Int) -> Boolean = { true },
 ) {
     val ime = WindowInsets.ime
     val localDensity = LocalDensity.current
-    val currentEnabled by rememberUpdatedState(enabled)
+    val currentCanScroll by rememberUpdatedState(canScroll)
     var imeHeigh by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         snapshotFlow {
             ime.getBottom(localDensity)
         }.collect { keyboardHeight ->
             if (keyboardHeight > 0) {
-                if (currentEnabled()) {
-                    lazyListState.scrollBy((keyboardHeight - imeHeigh).toFloat())
+                val delta = keyboardHeight - imeHeigh
+                if (currentCanScroll(delta)) {
+                    lazyListState.scrollBy(delta.toFloat())
                 }
                 imeHeigh = keyboardHeight
             }

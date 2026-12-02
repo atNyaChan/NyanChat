@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import me.rerere.ai.ui.UIMessagePart
+import me.rerere.rikkahub.data.model.ChatDraft
 import kotlin.uuid.Uuid
 
 class ChatInputState {
@@ -27,7 +28,7 @@ class ChatInputState {
     var editingReasoningEncoded by mutableStateOf(false)
         private set
     private var dropReasoningMetadata by mutableStateOf(false)
-    private var editingParts: List<UIMessagePart>? = null
+    private var editingParts by mutableStateOf<List<UIMessagePart>?>(null)
     private var editingAttachmentUrls: Set<String> = emptySet()
 
     fun clearInput() {
@@ -42,6 +43,39 @@ class ChatInputState {
     }
 
     fun isEditing() = editingMessage != null
+
+    /** 退出编辑，保留输入的文字和新加的附件；原消息的附件仍归原消息 */
+    fun exitEditing() {
+        val original = editingParts.orEmpty()
+        messageContent = messageContent.filter { it !in original }
+        editingMessage = null
+        editingReasoning = null
+        editingReasoningEncoded = false
+        dropReasoningMetadata = false
+        editingParts = null
+        editingAttachmentUrls = emptySet()
+    }
+
+    fun toDraft(): ChatDraft = ChatDraft(
+        text = textContent.text.toString(),
+        parts = messageContent,
+        editingMessageId = editingMessage,
+        editingParts = editingParts.takeIf { editingMessage != null },
+        editingReasoning = editingReasoning?.text?.toString(),
+        editingReasoningEncoded = editingReasoningEncoded,
+        dropReasoningMetadata = dropReasoningMetadata,
+    )
+
+    fun restoreDraft(draft: ChatDraft) {
+        textContent.setTextAndPlaceCursorAtEnd(draft.text)
+        messageContent = draft.parts
+        editingMessage = draft.editingMessageId
+        editingParts = draft.editingParts
+        editingAttachmentUrls = draft.editingParts.orEmpty().mapNotNull { it.attachmentUrlOrNull() }.toSet()
+        editingReasoning = draft.editingReasoning?.let { TextFieldState(it) }
+        editingReasoningEncoded = draft.editingReasoningEncoded
+        dropReasoningMetadata = draft.dropReasoningMetadata
+    }
 
     fun setMessageText(text: String) {
         textContent.setTextAndPlaceCursorAtEnd(text)

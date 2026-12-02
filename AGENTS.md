@@ -254,7 +254,7 @@ merges in git history, but NEVER let git auto-merge file contents.
 - NEVER use default `git merge`, `git rebase`, `git cherry-pick`, `git pull`.
 - NEVER resolve conflict markers (`<<<<<<<`). With `-s ours` they cannot appear; if you see any,
   abort immediately and stop.
-- NEVER copy upstream files wholesale over ours.
+- NEVER copy upstream files wholesale over ours *without checking it*.
 - **NEVER run `git commit` yourself — under any circumstances, including for an upstream sync,
   a cleanup, or after a “done” instruction.** Leaving the ported changes staged (or the merge in
   progress) and handing over is the agent’s final step of a sync; the user reviews, builds and

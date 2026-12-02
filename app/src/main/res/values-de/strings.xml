@@ -1166,8 +1166,6 @@
   <string name="setting_page_tts_asr">Sprachsynthese und -erkennung</string>
   <string name="setting_page_tts_service_desc">Konfiguriere Anbieter für Sprachausgabe und Spracherkennung</string>
   <!-- Quick start -->
-  <string name="quick_start_card_desc">NyanChat benötigt einen Modellanbieter zum Chatten. Folge dem Schnellstart, um einen Anbieter und ein Standardmodell einzurichten, oder migriere deinen Chatverlauf von DeepSeek.</string>
-  <string name="quick_start_card_title">Noch keine Modelle verfügbar</string>
   <string name="quick_start_page_current_service">Aktuell: %1$s</string>
   <string name="quick_start_page_deepseek_api_desc">Dein Website-Konto und die API werden separat abgerechnet: Erstelle einen API-Schlüssel und lade auf der DeepSeek Platform Guthaben auf, trage ihn beim integrierten DeepSeek-Anbieter ein und füge Modelle hinzu, dann lege es im Tab Allgemein als Standardmodell fest.</string>
   <string name="quick_start_page_deepseek_api_title">DeepSeek-API verbinden</string>
@@ -1238,6 +1236,10 @@
   <string name="setting_display_page_chat_font_family_title">Chat-Schriftart</string>
   <string name="setting_display_page_chat_list_model_icon_desc">Modellsymbole auf der Chat-Seite anzeigen</string>
   <string name="setting_display_page_chat_list_model_icon_title">Modellsymbol anzeigen</string>
+<string name="setting_display_page_chat_scroll_mode_desc">Deine Nachricht oben halten oder mit der Antwort mitscrollen</string>
+<string name="setting_display_page_chat_scroll_mode_follow">Antwort folgen</string>
+<string name="setting_display_page_chat_scroll_mode_pin">Meine Nachricht anheften</string>
+<string name="setting_display_page_chat_scroll_mode_title">Nach dem Senden</string>
   <string name="setting_display_page_code_block_auto_collapse_desc">Codeblöcke standardmäßig automatisch einklappen</string>
   <string name="setting_display_page_code_block_auto_collapse_title">Codeblöcke automatisch einklappen</string>
   <string name="setting_display_page_code_block_auto_wrap_desc">Lange Zeilen in Codeblöcken automatisch umbrechen</string>
@@ -1252,8 +1254,6 @@
   <string name="setting_display_page_custom_font_title">Eigene Schriftart</string>
   <string name="setting_display_page_default_font_weight_desc">Schriftstärke der Schriftart festlegen. Bereich: 100 - 900, leer lassen, um den Standardwert zu verwenden.</string>
   <string name="setting_display_page_default_font_weight_title">Standard-Schriftstärke</string>
-  <string name="setting_display_page_enable_auto_scroll_desc">Automatisch nach unten scrollen, während die KI eine Antwort generiert</string>
-  <string name="setting_display_page_enable_auto_scroll_title">Automatisches Scrollen</string>
   <string name="setting_display_page_enable_blur_effect_desc">Weichzeichner- oder Glaseffekt auf UI-Elemente der Startseite anwenden</string>
   <string name="setting_display_page_enable_blur_effect_title">Weichzeichner-/Glaseffekt</string>
   <string name="setting_display_page_enable_latex_rendering_desc">Stellt mathematische Ausdrücke und Formeln mit LaTeX-Syntax dar</string>

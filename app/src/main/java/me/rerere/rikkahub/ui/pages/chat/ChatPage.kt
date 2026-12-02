@@ -52,7 +52,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toFile
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.ui.toast.ToastType
 import dev.chrisbanes.haze.HazeState
@@ -71,6 +70,7 @@ import me.rerere.hugeicons.stroke.MessageAdd01
 import me.rerere.hugeicons.stroke.MoreVertical
 import me.rerere.hugeicons.stroke.Share04
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.datastore.ChatScrollMode
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.getSelectedASRProvider
 import me.rerere.rikkahub.data.files.FilesManager
@@ -269,55 +269,9 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null) {
         refreshRequestWordCount()
     }
 
-    // 初始化输入状态（处理传入的 files 和 text 参数）
+    // 处理传入的 files 和 text 参数，和草稿的先后由 VM 决定
     LaunchedEffect(files, text) {
-        if (files.isNotEmpty()) {
-            // 每个来源文件各自查 MIME 并复制到输入框临时目录，两个列表一一对应，避免下标错位
-            val parts = buildList {
-                files.forEach { source ->
-                    val localUri = filesManager.createChatFilesByContents(listOf(source)).firstOrNull()
-                        ?: return@forEach
-                    val localFile = runCatching { localUri.toFile() }.getOrNull()
-                    val type = filesManager.getFileMimeType(source)
-                        ?: localFile?.let(filesManager::guessLocalFileMimeType)
-                    when {
-                        type?.startsWith("image/") == true ->
-                            add(UIMessagePart.Image(url = localUri.toString()))
-
-                        type?.startsWith("video/") == true ->
-                            add(UIMessagePart.Video(url = localUri.toString()))
-
-                        type?.startsWith("audio/") == true ->
-                            add(UIMessagePart.Audio(url = localUri.toString()))
-                    }
-                }
-            }
-            val dedupedUrls = filesManager.dedupeTempAttachments(
-                candidates = parts.mapNotNull { part ->
-                    when (part) {
-                        is UIMessagePart.Image -> part.url
-                        is UIMessagePart.Video -> part.url
-                        is UIMessagePart.Audio -> part.url
-                        else -> null
-                    }
-                }.map { Uri.parse(it) },
-                existingUrls = emptyList(),
-            ).accepted.mapTo(mutableSetOf()) { it.toString() }
-            inputState.messageContent = parts.filter { part ->
-                val url = when (part) {
-                    is UIMessagePart.Image -> part.url
-                    is UIMessagePart.Video -> part.url
-                    is UIMessagePart.Audio -> part.url
-                    else -> null
-                }
-                url != null && url in dedupedUrls
-            }
-        }
-        text?.base64Decode()?.let { decodedText ->
-            if (decodedText.isNotEmpty()) {
-                inputState.setMessageText(decodedText)
-            }
-        }
+        vm.applyIncomingContent(files, text?.base64Decode())
     }
 
     val chatListState = rememberLazyListState()
@@ -463,7 +417,9 @@ private fun ChatPageContent(
     var showDeleteConfirm by remember { mutableStateOf(false) }
     // 概览页有自己的列表，用来让顶栏胶囊背景跟随概览滚动
     val previewListState = rememberLazyListState()
-    val chatScrollAnchor = remember { ChatScrollAnchorState() }
+    val chatScrollAnchor = remember(setting.displaySetting.chatScrollMode) {
+        ChatScrollAnchorState(followReply = setting.displaySetting.chatScrollMode == ChatScrollMode.FOLLOW_REPLY)
+    }
     val generatingMessageId by vm.generatingMessageId.collectAsStateWithLifecycle()
     // 生成中的统计快照：每 0.1s 推送一次，不跟随每个流式 chunk 重算
     val statsSnapshot by vm.streamingStats.collectAsStateWithLifecycle()
@@ -680,7 +636,7 @@ private fun ChatPageContent(
                         vm.updateConversationNode(nodeId, update)
                     },
                     onClickSuggestion = { suggestion ->
-                        inputState.editingMessage = null
+                        inputState.exitEditing()
                         inputState.setMessageText(suggestion)
                     },
                     onTranslate = { message, locale ->
