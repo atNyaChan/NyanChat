@@ -41,7 +41,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalScrollCaptureInProgress
@@ -258,20 +258,26 @@ private fun ChatListNormal(
     var isRecentScroll by remember { mutableStateOf(false) }
     val conversationUpdated by rememberUpdatedState(conversation)
     val density = LocalDensity.current
-    val activity = LocalContext.current as? me.rerere.rikkahub.RouteActivity
+    val activity = LocalActivity.current as? me.rerere.rikkahub.RouteActivity
     // 「关闭」背景效果时不给消息加标题栏方向的偏移，也不绘制顶部渐隐遮罩
     val titleBarScrim = settings.displaySetting.enableTitleBarScrim
+    // 监听器只注册一次，设置和内边距要实时读：首次组合时设置可能还是 Settings.dummy()
+    val currentDisplaySetting by rememberUpdatedState(settings.displaySetting)
+    val currentInnerPadding by rememberUpdatedState(innerPadding)
+    val currentTitleBarScrim by rememberUpdatedState(titleBarScrim)
 
     DisposableEffect(Unit) {
         val listener: (Boolean) -> Boolean = { isVolumeUp ->
-            if (settings.displaySetting.enableVolumeKeyScroll) {
+            val displaySetting = currentDisplaySetting
+            if (displaySetting.enableVolumeKeyScroll) {
                 // 列表视口包含标题栏和输入区遮住的部分，翻页时只按可见区域计算
+                val padding = currentInnerPadding
                 val coveredPx = with(density) {
-                    val topPadding = if (titleBarScrim) innerPadding.calculateTopPadding() else 0.dp
-                    (topPadding + 32.dp + innerPadding.calculateBottomPadding()).toPx()
+                    val topPadding = if (currentTitleBarScrim) padding.calculateTopPadding() else 0.dp
+                    (topPadding + 32.dp + padding.calculateBottomPadding()).toPx()
                 }
                 val scrollAmount = (state.layoutInfo.viewportSize.height - coveredPx) *
-                    settings.displaySetting.volumeKeyScrollRatio
+                    displaySetting.volumeKeyScrollRatio
                 scope.launch { state.scrollBy(if (isVolumeUp) -scrollAmount else scrollAmount) }
                 true
             } else false

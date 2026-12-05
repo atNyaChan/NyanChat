@@ -313,8 +313,13 @@ private fun MediaProviderSheet(
         initial = initial,
         confirmText = confirmText,
         onConfirm = { provider ->
-            // 没填模型 ID 的行不保存
-            onConfirm(provider.copyProvider(models = provider.models.filter { it.modelId.isNotBlank() }))
+            // 没填模型 ID 的模型、没填名字的请求头不保存
+            onConfirm(
+                provider.copyProvider(
+                    models = provider.models.filter { it.modelId.isNotBlank() },
+                    customHeaders = provider.customHeaders.filter { it.name.isNotBlank() },
+                )
+            )
         },
         onDismiss = onDismiss,
     ) { provider, onValueChange, modifier ->

@@ -51,6 +51,7 @@ import me.rerere.rikkahub.ui.theme.LocalDarkMode
 import me.rerere.rikkahub.ui.theme.codeFontFeatureSettings
 import me.rerere.rikkahub.utils.plus
 import me.rerere.search.DoubaoSearchMode
+import me.rerere.search.KimiSearchService
 import me.rerere.search.SearchService
 import me.rerere.search.SearchServiceOptions
 import org.koin.androidx.compose.koinViewModel
@@ -231,6 +232,9 @@ private fun CardGroupScope.SearchServiceOptionsEditor(
         is SearchServiceOptions.DeepSeekOptions -> {
             DeepSeekOptions(options) { onUpdateOptions(it) }
         }
+        is SearchServiceOptions.KimiOptions -> {
+            KimiOptions(options) { onUpdateOptions(it) }
+        }
         is SearchServiceOptions.CustomJsOptions -> {
             CustomJsOptions(options) { onUpdateOptions(it) }
         }
@@ -244,6 +248,7 @@ private fun CardGroupScope.textItem(
     label: @Composable () -> Unit,
     placeholder: (@Composable () -> Unit)? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    supportingText: (@Composable () -> Unit)? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
@@ -258,6 +263,7 @@ private fun CardGroupScope.textItem(
             singleLine = singleLine,
             minLines = minLines,
             maxLines = maxLines,
+            supportingText = supportingText,
             textStyle = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -444,6 +450,23 @@ private fun CardGroupScope.DeepSeekOptions(
     onUpdateOptions: (SearchServiceOptions.DeepSeekOptions) -> Unit
 ) {
     ApiKeyItem(options.apiKey) { onUpdateOptions(options.copy(apiKey = it)) }
+}
+
+private fun CardGroupScope.KimiOptions(
+    options: SearchServiceOptions.KimiOptions,
+    onUpdateOptions: (SearchServiceOptions.KimiOptions) -> Unit
+) {
+    ApiKeyItem(options.apiKey) { onUpdateOptions(options.copy(apiKey = it)) }
+
+    textItem(
+        value = options.baseUrl,
+        onValueChange = { onUpdateOptions(options.copy(baseUrl = it.trim())) },
+        label = { Text(stringResource(R.string.search_detail_api_url)) },
+        placeholder = { Text(KimiSearchService.DEFAULT_BASE_URL) },
+        supportingText = {
+            Text("${KimiSearchService.DEFAULT_BASE_URL} / ${KimiSearchService.GLOBAL_BASE_URL}")
+        },
+    )
 }
 
 private fun CardGroupScope.MetasoOptions(

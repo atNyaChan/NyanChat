@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import me.rerere.ai.provider.CustomHeader
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Delete01
@@ -28,6 +29,7 @@ import me.rerere.hugeicons.stroke.View
 import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.mediagen.model.MediaGenerationModel
 import me.rerere.mediagen.model.MediaKind
+import me.rerere.mediagen.provider.MediaGenerationCustomHeader
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.ui.CardGroup
@@ -35,6 +37,7 @@ import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.SelectTextField
+import me.rerere.rikkahub.ui.pages.assistant.detail.CustomRequestProperties
 import kotlin.reflect.KClass
 
 val MediaGenerationProviderSetting.typeName: String
@@ -212,6 +215,18 @@ fun MediaGenerationProviderConfigure(
                 leadingContent = { CardGroupIcon(HugeIcons.Add01) },
             )
         }
+
+        // 与聊天提供商共用同一套请求头编辑器
+        CustomRequestProperties(
+            headers = setting.customHeaders.map { CustomHeader(it.name, it.value) },
+            onUpdateHeaders = { headers ->
+                onValueChange(
+                    setting.copyProvider(
+                        customHeaders = headers.map { MediaGenerationCustomHeader(it.name, it.value) }
+                    )
+                )
+            },
+        )
 
         footer?.invoke()
     }

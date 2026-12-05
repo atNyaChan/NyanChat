@@ -16,6 +16,8 @@ import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.files.withRuntimeLocalUrls
 import me.rerere.rikkahub.data.model.Conversation
 import me.rerere.rikkahub.utils.JsonInstant
+import me.rerere.rikkahub.utils.replaceLoneSurrogates
+import me.rerere.rikkahub.utils.splitSqliteMergedSurrogates
 import java.io.File
 import java.time.Instant
 import kotlin.time.toJavaInstant
@@ -740,6 +742,8 @@ private data class MessageCacheTexts(
         combineContentText(contents, listOf(user, body, reasoning, tool))
 }
 
+// 落单的代理字符会被 SQLite 和下一个字符拼在一起，存进去的内容和这里算出来的永远对不上，
+// 所以索引文本先清理掉，再落库。
 private fun UIMessage.extractCacheTexts(): MessageCacheTexts {
     val textParts = parts.filterIsInstance<UIMessagePart.Text>()
         .map(UIMessagePart.Text::text)
@@ -747,13 +751,14 @@ private fun UIMessage.extractCacheTexts(): MessageCacheTexts {
         .joinToString("\n")
     val isUser = role == MessageRole.USER
     return MessageCacheTexts(
-        user = if (isUser) textParts else "",
-        body = if (isUser) "" else textParts,
+        user = (if (isUser) textParts else "").replaceLoneSurrogates(),
+        body = (if (isUser) "" else textParts).replaceLoneSurrogates(),
         reasoning = parts.filterIsInstance<UIMessagePart.Reasoning>()
             .map(UIMessagePart.Reasoning::reasoning)
             .filter(String::isNotBlank)
-            .joinToString("\n"),
-        tool = toolCacheText(),
+            .joinToString("\n")
+            .replaceLoneSurrogates(),
+        tool = toolCacheText().replaceLoneSurrogates(),
     )
 }
 
@@ -819,6 +824,19 @@ private fun Cursor.cacheRowTexts(): List<String> = listOf(
 private fun UIMessage.createdAtInstant(): Instant =
     createdAt.toInstant(TimeZone.currentSystemDefault()).toJavaInstant()
 
+/**
+ * 解析消息节点 JSON。
+ * 旧版本写入的落单代理字符可能吞掉了 JSON 里的引号或反斜杠，先尝试还原，仍失败则跳过该节点。
+ */
+private fun decodeNodeMessages(json: String): List<UIMessage>? {
+    runCatching { JsonInstant.decodeFromString<List<UIMessage>>(json) }.onSuccess { return it }
+    val repaired = json.splitSqliteMergedSurrogates()
+    if (repaired != json) {
+        runCatching { JsonInstant.decodeFromString<List<UIMessage>>(repaired) }.onSuccess { return it }
+    }
+    return null
+}
+
 internal fun rebuildMessageSearchCache(db: SupportSQLiteDatabase) {
     db.execSQL("DELETE FROM message_search_cache")
     db.query("SELECT id FROM conversationentity").use { conversations ->
@@ -835,7 +853,7 @@ internal fun rebuildMessageSearchCache(db: SupportSQLiteDatabase) {
             ).use { nodes ->
                 while (nodes.moveToNext()) {
                     val nodeId = nodes.getString(0)
-                    val messages = JsonInstant.decodeFromString<List<UIMessage>>(nodes.getString(1))
+                    val messages = decodeNodeMessages(nodes.getString(1)) ?: continue
                     messages.forEach { message ->
                         val texts = message.extractCacheTexts()
                         if (!texts.isBlank) {

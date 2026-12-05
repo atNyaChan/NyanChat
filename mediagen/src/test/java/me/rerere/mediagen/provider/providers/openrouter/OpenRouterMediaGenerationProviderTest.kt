@@ -15,6 +15,7 @@ import me.rerere.mediagen.model.MediaGenerationModel
 import me.rerere.mediagen.model.MediaGenerationRequest
 import me.rerere.mediagen.model.MediaGenerationStatus
 import me.rerere.mediagen.model.MediaKind
+import me.rerere.mediagen.provider.MediaGenerationCustomHeader
 import me.rerere.mediagen.provider.MediaGenerationManager
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
 import me.rerere.mediagen.provider.providers.MediaGenerationApiException
@@ -357,6 +358,58 @@ class OpenRouterMediaGenerationProviderTest {
             MediaGenerationProviderSetting.Volcengine(apiKey = "key")
                 .downloadHeaders("https://ark.cn-beijing.volces.com/api/v3/a.mp4")
                 .isEmpty()
+        )
+    }
+
+    @Test
+    fun customHeadersOverrideBuiltInHeadersOnEveryRequest() = runBlocking {
+        val requests = mutableListOf<Request>()
+        val manager = MediaGenerationManager(fakeClient(requests) { request ->
+            if (request.method == "POST") {
+                jsonResponse(request, """{"id":"job-1","polling_url":"/api/v1/videos/job-1","status":"pending"}""", 202)
+            } else {
+                jsonResponse(request, """{"id":"job-1","status":"in_progress"}""")
+            }
+        })
+        val setting = setting.copy(
+            customHeaders = listOf(
+                MediaGenerationCustomHeader("X-Relay-Token", "relay"),
+                MediaGenerationCustomHeader("authorization", "Bearer override"),
+                MediaGenerationCustomHeader(" ", "ignored"),
+            )
+        )
+
+        manager.create(setting, videoModel, MediaGenerationRequest(prompt = "cat")).getOrThrow()
+        manager.query(setting, videoModel, "job-1").getOrThrow()
+
+        assertEquals(2, requests.size)
+        requests.forEach { request ->
+            assertEquals("relay", request.header("X-Relay-Token"))
+            assertEquals(listOf("Bearer override"), request.headers("Authorization"))
+            assertEquals("RikkaHub", request.header("X-Title"))
+        }
+    }
+
+    @Test
+    fun downloadHeadersCarryCustomHeadersOnlyToTheApiHost() {
+        val setting = setting.copy(
+            customHeaders = listOf(
+                MediaGenerationCustomHeader("X-Relay-Token", "relay"),
+                MediaGenerationCustomHeader("AUTHORIZATION", "Bearer override"),
+            )
+        )
+
+        assertEquals(
+            mapOf("X-Relay-Token" to "relay", "AUTHORIZATION" to "Bearer override"),
+            setting.downloadHeaders("https://openrouter.ai/api/v1/videos/job-1/content?index=0"),
+        )
+        assertTrue(setting.downloadHeaders("https://storage.example.com/video.mp4").isEmpty())
+        assertEquals(
+            mapOf("X-Relay-Token" to "relay"),
+            MediaGenerationProviderSetting.Volcengine(
+                apiKey = "key",
+                customHeaders = listOf(MediaGenerationCustomHeader("X-Relay-Token", "relay")),
+            ).downloadHeaders("https://ark.cn-beijing.volces.com/api/v3/a.mp4"),
         )
     }
 }
