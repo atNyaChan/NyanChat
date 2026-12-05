@@ -199,13 +199,14 @@ sealed class ASRProviderSetting {
 
     companion object {
         val Types by lazy {
+            // 按英文名首字母排序，供提供商类型下拉框直接使用
             listOf(
-                OpenAIRealtime::class,
                 DashScope::class,
-                Volcengine::class,
-                MiMo::class,
-                Step::class,
                 DeepSeek::class,
+                MiMo::class,
+                OpenAIRealtime::class,
+                Step::class,
+                Volcengine::class,
             )
         }
     }

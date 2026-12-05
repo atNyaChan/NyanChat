@@ -293,13 +293,14 @@ sealed class MediaGenerationProviderSetting {
 
     companion object {
         val Types by lazy {
+            // 按英文名首字母排序，供提供商类型下拉框直接使用
             listOf(
-                OpenAI::class,
                 Aliyun::class,
-                Volcengine::class,
-                MiniMax::class,
-                OpenRouter::class,
                 ApiMart::class,
+                MiniMax::class,
+                OpenAI::class,
+                OpenRouter::class,
+                Volcengine::class,
             )
         }
     }

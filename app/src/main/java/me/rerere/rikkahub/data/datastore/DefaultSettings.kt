@@ -22,18 +22,17 @@ internal val DEFAULT_ASSISTANTS = listOf(
 )
 
 val DEFAULT_SYSTEM_TTS_ID = Uuid.parse("026a01a2-c3a0-4fd5-8075-80e03bdef200")
+
+/**
+ *  只内置系统 TTS：
+ * 每次读写设置时 [withBuiltInDefaults] 都会把这里缺失的提供商补回来，
+ * 因此这里每多一项就多一个删不掉的内置提供商，其它提供商一律由用户自己添加。
+ */
 internal val DEFAULT_TTS_PROVIDERS = listOf(
     TTSProviderSetting.SystemTTS(
         id = DEFAULT_SYSTEM_TTS_ID,
         name = "",
     ),
-    TTSProviderSetting.OpenAI(
-        id = Uuid.parse("e36b22ef-ca82-40ab-9e70-60cad861911c"),
-        name = "AiHubMix",
-        baseUrl = "https://aihubmix.com/v1",
-        model = "gpt-4o-mini-tts",
-        voice = "alloy",
-    )
 )
 
 val DEFAULT_MODE_INJECTIONS = listOf(

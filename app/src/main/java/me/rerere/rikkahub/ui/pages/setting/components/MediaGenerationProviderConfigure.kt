@@ -64,6 +64,7 @@ private fun mediaProviderTypeName(providerClass: KClass<out MediaGenerationProvi
         MediaGenerationProviderSetting.Volcengine::class -> stringResource(R.string.media_provider_type_volcengine)
         MediaGenerationProviderSetting.MiniMax::class -> "MiniMax"
         MediaGenerationProviderSetting.OpenRouter::class -> "OpenRouter"
+        MediaGenerationProviderSetting.ApiMart::class -> "APIMart"
         else -> providerClass.simpleName ?: "Unknown"
     }
 
@@ -76,6 +77,7 @@ private fun MediaGenerationProviderSetting.switchTo(
     MediaGenerationProviderSetting.Volcengine::class -> MediaGenerationProviderSetting.Volcengine(id = id)
     MediaGenerationProviderSetting.MiniMax::class -> MediaGenerationProviderSetting.MiniMax(id = id)
     MediaGenerationProviderSetting.OpenRouter::class -> MediaGenerationProviderSetting.OpenRouter(id = id)
+    MediaGenerationProviderSetting.ApiMart::class -> MediaGenerationProviderSetting.ApiMart(id = id)
     else -> this
 }
 

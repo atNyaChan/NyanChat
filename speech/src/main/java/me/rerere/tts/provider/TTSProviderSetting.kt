@@ -327,20 +327,21 @@ sealed class TTSProviderSetting {
 
     companion object {
         val Types by lazy {
+            // 按英文名首字母排序，供提供商类型下拉框直接使用
             listOf(
-                OpenAI::class,
-                Gemini::class,
-                SystemTTS::class,
-                MiniMax::class,
-                Qwen::class,
-                Groq::class,
-                XAI::class,
-                MiMo::class,
-                ElevenLabs::class,
-                Step::class,
-                FishAudio::class,
-                Volcengine::class,
                 DeepSeek::class,
+                ElevenLabs::class,
+                FishAudio::class,
+                Gemini::class,
+                Groq::class,
+                MiniMax::class,
+                MiMo::class,
+                OpenAI::class,
+                Qwen::class,
+                Step::class,
+                SystemTTS::class,
+                Volcengine::class,
+                XAI::class,
             )
         }
     }
