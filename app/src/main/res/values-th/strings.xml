@@ -1382,6 +1382,7 @@
   <string name="setting_provider_page_add_provider_override">เพิ่มการแทนที่ผู้ให้บริการ</string>
   <string name="setting_provider_page_advanced_settings">การตั้งค่าขั้นสูง</string>
   <string name="setting_provider_page_api_base_url">URL ฐานของ API</string>
+  <string name="setting_provider_page_api_base_url_v1_hint">ลงท้ายด้วย /v1</string>
   <string name="setting_provider_page_api_key">คีย์ API</string>
   <string name="setting_provider_page_api_path">พาธ API</string>
   <string name="setting_provider_page_avaliable_models">โมเดลที่ใช้ได้</string>
@@ -1390,6 +1391,8 @@
   <string name="setting_provider_page_basic_settings">การตั้งค่าพื้นฐาน</string>
   <string name="setting_provider_page_cache_read_price">ราคาอ่านแคช</string>
   <string name="setting_provider_page_cache_write_price">ราคาเขียนแคช</string>
+  <string name="setting_provider_page_cannot_delete_message">ผู้ให้บริการรายนี้ยังมีโมเดลอยู่ สามารถลบได้เฉพาะผู้ให้บริการที่ไม่มีโมเดลเท่านั้น</string>
+  <string name="setting_provider_page_cannot_delete_title">ไม่สามารถลบผู้ให้บริการโมเดลได้</string>
   <string name="setting_provider_page_chat_model">แชท</string>
   <string name="setting_provider_page_chatgpt_disclaimer">ใช้การสมัครสมาชิก ChatGPT ของคุณผ่านแบ็กเอนด์ Codex เป็นฟีเจอร์ทดลอง: OpenAI อาจเปลี่ยนแปลงหรือจำกัดสิ่งนี้ได้ทุกเมื่อ</string>
   <string name="setting_provider_page_configure_provider_override">กำหนดค่าการแทนที่ผู้ให้บริการ</string>

@@ -1382,6 +1382,7 @@
   <string name="setting_provider_page_add_provider_override">Anbieter-Override hinzufügen</string>
   <string name="setting_provider_page_advanced_settings">Erweiterte Einstellungen</string>
   <string name="setting_provider_page_api_base_url">API-Basis-URL</string>
+  <string name="setting_provider_page_api_base_url_v1_hint">Endet auf /v1</string>
   <string name="setting_provider_page_api_key">API-Schlüssel</string>
   <string name="setting_provider_page_api_path">API-Pfad</string>
   <string name="setting_provider_page_avaliable_models">Verfügbare Modelle</string>
@@ -1390,6 +1391,8 @@
   <string name="setting_provider_page_basic_settings">Grundeinstellungen</string>
   <string name="setting_provider_page_cache_read_price">Preis für Cache-Lesen</string>
   <string name="setting_provider_page_cache_write_price">Preis für Cache-Schreiben</string>
+  <string name="setting_provider_page_cannot_delete_message">Dieser Anbieter enthält noch Modelle. Nur Anbieter ohne Modelle können gelöscht werden.</string>
+  <string name="setting_provider_page_cannot_delete_title">Modellanbieter kann nicht gelöscht werden</string>
   <string name="setting_provider_page_chat_model">Chat</string>
   <string name="setting_provider_page_chatgpt_disclaimer">Nutzt dein ChatGPT-Abonnement über das Codex-Backend. Experimentell: OpenAI kann dies jederzeit ändern oder einschränken.</string>
   <string name="setting_provider_page_configure_provider_override">Anbieter-Überschreibung konfigurieren</string>

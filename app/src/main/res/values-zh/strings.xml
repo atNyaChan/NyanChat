@@ -1382,6 +1382,7 @@
   <string name="setting_provider_page_add_provider_override">添加提供商重写</string>
   <string name="setting_provider_page_advanced_settings">高级设置</string>
   <string name="setting_provider_page_api_base_url">API Base URL</string>
+  <string name="setting_provider_page_api_base_url_v1_hint">以 /v1 结尾</string>
   <string name="setting_provider_page_api_key">API Key</string>
   <string name="setting_provider_page_api_path">API 路径</string>
   <string name="setting_provider_page_avaliable_models">可用模型</string>
@@ -1390,6 +1391,8 @@
   <string name="setting_provider_page_basic_settings">基本设置</string>
   <string name="setting_provider_page_cache_read_price">缓存读取价格</string>
   <string name="setting_provider_page_cache_write_price">缓存写入价格</string>
+  <string name="setting_provider_page_cannot_delete_message">该提供商仍然有模型，只能删除没有模型的提供商。</string>
+  <string name="setting_provider_page_cannot_delete_title">无法删除模型提供商</string>
   <string name="setting_provider_page_chat_model">聊天</string>
   <string name="setting_provider_page_chatgpt_disclaimer">通过 Codex 后端使用你的 ChatGPT 订阅。实验性功能：OpenAI 可能随时更改或限制此功能。</string>
   <string name="setting_provider_page_configure_provider_override">配置提供商重写</string>

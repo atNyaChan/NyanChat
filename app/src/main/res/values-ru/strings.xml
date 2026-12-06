@@ -1382,6 +1382,7 @@
   <string name="setting_provider_page_add_provider_override">Добавить переопределение поставщика</string>
   <string name="setting_provider_page_advanced_settings">Расширенные настройки</string>
   <string name="setting_provider_page_api_base_url">Базовый URL API</string>
+  <string name="setting_provider_page_api_base_url_v1_hint">Заканчивается на /v1</string>
   <string name="setting_provider_page_api_key">Ключ API</string>
   <string name="setting_provider_page_api_path">Путь API</string>
   <string name="setting_provider_page_avaliable_models">Доступные модели</string>
@@ -1390,6 +1391,8 @@
   <string name="setting_provider_page_basic_settings">Основные настройки</string>
   <string name="setting_provider_page_cache_read_price">Цена чтения кэша</string>
   <string name="setting_provider_page_cache_write_price">Цена записи кэша</string>
+  <string name="setting_provider_page_cannot_delete_message">У этого поставщика ещё есть модели. Удалять можно только поставщиков без моделей.</string>
+  <string name="setting_provider_page_cannot_delete_title">Нельзя удалить поставщика моделей</string>
   <string name="setting_provider_page_chat_model">Чат</string>
   <string name="setting_provider_page_chatgpt_disclaimer">Использует вашу подписку ChatGPT через бэкенд Codex. Экспериментально: OpenAI может изменить или ограничить это в любое время.</string>
   <string name="setting_provider_page_configure_provider_override">Настроить переопределение поставщика</string>

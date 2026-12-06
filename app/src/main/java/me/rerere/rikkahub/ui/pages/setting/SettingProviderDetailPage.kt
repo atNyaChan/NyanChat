@@ -172,6 +172,8 @@ fun SettingProviderDetailSheet(
     var internalProvider by remember(provider) { mutableStateOf(provider) }
     var showModelPicker by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
+    // 提供商仍有模型时不允许删除，改为提示先删除模型
+    var showHasModelsDialog by remember { mutableStateOf(false) }
     var showTestDialog by remember { mutableStateOf(false) }
     val customModelDialog = useEditState<Model> { edited ->
         internalProvider = internalProvider.addModel(edited.copy(displayName = edited.displayName.trim()))
@@ -313,8 +315,8 @@ fun SettingProviderDetailSheet(
                             .padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        // 账号类提供商没有可切换的类型，不显示选择器
-                        if (!internalProvider.builtIn && internalProvider is ProviderSetting.ApiKey) {
+                        // 账号类提供商没有可切换的类型，不显示选择器；内置提供商同样可以切换类型
+                        if (internalProvider is ProviderSetting.ApiKey) {
                             ProviderTypeSelectorCard(
                                 provider = internalProvider,
                                 onEdit = { internalProvider = it },
@@ -436,7 +438,11 @@ fun SettingProviderDetailSheet(
             ) {
                 IconButton(
                     onClick = {
-                        showDeleteDialog = true
+                        if (internalProvider.models.isEmpty()) {
+                            showDeleteDialog = true
+                        } else {
+                            showHasModelsDialog = true
+                        }
                     },
                     // 新增服务商尚未保存，无需提供删除
                     enabled = !internalProvider.builtIn && !isNew,
@@ -492,6 +498,20 @@ fun SettingProviderDetailSheet(
         },
         onDismiss = { showDeleteDialog = false },
     )
+
+    if (showHasModelsDialog) {
+        AlertDialog(
+            containerColor = MaterialTheme.colorScheme.surface,
+            onDismissRequest = { showHasModelsDialog = false },
+            title = { Text(stringResource(R.string.setting_provider_page_cannot_delete_title)) },
+            text = { Text(stringResource(R.string.setting_provider_page_cannot_delete_message)) },
+            confirmButton = {
+                TextButton(onClick = { showHasModelsDialog = false }) {
+                    Text(stringResource(R.string.common_ok))
+                }
+            },
+        )
+    }
 
     if (showModelPicker) {
         ModelPickerSheet(
@@ -866,6 +886,10 @@ private fun ProviderConfigFieldsCardGroup(
                         label = { Text(stringResource(R.string.setting_provider_page_api_base_url)) },
                         modifier = Modifier.fillMaxWidth(),
                         isError = provider.baseUrl.isNotBlank() && !provider.baseUrl.isValidBaseUrl(),
+                        // Claude 的地址约定以 /v1 结尾，和 Google 的 /v1beta 提示同款式
+                        supportingText = {
+                            Text(stringResource(R.string.setting_provider_page_api_base_url_v1_hint))
+                        },
                     )
                 })
             }
@@ -2333,7 +2357,7 @@ private fun ProviderOverrideSettings(
                             .padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        if (!internalProvider.builtIn && internalProvider is ProviderSetting.ApiKey) {
+                        if (internalProvider is ProviderSetting.ApiKey) {
                             ProviderTypeSelectorCard(
                                 provider = internalProvider,
                                 onEdit = { internalProvider = it },

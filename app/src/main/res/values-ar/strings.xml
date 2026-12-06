@@ -1382,6 +1382,7 @@
   <string name="setting_provider_page_add_provider_override">إضافة تجاوز للمزوّد</string>
   <string name="setting_provider_page_advanced_settings">إعدادات متقدمة</string>
   <string name="setting_provider_page_api_base_url">عنوان URL الأساسي لـ API</string>
+  <string name="setting_provider_page_api_base_url_v1_hint">ينتهي بـ /v1</string>
   <string name="setting_provider_page_api_key">مفتاح API</string>
   <string name="setting_provider_page_api_path">مسار API</string>
   <string name="setting_provider_page_avaliable_models">النماذج المتاحة</string>
@@ -1390,6 +1391,8 @@
   <string name="setting_provider_page_basic_settings">الإعدادات الأساسية</string>
   <string name="setting_provider_page_cache_read_price">سعر قراءة الذاكرة المؤقتة</string>
   <string name="setting_provider_page_cache_write_price">سعر كتابة الذاكرة المؤقتة</string>
+  <string name="setting_provider_page_cannot_delete_message">لا يزال هذا المزوّد يحتوي على نماذج. يمكن حذف المزوّدين الذين لا تحتوي على نماذج فقط.</string>
+  <string name="setting_provider_page_cannot_delete_title">تعذّر حذف مزوّد النماذج</string>
   <string name="setting_provider_page_chat_model">محادثة</string>
   <string name="setting_provider_page_chatgpt_disclaimer">يستخدم اشتراكك في ChatGPT عبر الواجهة الخلفية Codex. تجريبي: قد تغيّر OpenAI هذا أو تقيّده في أي وقت.</string>
   <string name="setting_provider_page_configure_provider_override">تكوين تجاوز للمزوّد</string>
