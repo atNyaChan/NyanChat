@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -49,9 +51,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -593,31 +592,31 @@ private fun buildCodePreviewHtml(code: String, language: String): String {
     }
 }
 
-class HighlightCodeVisualTransformation(
+/**
+ * 给可编辑的代码输入框加语法高亮。
+ *
+ * 旧实现用的是已弃用的 `VisualTransformation`，改成有状态输入框的 `OutputTransformation`：
+ * 只往缓冲区里加样式，不改动文本内容，因此光标位置与选区都不需要额外映射。
+ */
+class HighlightCodeOutputTransformation(
     val language: String,
     val highlighter: CodeHighlighter,
     val darkMode: Boolean
-) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val annotatedString = try {
-            val colorPalette = if (darkMode) AtomOneDarkPalette else AtomOneLightPalette
-            if (text.text.isEmpty()) {
-                AnnotatedString("")
-            } else {
-                val tokens = highlighter.highlight(text.text, language)
-                buildAnnotatedString {
-                    tokens.forEach { token ->
-                        buildHighlightText(token, colorPalette)
-                    }
+) : OutputTransformation {
+    override fun TextFieldBuffer.transformOutput() {
+        if (length == 0) return
+        val text = asCharSequence().toString()
+        val colorPalette = if (darkMode) AtomOneDarkPalette else AtomOneLightPalette
+        val highlighted = try {
+            buildAnnotatedString {
+                highlighter.highlight(text, language).forEach { token ->
+                    buildHighlightText(token, colorPalette)
                 }
             }
         } catch (e: Exception) {
-            AnnotatedString(text.text)
+            return
         }
-
-        return TransformedText(
-            text = annotatedString,
-            offsetMapping = OffsetMapping.Identity
-        )
+        highlighted.spanStyles.forEach { addStyle(it.item, it.start, it.end) }
+        highlighted.paragraphStyles.forEach { addStyle(it.item, it.start, it.end) }
     }
 }

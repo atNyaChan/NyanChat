@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -31,8 +32,9 @@ import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
 import me.rerere.rikkahub.ui.components.ui.SelectTextField
+import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.components.ui.DeleteConfirmDialog
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeVisualTransformation
+import me.rerere.rikkahub.ui.components.richtext.HighlightCodeOutputTransformation
 import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.rikkahub.ui.theme.JetbrainsMono
 import me.rerere.rikkahub.ui.theme.LocalDarkMode
@@ -233,38 +235,45 @@ fun CustomBodies(
                             label = { Text(stringResource(R.string.assistant_page_body_key)) },
                             modifier = Modifier.fillMaxWidth()
                         )
+                        val highlighter = LocalCodeHighlighter.current
+                        val darkMode = LocalDarkMode.current
+                        val bodyValueState = rememberSyncedTextFieldState(bodyValueString) { newString ->
+                            bodyValueString = newString
+                            try {
+                                val newJsonValue = jsonLenient.parseToJsonElement(newString)
+                                val updatedBodies = customBodies.toMutableList()
+                                updatedBodies[index] =
+                                    updatedBodies[index].copy(value = newJsonValue)
+                                onUpdate(updatedBodies)
+                                jsonParseError = null
+                            } catch (e: Exception) {
+                                jsonParseError =
+                                    context.getString(
+                                        R.string.assistant_page_invalid_json,
+                                        e.message?.take(100) ?: ""
+                                    )
+                            }
+                        }
+                        val bodyValueTransformation = remember(highlighter, darkMode) {
+                            HighlightCodeOutputTransformation(
+                                language = "json",
+                                highlighter = highlighter,
+                                darkMode = darkMode,
+                            )
+                        }
                         OutlinedTextField(
-                            value = bodyValueString,
-                            onValueChange = { newString ->
-                                bodyValueString = newString
-                                try {
-                                    val newJsonValue = jsonLenient.parseToJsonElement(newString)
-                                    val updatedBodies = customBodies.toMutableList()
-                                    updatedBodies[index] =
-                                        updatedBodies[index].copy(value = newJsonValue)
-                                    onUpdate(updatedBodies)
-                                    jsonParseError = null
-                                } catch (e: Exception) {
-                                    jsonParseError =
-                                        context.getString(
-                                            R.string.assistant_page_invalid_json,
-                                            e.message?.take(100) ?: ""
-                                        )
-                                }
-                            },
+                            state = bodyValueState,
                             label = { Text(stringResource(R.string.assistant_page_body_value)) },
                             modifier = Modifier.fillMaxWidth(),
                             isError = jsonParseError != null,
                             supportingText = jsonParseError?.let { error ->
                                 { Text(error) }
                             },
-                            minLines = 3,
-                            maxLines = 5,
-                            visualTransformation = HighlightCodeVisualTransformation(
-                                language = "json",
-                                highlighter = LocalCodeHighlighter.current,
-                                darkMode = LocalDarkMode.current
+                            lineLimits = TextFieldLineLimits.MultiLine(
+                                minHeightInLines = 3,
+                                maxHeightInLines = 5,
                             ),
+                            outputTransformation = bodyValueTransformation,
                             textStyle = LocalTextStyle.current.merge(
                                 fontFamily = JetbrainsMono,
                                 fontFeatureSettings = LocalSettings.current.displaySetting.enableCodeLigatures.codeFontFeatureSettings,

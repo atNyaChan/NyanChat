@@ -748,3 +748,4 @@
 - 删除未使用的反编译工具二进制 `gradle/vineflower.jar`。
 - web-ui 工作台预览 mermaid 的 CDN 地址由 `https://esm.sh/mermaid@11` 固定为 `https://esm.sh/mermaid@11.16.0`，与 Android 端内置的 `app/src/main/assets/html/mermaid.min.js`（11.16.0）版本统一。
 - 收藏列表与翻译历史的侧滑删除抽成公共 `SwipeToDelete`，复用 Material 3 的 `SwipeToDismissBox(onDismiss = ...)` 回调（基于 `settledValue`，仅在真正划出落定时触发，替代已弃用的 `confirmValueChange`），并在触发删除后用 `snapTo(Settled)` 立即把状态收回未滑出位置。
+- 迁移 Compose 已弃用的文本框 API；`AGENTS.md` 的 Unified UI Conventions 新增「Text fields」与「Secret fields」两条约定。

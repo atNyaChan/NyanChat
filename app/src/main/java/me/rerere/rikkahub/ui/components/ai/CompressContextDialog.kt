@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalIconButton
@@ -41,6 +44,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Remove01
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 
 // 按住步进按钮超过这个时间开始连按，之后按间隔连按
 private const val STEPPER_HOLD_DELAY_MILLIS = 400L
@@ -57,6 +61,7 @@ fun CompressContextDialog(
     var additionalPrompt by remember { mutableStateOf("") }
     // 默认全部压缩，请求前缀与对话一致，缓存命中最好
     var keepRecentText by remember { mutableStateOf("0") }
+    val keepRecentState = rememberSyncedTextFieldState(keepRecentText) { keepRecentText = it }
     val keepRecentMessages = keepRecentText.toIntOrNull() ?: 0
 
     // 确认后压缩在对话里后台进行，弹窗直接关掉：聊天页显示压缩中，停止生成可以取消
@@ -103,12 +108,9 @@ fun CompressContextDialog(
                             onStep = { keepRecentText = (keepRecentMessages - 1).toString() },
                         )
                         BasicTextField(
-                            value = keepRecentText,
-                            onValueChange = { input ->
-                                val digits = input.filter { it.isDigit() }.take(4)
-                                keepRecentText = digits.trimStart('0').ifEmpty { digits.take(1) }
-                            },
-                            singleLine = true,
+                            state = keepRecentState,
+                            inputTransformation = KeepRecentInputTransformation,
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             textStyle = MaterialTheme.typography.titleMediumEmphasized.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -187,5 +189,19 @@ private fun StepperIconButton(
         interactionSource = interactionSource,
     ) {
         Icon(icon, contentDescription = contentDescription)
+    }
+}
+
+// 保留最近消息数只能用数字：只接受数字、最多 4 位，去掉前导 0
+private object KeepRecentInputTransformation : InputTransformation {
+    private const val MAX_DIGITS = 4
+
+    override fun TextFieldBuffer.transformInput() {
+        val digits = asCharSequence().filter(Char::isDigit).take(MAX_DIGITS)
+        val normalized = digits.trimStart('0').ifEmpty { digits.take(1) }
+        if (asCharSequence().toString() != normalized) {
+            replace(0, length, normalized)
+            placeCursorBeforeCharAt(length)
+        }
     }
 }

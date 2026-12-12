@@ -34,16 +34,12 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.hugeicons.HugeIcons
@@ -55,8 +51,6 @@ import me.rerere.hugeicons.stroke.Folder01
 import me.rerere.hugeicons.stroke.Key01
 import me.rerere.hugeicons.stroke.Route01
 import me.rerere.hugeicons.stroke.Tick02
-import me.rerere.hugeicons.stroke.View
-import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.AppLoadingIndicator
@@ -65,6 +59,7 @@ import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
+import me.rerere.rikkahub.ui.components.ui.SecretTextField
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.context.LocalNavController
 import me.rerere.rikkahub.ui.context.LocalSettings
@@ -426,8 +421,8 @@ private fun CardGroupScope.authItems(
                 enabled = enabled,
                 value = password,
                 onValueChange = onPasswordChange,
-                label = stringResource(R.string.workspace_ssh_editor_password),
-                placeholder = passwordPlaceholder,
+                label = { Text(stringResource(R.string.workspace_ssh_editor_password)) },
+                placeholder = passwordPlaceholder?.let { hint -> { Text(hint) } },
             )
         })
 
@@ -473,8 +468,8 @@ private fun CardGroupScope.authItems(
                     enabled = enabled,
                     value = passphrase,
                     onValueChange = onPassphraseChange,
-                    label = stringResource(R.string.workspace_ssh_editor_passphrase),
-                    placeholder = stringResource(R.string.workspace_ssh_editor_passphrase_placeholder),
+                    label = { Text(stringResource(R.string.workspace_ssh_editor_passphrase)) },
+                    placeholder = { Text(stringResource(R.string.workspace_ssh_editor_passphrase_placeholder)) },
                 )
             })
         }
@@ -499,34 +494,6 @@ private fun CardGroupScope.hostKeyItem(@StringRes title: Int, hostKey: SshHostKe
         }
     },
 )
-
-@Composable
-private fun SecretTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    placeholder: String?,
-    enabled: Boolean,
-) {
-    var visible by remember { mutableStateOf(false) }
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth(),
-        enabled = enabled,
-        label = { Text(label) },
-        textStyle = MaterialTheme.typography.bodyLarge,
-        placeholder = placeholder?.let { { Text(it) } },
-        singleLine = true,
-        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
-                Icon(if (visible) HugeIcons.ViewOff else HugeIcons.View, contentDescription = null)
-            }
-        },
-    )
-}
 
 @Composable
 private fun ProbeSection(

@@ -56,8 +56,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
@@ -92,8 +90,6 @@ import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Share01
 import me.rerere.hugeicons.stroke.Tick01
 import me.rerere.hugeicons.stroke.Tools
-import me.rerere.hugeicons.stroke.View
-import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.Screen
 import me.rerere.rikkahub.data.ai.account.preserveCredential
@@ -110,6 +106,7 @@ import me.rerere.rikkahub.ui.components.ui.AutoAIIcon
 import me.rerere.rikkahub.ui.components.ui.BottomSheetColumn
 import me.rerere.rikkahub.ui.components.ui.BottomSheetTitle
 import me.rerere.rikkahub.ui.components.ui.CardGroup
+import me.rerere.rikkahub.ui.components.ui.SecretTextField
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.ConnectedMultiChoiceButtons
@@ -705,22 +702,13 @@ private fun ProviderConfigFieldsCardGroup(
                     )
                 })
                 item(headlineContent = {
-                    var keyVisible by remember { mutableStateOf(false) }
-                    OutlinedTextField(
+                    SecretTextField(
                         value = provider.apiKey,
                         onValueChange = { onEdit(provider.copy(apiKey = it.trim())) },
                         label = { Text(stringResource(R.string.setting_provider_page_api_key)) },
                         modifier = Modifier.fillMaxWidth(),
+                        singleLine = false,
                         maxLines = 3,
-                        visualTransformation = if (keyVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            IconButton(onClick = { keyVisible = !keyVisible }) {
-                                Icon(
-                                    if (keyVisible) HugeIcons.ViewOff else HugeIcons.View,
-                                    contentDescription = null,
-                                )
-                            }
-                        },
                     )
                 })
                 item(headlineContent = {
@@ -762,22 +750,13 @@ private fun ProviderConfigFieldsCardGroup(
                 })
                 if (!(provider.vertexAI && provider.useServiceAccount)) {
                     item(headlineContent = {
-                        var keyVisible by remember { mutableStateOf(false) }
-                        OutlinedTextField(
+                        SecretTextField(
                             value = provider.apiKey,
                             onValueChange = { onEdit(provider.copy(apiKey = it.trim())) },
                             label = { Text(stringResource(R.string.setting_provider_page_api_key)) },
                             modifier = Modifier.fillMaxWidth(),
+                            singleLine = false,
                             maxLines = 3,
-                            visualTransformation = if (keyVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                            trailingIcon = {
-                                IconButton(onClick = { keyVisible = !keyVisible }) {
-                                    Icon(
-                                        if (keyVisible) HugeIcons.ViewOff else HugeIcons.View,
-                                        contentDescription = null,
-                                    )
-                                }
-                            },
                         )
                     })
                 }
@@ -808,27 +787,18 @@ private fun ProviderConfigFieldsCardGroup(
                         )
                     })
                     item(headlineContent = {
-                        var privateKeyVisible by remember { mutableStateOf(false) }
-                        OutlinedTextField(
+                        SecretTextField(
                             value = provider.privateKey,
                             onValueChange = { onEdit(provider.copy(privateKey = it.trim())) },
                             label = { Text(stringResource(R.string.setting_provider_page_private_key)) },
                             modifier = Modifier.fillMaxWidth(),
-                            maxLines = 6,
+                            singleLine = false,
                             minLines = 3,
+                            maxLines = 6,
                             textStyle = MaterialTheme.typography.bodySmall.copy(
                                 fontFamily = JetbrainsMono,
                                 fontFeatureSettings = LocalSettings.current.displaySetting.enableCodeLigatures.codeFontFeatureSettings,
                             ),
-                            visualTransformation = if (privateKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                            trailingIcon = {
-                                IconButton(onClick = { privateKeyVisible = !privateKeyVisible }) {
-                                    Icon(
-                                        if (privateKeyVisible) HugeIcons.ViewOff else HugeIcons.View,
-                                        contentDescription = null,
-                                    )
-                                }
-                            },
                         )
                     })
                     item(headlineContent = {
@@ -861,22 +831,13 @@ private fun ProviderConfigFieldsCardGroup(
                     )
                 })
                 item(headlineContent = {
-                    var keyVisible by remember { mutableStateOf(false) }
-                    OutlinedTextField(
+                    SecretTextField(
                         value = provider.apiKey,
                         onValueChange = { onEdit(provider.copy(apiKey = it.trim())) },
                         label = { Text(stringResource(R.string.setting_provider_page_api_key)) },
                         modifier = Modifier.fillMaxWidth(),
+                        singleLine = false,
                         maxLines = 3,
-                        visualTransformation = if (keyVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            IconButton(onClick = { keyVisible = !keyVisible }) {
-                                Icon(
-                                    if (keyVisible) HugeIcons.ViewOff else HugeIcons.View,
-                                    contentDescription = null,
-                                )
-                            }
-                        },
                     )
                 })
                 item(headlineContent = {

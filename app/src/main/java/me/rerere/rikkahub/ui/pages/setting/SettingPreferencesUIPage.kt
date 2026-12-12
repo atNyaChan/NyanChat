@@ -56,8 +56,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.core.os.LocaleListCompat
@@ -74,8 +72,6 @@ import me.rerere.hugeicons.stroke.FileImport
 import me.rerere.hugeicons.stroke.Moon02
 import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.Sun01
-import me.rerere.hugeicons.stroke.View
-import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.rikkahub.BuildConfig
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.datastore.AUTO_COMPRESS_THRESHOLD_RANGE
@@ -97,6 +93,7 @@ import me.rerere.rikkahub.ui.components.ui.CardGroupValue
 import me.rerere.rikkahub.ui.components.ui.CompactNumberField
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
+import me.rerere.rikkahub.ui.components.ui.SecretTextField
 import me.rerere.rikkahub.ui.components.ui.Select
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.components.ui.DeleteConfirmDialog
@@ -220,7 +217,6 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
     var proxyUrlDraft by remember { mutableStateOf("") }
     var proxyUsernameDraft by remember { mutableStateOf("") }
     var proxyPasswordDraft by remember { mutableStateOf("") }
-    var proxyPasswordVisible by remember { mutableStateOf(false) }
     var proxyDialogVisible by remember { mutableStateOf(false) }
     var proxyTesting by remember { mutableStateOf(false) }
     val httpClient = koinInject<OkHttpClient>()
@@ -909,7 +905,6 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                             proxyUrlDraft = proxyUrl
                             proxyUsernameDraft = proxyUsername
                             proxyPasswordDraft = proxyPassword
-                            proxyPasswordVisible = false
                             proxyDialogVisible = true
                         },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_network_proxy)) },
@@ -1305,32 +1300,11 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                         label = { Text(stringResource(R.string.backup_page_username)) },
                         singleLine = true,
                     )
-                    OutlinedTextField(
+                    SecretTextField(
                         value = proxyPasswordDraft,
                         onValueChange = { proxyPasswordDraft = it },
                         modifier = Modifier.fillMaxWidth(),
                         label = { Text(stringResource(R.string.backup_page_password)) },
-                        visualTransformation = if (proxyPasswordVisible) {
-                            VisualTransformation.None
-                        } else {
-                            PasswordVisualTransformation()
-                        },
-                        trailingIcon = {
-                            IconButton(
-                                onClick = { proxyPasswordVisible = !proxyPasswordVisible },
-                            ) {
-                                Icon(
-                                    imageVector = if (proxyPasswordVisible) {
-                                        HugeIcons.ViewOff
-                                    } else {
-                                        HugeIcons.View
-                                    },
-                                    contentDescription = null,
-                                )
-                            }
-                        },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        singleLine = true,
                     )
                 }
             },

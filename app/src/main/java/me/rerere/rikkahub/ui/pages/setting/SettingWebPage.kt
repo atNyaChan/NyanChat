@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -25,7 +26,7 @@ import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
+import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -41,8 +42,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,6 +54,7 @@ import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.components.ui.CompactNumberField
+import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.components.ui.permission.PermissionLocalNetwork
 import me.rerere.rikkahub.ui.components.ui.permission.PermissionManager
 import me.rerere.rikkahub.ui.components.ui.permission.PermissionNotification
@@ -251,7 +251,7 @@ fun SettingWebPage() {
                         headlineContent = { Text(stringResource(R.string.setting_page_web_server_password)) },
                         supportingContent = { Text(stringResource(R.string.setting_page_web_server_password_desc)) },
                         trailingContent = {
-                            TextField(
+                            val passwordState = rememberSyncedTextFieldState(
                                 value = accessPasswordText,
                                 onValueChange = { value ->
                                     accessPasswordText = value
@@ -264,12 +264,15 @@ fun SettingWebPage() {
                                         }
                                     }
                                 },
+                            )
+                            SecureTextField(
+                                state = passwordState,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                                 textStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
-                                visualTransformation = if (passwordVisible) {
-                                    VisualTransformation.None
+                                textObfuscationMode = if (passwordVisible) {
+                                    TextObfuscationMode.Visible
                                 } else {
-                                    PasswordVisualTransformation()
+                                    TextObfuscationMode.Hidden
                                 },
                                 trailingIcon = {
                                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -279,7 +282,6 @@ fun SettingWebPage() {
                                         )
                                     }
                                 },
-                                singleLine = true,
                                 enabled = !serverState.isRunning,
                                 modifier = Modifier.width(140.dp),
                                 shape = CircleShape,

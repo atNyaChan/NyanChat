@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -180,10 +182,12 @@ private fun PreviewStringDialog(
                             MarkdownBlock(content)
                         }
                     } else {
+                        // 只读展示用不到保存状态，按内容重建即可（内容可能很大，不走 rememberTextFieldState 的 saved state）
+                        val textState = remember(content) { TextFieldState(content) }
                         BasicTextField(
-                            value = content,
-                            onValueChange = {},
+                            state = textState,
                             readOnly = true,
+                            lineLimits = TextFieldLineLimits.MultiLine(),
                             textStyle = MaterialTheme.typography.bodySmall.copy(
                                 fontFamily = JetbrainsMono,
                                 fontFeatureSettings = fontFeatureSettings,

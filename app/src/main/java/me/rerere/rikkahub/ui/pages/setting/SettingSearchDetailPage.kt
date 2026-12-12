@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -20,6 +21,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -36,12 +38,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.bettertext.highlight.LocalCodeHighlighter
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeVisualTransformation
+import me.rerere.rikkahub.ui.components.richtext.HighlightCodeOutputTransformation
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.DeleteConfirmDialog
+import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.context.LocalNavController
 import me.rerere.rikkahub.ui.context.LocalSettings
@@ -275,7 +278,7 @@ private fun CardGroupScope.textItem(
 private fun CodeTextField(
     value: String,
     onValueChange: (String) -> Unit,
-    label: @Composable () -> Unit,
+    label: @Composable (TextFieldLabelScope.() -> Unit),
     minLines: Int,
     maxLines: Int,
     placeholder: (@Composable () -> Unit)? = null,
@@ -283,19 +286,24 @@ private fun CodeTextField(
 ) {
     val highlighter = LocalCodeHighlighter.current
     val darkMode = LocalDarkMode.current
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = label,
-        placeholder = placeholder,
-        supportingText = supportingText,
-        minLines = minLines,
-        maxLines = maxLines,
-        visualTransformation = HighlightCodeVisualTransformation(
+    val state = rememberSyncedTextFieldState(value, onValueChange)
+    val transformation = remember(highlighter, darkMode) {
+        HighlightCodeOutputTransformation(
             language = "javascript",
             highlighter = highlighter,
             darkMode = darkMode,
+        )
+    }
+    OutlinedTextField(
+        state = state,
+        label = label,
+        placeholder = placeholder,
+        supportingText = supportingText,
+        lineLimits = TextFieldLineLimits.MultiLine(
+            minHeightInLines = minLines,
+            maxHeightInLines = maxLines,
         ),
+        outputTransformation = transformation,
         textStyle = MaterialTheme.typography.bodySmall.merge(
             fontFamily = JetbrainsMono,
             fontFeatureSettings = LocalSettings.current.displaySetting.enableCodeLigatures.codeFontFeatureSettings,

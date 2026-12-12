@@ -92,6 +92,27 @@ of adding per-screen variants.
   (app/src/main/java/me/rerere/rikkahub/ui/components/ui/HorizontalPager.kt), which forwards to the
   foundation pager with `overscrollEffect = null` so swiping between pages never stretches — never
   import `androidx.compose.foundation.pager.HorizontalPager` directly.
+- **Text fields**: never use the deprecated value-based `BasicTextField(value = …)` or the
+  deprecated `VisualTransformation` / `PasswordVisualTransformation`. Editable fields are state based
+  (`BasicTextField(state = …)`, `OutlinedTextField(state = …)`, `TextField(state = …)`): restrict
+  input with `InputTransformation`, style or mask displayed text with `OutputTransformation`, and
+  set line behavior with `TextFieldLineLimits` (`SingleLine` /
+  `MultiLine(minHeightInLines, maxHeightInLines)`) instead of `singleLine` / `minLines` /
+  `maxLines`. IME actions use `onKeyboardAction` with
+  `androidx.compose.foundation.text.input.KeyboardActionHandler`, never `KeyboardActions`. When a
+  screen still holds its value as a `String`, sync it through the shared
+  `rememberSyncedTextFieldState(value, onValueChange)`
+  (app/src/main/java/me/rerere/rikkahub/ui/components/ui/SyncedTextFieldState.kt) instead of
+  hand-rolling `snapshotFlow` / `setTextAndPlaceCursorAtEnd`; it waits before writing an external
+  value back, so an asynchronously persisted settings value cannot overwrite what is being typed.
+  Read-only display fields that need selection use `BasicTextField(state = …, readOnly = true)`.
+- **Secret fields**: password / API key / private key inputs go through the shared `SecretTextField`
+  (app/src/main/java/me/rerere/rikkahub/ui/components/ui/SecretTextField.kt), which provides the
+  reveal toggle so call sites stay uniform. Its single-line form is `OutlinedSecureTextField` with
+  `TextObfuscationMode`; secure text fields are single-line only, so inputs that must wrap
+  (provider API keys, PEM private keys, MCP header values) pass `singleLine = false` and are masked
+  by `ObscureTextOutputTransformation`. Never mask with a hand-written `VisualTransformation` and
+  never render a secret as plain text.
 - **File sizes**: whenever a file/content size is displayed (UI text, dialogs, logs, tool output),
   use binary units (`B`, `KiB`, `MiB`, `GiB`, `TiB`) — never decimal `KB` / `MB` / `GB`. Dynamic
   sizes go through the shared `Long.fileSizeToString()`

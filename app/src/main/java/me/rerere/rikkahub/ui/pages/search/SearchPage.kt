@@ -27,7 +27,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldBuffer
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -86,6 +89,7 @@ import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.ConnectedMultiChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.MessageSearchResultCard
+import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.context.LocalNavController
 import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.rikkahub.ui.theme.CustomColors
@@ -740,6 +744,7 @@ private fun SearchPagination(
     onPageChange: (Int) -> Unit,
 ) {
     var pageInput by remember(currentPage) { mutableStateOf(currentPage.toString()) }
+    val pageInputState = rememberSyncedTextFieldState(pageInput) { pageInput = it }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -763,14 +768,12 @@ private fun SearchPagination(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             ) {
                 BasicTextField(
-                    value = pageInput,
-                    onValueChange = { value ->
-                        if (value.all(Char::isDigit)) pageInput = value
-                    },
+                    state = pageInputState,
+                    inputTransformation = PageNumberInputTransformation,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     modifier = Modifier
                         .fillMaxHeight()
                         .wrapContentHeight(Alignment.CenterVertically),
-                    singleLine = true,
                     textStyle = MaterialTheme.typography.bodyMedium.copy(
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
@@ -779,9 +782,11 @@ private fun SearchPagination(
                         keyboardType = KeyboardType.Number,
                         imeAction = ImeAction.Go,
                     ),
-                    keyboardActions = KeyboardActions(
-                        onGo = { pageInput.toIntOrNull()?.let(onPageChange) }
-                    ),
+                    onKeyboardAction = object : KeyboardActionHandler {
+                        override fun onKeyboardAction(performDefaultAction: () -> Unit) {
+                            pageInputState.text.toString().toIntOrNull()?.let(onPageChange)
+                        }
+                    },
                 )
             }
             Text(
@@ -796,5 +801,14 @@ private fun SearchPagination(
         IconButton(onClick = { onPageChange(totalPages) }, enabled = currentPage < totalPages) {
             Icon(HugeIcons.ArrowRightDouble, stringResource(R.string.search_page_last_page))
         }
+    }
+}
+
+// 页码只能用数字
+private object PageNumberInputTransformation : InputTransformation {
+    override fun TextFieldBuffer.transformInput() {
+        if (asCharSequence().all(Char::isDigit)) return
+        replace(0, length, asCharSequence().filter(Char::isDigit))
+        placeCursorBeforeCharAt(length)
     }
 }
