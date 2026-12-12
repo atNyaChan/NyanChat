@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">Import from file</string>
   <string name="text_area_import_success">File imported successfully</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">Steps: %1$d</string>
+  <string name="chain_of_thought_summary_tools">Tools used: %1$d</string>
   <string name="deep_thinking">Deep Thinking</string>
   <string name="deep_thinking_seconds">Thought for %1$.1f seconds</string>
   <string name="reasoning_picker_hint">Not all models support depth adjustment. Refer to the model and provider documentation.</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">Set the font weight of bold text. Range: 100 - 900, leave blank to use the default.</string>
   <string name="setting_display_page_bold_font_weight_title">Bold Font Weight</string>
   <string name="setting_display_page_bubble_opacity_title">Bubble Opacity</string>
+  <string name="setting_display_page_chain_of_thought_style_card">Card</string>
+  <string name="setting_display_page_chain_of_thought_style_text">Text</string>
+  <string name="setting_display_page_chain_of_thought_style_title">Thinking &amp; tool steps style</string>
   <string name="setting_display_page_chat_font_family_custom">Custom</string>
   <string name="setting_display_page_chat_font_family_default">Default</string>
   <string name="setting_display_page_chat_font_family_monospace">Monospace</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">Skip Image Editing</string>
   <string name="setting_display_page_split_assistant_bubble_desc">Show each paragraph of an assistant reply in its own bubble</string>
   <string name="setting_display_page_split_assistant_bubble_title">Split Bubbles by Paragraph</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">Swipe left on the chat page to open the conversation map. Turn off to avoid opening it by accident while scrolling formulas or code</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">Swipe Left for Conversation Map</string>
   <string name="setting_display_page_thinking_mode_collapsed">Collapsed</string>
   <string name="setting_display_page_thinking_mode_expanded">Expanded</string>
   <string name="setting_display_page_thinking_mode_preview">Preview</string>

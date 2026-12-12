@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">從檔案匯入</string>
   <string name="text_area_import_success">檔案匯入成功</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">%1$d 個步驟</string>
+  <string name="chain_of_thought_summary_tools">調用了 %1$d 個工具</string>
   <string name="deep_thinking">深度思考</string>
   <string name="deep_thinking_seconds">思考了 %1$.1f 秒</string>
   <string name="reasoning_picker_hint">並非所有模型都支援深度調整。請參閱模型與提供者文件。</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">設定加粗字體的字重。範圍：100 - 900，留空則使用預設值。</string>
   <string name="setting_display_page_bold_font_weight_title">加粗字體字重</string>
   <string name="setting_display_page_bubble_opacity_title">氣泡透明度</string>
+  <string name="setting_display_page_chain_of_thought_style_card">卡片</string>
+  <string name="setting_display_page_chain_of_thought_style_text">文字</string>
+  <string name="setting_display_page_chain_of_thought_style_title">思考與工具步驟樣式</string>
   <string name="setting_display_page_chat_font_family_custom">自訂</string>
   <string name="setting_display_page_chat_font_family_default">預設</string>
   <string name="setting_display_page_chat_font_family_monospace">等寬字體</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">跳過圖片編輯</string>
   <string name="setting_display_page_split_assistant_bubble_desc">將助理回覆的每個段落分別顯示在各自的泡泡中</string>
   <string name="setting_display_page_split_assistant_bubble_title">依段落分割對話泡泡</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">在聊天頁面向左滑動即可開啟對話地圖。關閉此功能可避免在捲動公式或程式碼時不小心開啟</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">左滑進入對話地圖</string>
   <string name="setting_display_page_thinking_mode_collapsed">收起</string>
   <string name="setting_display_page_thinking_mode_expanded">展開</string>
   <string name="setting_display_page_thinking_mode_preview">預覽</string>

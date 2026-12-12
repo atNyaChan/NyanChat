@@ -102,7 +102,8 @@ internal object WorkspaceRootfsArchive {
     }
 
     private fun readMode(path: Path, fallback: Int): Int = runCatching {
-        Files.getPosixFilePermissions(path, LinkOption.NOFOLLOW_LINKS).fold(0) { mode, permission ->
+        val permissions = Files.getPosixFilePermissions(path, LinkOption.NOFOLLOW_LINKS)
+        permissions.fold(0) { mode, permission: PosixFilePermission ->
             mode or when (permission) {
                 PosixFilePermission.OWNER_READ -> 0b100000000
                 PosixFilePermission.OWNER_WRITE -> 0b010000000

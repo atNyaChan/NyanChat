@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">นำเข้าจากไฟล์</string>
   <string name="text_area_import_success">นำเข้าไฟล์สำเร็จ</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">ขั้นตอน: %1$d</string>
+  <string name="chain_of_thought_summary_tools">เครื่องมือที่ใช้: %1$d</string>
   <string name="deep_thinking">การคิดเชิงลึก</string>
   <string name="deep_thinking_seconds">ใช้เวลาคิด %1$.1f วินาที</string>
   <string name="reasoning_picker_hint">โมเดลบางรุ่นไม่รองรับการปรับความลึก โปรดดูเอกสารของโมเดลและผู้ให้บริการ</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">ตั้งน้ำหนักฟอนต์ของข้อความตัวหนา ช่วง 100 - 900 ปล่อยว่างเพื่อใช้ค่าเริ่มต้น</string>
   <string name="setting_display_page_bold_font_weight_title">น้ำหนักฟอนต์ตัวหนา</string>
   <string name="setting_display_page_bubble_opacity_title">ความทึบของบับเบิล</string>
+  <string name="setting_display_page_chain_of_thought_style_card">การ์ด</string>
+  <string name="setting_display_page_chain_of_thought_style_text">ข้อความ</string>
+  <string name="setting_display_page_chain_of_thought_style_title">รูปแบบการคิด &amp; ขั้นตอนเครื่องมือ</string>
   <string name="setting_display_page_chat_font_family_custom">กำหนดเอง</string>
   <string name="setting_display_page_chat_font_family_default">ค่าเริ่มต้น</string>
   <string name="setting_display_page_chat_font_family_monospace">Monospace</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">ข้ามการแก้ไขรูปภาพ</string>
   <string name="setting_display_page_split_assistant_bubble_desc">แสดงแต่ละย่อหน้าของคำตอบผู้ช่วยในบับเบิลแยกกัน</string>
   <string name="setting_display_page_split_assistant_bubble_title">แยกบับเบิลตามย่อหน้า</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">ปัดซ้ายบนหน้าแชตเพื่อเปิดแผนที่การสนทนา ปิดตัวเลือกนี้เพื่อไม่ให้เปิดขึ้นมาโดยไม่ตั้งใจขณะเลื่อนสูตรหรือโค้ด</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">ปัดซ้ายเพื่อเปิดแผนที่การสนทนา</string>
   <string name="setting_display_page_thinking_mode_collapsed">ยุบ</string>
   <string name="setting_display_page_thinking_mode_expanded">ขยาย</string>
   <string name="setting_display_page_thinking_mode_preview">ดูตัวอย่าง</string>

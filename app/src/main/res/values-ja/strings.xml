@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">ファイルからインポート</string>
   <string name="text_area_import_success">ファイルが正常にインポートされました</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">ステップ: %1$d</string>
+  <string name="chain_of_thought_summary_tools">使用したツール: %1$d</string>
   <string name="deep_thinking">深く考える</string>
   <string name="deep_thinking_seconds">%1$.1f 秒間思考中</string>
   <string name="reasoning_picker_hint">すべてのモデルが深さ調整に対応しているわけではありません。モデルおよびプロバイダーのドキュメントを参照してください。</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">太字フォントのウェイトを設定します。範囲：100 - 900、空欄の場合はデフォルトを使用します。</string>
   <string name="setting_display_page_bold_font_weight_title">太字のフォントウェイト</string>
   <string name="setting_display_page_bubble_opacity_title">吹き出しの不透明度</string>
+  <string name="setting_display_page_chain_of_thought_style_card">カード</string>
+  <string name="setting_display_page_chain_of_thought_style_text">テキスト</string>
+  <string name="setting_display_page_chain_of_thought_style_title">思考とツールステップのスタイル</string>
   <string name="setting_display_page_chat_font_family_custom">カスタム</string>
   <string name="setting_display_page_chat_font_family_default">デフォルト</string>
   <string name="setting_display_page_chat_font_family_monospace">等幅</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">画像編集をスキップ</string>
   <string name="setting_display_page_split_assistant_bubble_desc">アシスタントの返信の各段落を個別のバブルに表示します</string>
   <string name="setting_display_page_split_assistant_bubble_title">バブルを段落ごとに分割</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">チャットページを左にスワイプすると、会話マップが開きます。数式やコードのスクロール中に誤って開かないようにするには、オフにしてください</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">左スワイプで会話マップ</string>
   <string name="setting_display_page_thinking_mode_collapsed">折りたたむ</string>
   <string name="setting_display_page_thinking_mode_expanded">展開する</string>
   <string name="setting_display_page_thinking_mode_preview">プレビュー</string>

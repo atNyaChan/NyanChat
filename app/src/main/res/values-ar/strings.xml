@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">استيراد من ملف</string>
   <string name="text_area_import_success">تم استيراد الملف بنجاح</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">الخطوات: %1$d</string>
+  <string name="chain_of_thought_summary_tools">الأدوات المستخدمة: %1$d</string>
   <string name="deep_thinking">التفكير العميق</string>
   <string name="deep_thinking_seconds">فكّر لمدة %1$.1f ثانية</string>
   <string name="reasoning_picker_hint">لا تدعم جميع النماذج ضبط العمق. راجع وثائق النموذج والمزوّد.</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">تعيين وزن النص العريض. النطاق: 100 - 900، اتركه فارغًا لاستخدام الافتراضي.</string>
   <string name="setting_display_page_bold_font_weight_title">وزن الخط العريض</string>
   <string name="setting_display_page_bubble_opacity_title">عتامة الفقاعة</string>
+  <string name="setting_display_page_chain_of_thought_style_card">بطاقة</string>
+  <string name="setting_display_page_chain_of_thought_style_text">نص</string>
+  <string name="setting_display_page_chain_of_thought_style_title">نمط التفكير &amp; خطوات الأدوات</string>
   <string name="setting_display_page_chat_font_family_custom">مخصص</string>
   <string name="setting_display_page_chat_font_family_default">الافتراضي</string>
   <string name="setting_display_page_chat_font_family_monospace">أحادي المسافة</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">تخطي تعديل الصور</string>
   <string name="setting_display_page_split_assistant_bubble_desc">إظهار كل فقرة من رد المساعد في فقاعة منفصلة</string>
   <string name="setting_display_page_split_assistant_bubble_title">تقسيم الفقاعات حسب الفقرة</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">اسحب لليسار في صفحة الدردشة لفتح خريطة المحادثة. أوقف التفعيل لتجنب فتحها عن غير قصد أثناء تمرير الصيغ أو التعليمات البرمجية</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">اسحب لليسار لعرض خريطة المحادثة</string>
   <string name="setting_display_page_thinking_mode_collapsed">مطوي</string>
   <string name="setting_display_page_thinking_mode_expanded">موسّع</string>
   <string name="setting_display_page_thinking_mode_preview">معاينة</string>

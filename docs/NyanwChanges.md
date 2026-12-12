@@ -46,6 +46,7 @@
 - 记住思考块的展开/收起状态：思考块滚出屏幕被列表回收后再滚回来，仍保持原来的展开状态。
 - 思考/工具时间线的连线的最后一步下方仍保留向下连线，并距容器底部 16dp 收尾。
 - 只有块内仅含单个思考步骤时，思考标题行才在折叠时使用自适应宽度；块内出现多个步骤（多个思考、思考与工具混合、多个工具）时所有步骤标题行一律全宽。
+- 文本样式的步骤行与摘要行的按压反馈只覆盖内容本身（图标、文字、箭头），不再撑满整行，并与文字左右各留出 8dp 空白。
 
 ### 空白消息
 - 允许发送仅包含空格等空白字符的消息。真正的空字符串仍不能作为单独消息发送。
@@ -247,6 +248,7 @@
 - 「对话设置」分组
 	- 启动时新建对话（默认：开启；描述：在应用启动时创建并打开新对话）
 	- 按 Enter 发送（默认：关闭）
+	- 左滑进入对话地图（默认：开启）
 	- 消息生成触觉反馈（默认：关闭）
 	- 跳过图片编辑（默认：关闭）
 	- 解析中途思考（默认：开启；描述：把非消息开头的 `<think>` 标签解析为思考块）
@@ -264,6 +266,7 @@
 	- 显示助手消息气泡（默认：关闭）
 	- 按段落拆分气泡（开启「显示助手消息气泡」后显示；默认：关闭）
 	- 气泡不透明度（默认：100%）
+	- 思考与工具步骤样式（默认：卡片；可选：卡片、文本）
 	- 生成时显示思考（默认：预览；可选：收起、预览、展开；描述：控制生成回复时默认的思考块展开状态）
 	- 自动折叠思考（默认：开启）
 - 「系统设置」分组
@@ -421,14 +424,24 @@
 
 ### 模型提供商
 #### 跟具体值有关
-- 从新安装的内置聊天提供商列表中移除（不迁移或删除已有安装中用户保存的提供商设置）：
-	- RikkaHub
-	- 小马算力
-	- 阶跃星辰
-	- 腾讯混元
-	- 随想 AI 网关
-	- AckAI
-	- 302.AI
+- 新安装的内置聊天提供商列表只包含：
+	- DeepSeek
+	- OpenAI
+	- Claude
+	- Gemini
+	- OpenRouter
+	- Zhipu AI
+	- Moonshot AI
+	- MiniMax
+	- Hunyuan
+	- StepFun
+	- MIMO
+	- xAI
+	- Alibaba Cloud Bailian
+	- SiliconFlow
+	- AiHubMix
+	- Volcengine
+	- Vercel AI Gateway
 
 - AiHubMix、硅基流动与 302.AI 移除全部宣传说明、优惠标签、官网、充值、推广链接、AiHubMix 请求中的固定推广 `APP-Code` 及硅基流动页底部品牌图片，与其它普通内置提供商一样只保留配置。
 - 内置的 DeepSeek 提供商默认启用 Responses API。
@@ -644,7 +657,7 @@
 - 媒体、搜索服务、TTS 与 ASR 的提供商类型列表统一按英文名首字母排序。
 - 媒体类型下拉框中的 `ApiMart` 改成 `APIMart`。
 - TTS 的 Mimo 提供商的语音下拉框改成不可手动输入。
-- 删除预置的 AiHubMix TTS 提供商。
+- 删除预置的 AiHubMix TTS 提供商；内置 TTS 提供商只剩系统 TTS，设置读写往返测试的样本改为在系统 TTS 之外再带一个用户添加的 OpenAI 提供商，以保证 `ttsProviders` 与默认值不同。
 - 语音服务页顶栏标题跟随当前页签，在「文字转语音」和「语音识别」之间切换并复用页签 locale 键。
 - 全部删除确认弹窗统一改用公共 `DeleteConfirmDialog`：标题固定为 `delete_dialog_title`（「删除{类型}」，只带类型名、不含对象名），按钮固定为 `common_cancel` / `common_delete`，正文按是否有对象名或是否批量套用 `delete_dialog_message_named` / `_unnamed` / `_batch` 三个通用模板（有名称：「确定删除{类型}『{对象}』吗？删除后无法恢复。」，无名称：「确定删除这个{类型}吗？删除后无法恢复。」，批量：「确定删除这 {n} 个{类型复数}吗？删除后无法恢复。」），类型名以新增 `delete_type_*` 资源在各语言本地化，调用处只传类型、对象名或数量，不再各自拼接标题与正文。文件夹、工作区与模型删除的原有说明保留为第二段；聊天附件删除文案与媒体生成记录/版本/会话删除（Media Creation）整体保持不变；同时删除已被替换的各页面专属删除标题与正文资源。
 - 助手列表和模型提供商列表移除搜索框。
@@ -721,6 +734,8 @@
 - 统一 compileSdk/targetSdk 至 37，并在根构建脚本为所有 Android 模块显式固定 Build-Tools 为 37.0.0，避免 AGP 按需下载默认的 Build-Tools 36。
 - 所有 Android 模块统一使用 `compileSdk { version = release(37) { minorApiLevel = 2 } }`（即 Android SDK Platform 37.2）。
 - 各 library 模块的共享构建配置改由 `build-logic` 的 `rikkahub.android.library` / `rikkahub.android.library.compose` convention plugin 统一提供（compileSdk 37.2、minSdk 28、Java 25、Kotlin jvmTarget 25、Compose）；应用级 keep 规则集中在 `app/src/main/keepRules/rikkahub.keep`，其中保留 fork 特有的 zstd-jni `-keep` 规则。
+- 在 `build-logic` 的 `rikkahub.android.library` convention plugin 与 `app` 模块的 `KotlinCompile` 配置里统一关闭 Kotlin 2.5 新增的「未使用返回值」警告（`-Xwarning-level=RETURN_VALUE_NOT_USED:disabled` 与 `-Xwarning-level=RETURN_VALUE_NOT_USED_COERCION:disabled`）：全项目数百处 `runCatching { ... }` 的结果都是有意丢弃的（关闭、释放、清理等尽力而为的操作），保留该警告只会让编译输出被这类提示刷屏。
+- `WorkspaceRootfsArchive.readMode` 的 `fold` 回调显式标注 `PosixFilePermission`（非平台可空类型），消除 `when` 分支未处理 null 的提示。
 - 根构建脚本的 Spotless 取消 `ratchetFrom("origin/master")` 默认值，改为默认对整个仓库执行 ktlint 格式化；需要只格式化相对某个 ref 有改动的文件时传 `-PspotlessRatchet=<ref>`，`.kt` target 另可用 `-PspotlessTarget=<glob>` 临时收窄到某个目录（`*.gradle.kts` 不受该参数影响）。
 - `app/baselineprofile` 生成器在发送消息后不再只做一次 20 秒等待，而是先等 mock 接口把这一轮的流式回复写完整，再在界面里确认回复末尾标记渲染出来；确认期间持续把聊天消息列表翻到最新一条。长回复超过一屏后聊天列表的自动跟随会在气泡底边离开视口时停止，原实现会因结尾标记停在屏幕外而误报回复未渲染；而且原来在等待循环里用的 `fling(UP)` 实际是往更早的消息翻（uiautomator 的 fling 会反转手势方向，日志里 `fling(UP)` 的手势是从上往下划），并且每个 `fling` 都要空等 5 秒等不到的 `scrollFinished` 事件，现在改为按列表可见高度取最大的可滚动节点直接注入 `swipe` 手势。生成器每次运行前还会 `pm clear` 目标 app，因为 benchmark 的 `resetAndCompile` 只重置 ART profile、不清 app 数据：上一轮留下的会话会让这一轮的回复落到很靠下的位置，其中的旧编号标记也会让「等回复出现」变成误判。
 - 在 `app` 的 `packaging` 中显式设置 `dex { useLegacyPackaging = true }`（与已有的 `jniLibs { useLegacyPackaging = true }` 一致），让 dex 继续以 deflate 压缩进 APK。因为 `minSdk` 提升到 28 后，AGP 的 `DexPackagingOptionsImpl` 默认 `useLegacyPackaging = (minSdk < 28)` 变为 false，会把 `classes*.dex` 以不压缩（STORED）方式存入 APK，使 release APK 由约 34MB 涨到约 47MB、debug APK 约翻倍；该默认与内容无关，只影响 zip 压缩方式和安装时的 dex2oat。

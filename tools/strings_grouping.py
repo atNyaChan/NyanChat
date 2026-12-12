@@ -64,6 +64,7 @@ GROUPS: list[tuple[str, list[str]]] = [
     ]),
     ("Thinking", [
         r"^deep_thinking", r"^reasoning_title$", r"^reasoning_picker_",
+        r"^chain_of_thought_",
     ]),
 
     # ---------------- Chat ----------------

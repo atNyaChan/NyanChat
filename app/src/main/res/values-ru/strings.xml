@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">Импорт из файла</string>
   <string name="text_area_import_success">Файл успешно импортирован</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">Шаги: %1$d</string>
+  <string name="chain_of_thought_summary_tools">Использовано инструментов: %1$d</string>
   <string name="deep_thinking">Глубокое мышление</string>
   <string name="deep_thinking_seconds">Думал %1$.1f секунд</string>
   <string name="reasoning_picker_hint">Не все модели поддерживают настройку глубины. См. документацию модели и провайдера.</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">Установить вес жирного шрифта. Диапазон: 100 - 900, оставьте пустым для значения по умолчанию.</string>
   <string name="setting_display_page_bold_font_weight_title">Вес жирного шрифта</string>
   <string name="setting_display_page_bubble_opacity_title">Прозрачность пузырьков</string>
+  <string name="setting_display_page_chain_of_thought_style_card">Карточка</string>
+  <string name="setting_display_page_chain_of_thought_style_text">Текст</string>
+  <string name="setting_display_page_chain_of_thought_style_title">Стиль размышлений &amp; шагов инструментов</string>
   <string name="setting_display_page_chat_font_family_custom">Пользовательский</string>
   <string name="setting_display_page_chat_font_family_default">По умолчанию</string>
   <string name="setting_display_page_chat_font_family_monospace">Моноширинный</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">Пропустить редактирование изображения</string>
   <string name="setting_display_page_split_assistant_bubble_desc">Показывать каждый абзац ответа ассистента в отдельном пузыре</string>
   <string name="setting_display_page_split_assistant_bubble_title">Разделять пузыри по абзацам</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">Смахните влево на странице чата, чтобы открыть карту диалога. Выключите, чтобы избежать случайного открытия при прокрутке формул или кода.</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">Смахните влево для карты диалога</string>
   <string name="setting_display_page_thinking_mode_collapsed">Свернуть</string>
   <string name="setting_display_page_thinking_mode_expanded">Развернуть</string>
   <string name="setting_display_page_thinking_mode_preview">Предпросмотр</string>

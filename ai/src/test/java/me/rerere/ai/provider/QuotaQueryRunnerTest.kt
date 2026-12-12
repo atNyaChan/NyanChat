@@ -94,6 +94,42 @@ class QuotaQueryRunnerTest {
     }
 
     @Test
+    fun `deepseek balance is merged per currency`() = runTest {
+        val setting = ProviderSetting.OpenAI(
+            baseUrl = "https://api.deepseek.com/v1",
+            quotaQuery = QuotaQuery(
+                enabled = true,
+                url = "{{baseUrl}}/user/balance",
+                resultPath = "balance_infos[0].total_balance",
+            ),
+        )
+
+        val quota = client(
+            """{"balance_infos":[{"currency":"CNY","total_balance":"12.30"},{"currency":"USD","total_balance":"1.50"}]}"""
+        ).runQuotaQuery(setting) { "key" }
+
+        assertEquals(ProviderQuota.Balance("12.30CNY+1.50USD"), quota)
+    }
+
+    @Test
+    fun `balance infos result path is used as is for other providers`() = runTest {
+        val setting = ProviderSetting.OpenAI(
+            baseUrl = "https://api.xiaomimimo.com/v1",
+            quotaQuery = QuotaQuery(
+                enabled = true,
+                url = "{{baseUrl}}/platform/balance",
+                resultPath = "balance_infos[0].total_available",
+            ),
+        )
+
+        val quota = client(
+            """{"balance_infos":[{"currency":"CNY","total_balance":"12.30","total_available":"10.00"},{"currency":"USD","total_balance":"1.50","total_available":"1.00"}]}"""
+        ).runQuotaQuery(setting) { "key" }
+
+        assertEquals(ProviderQuota.Balance("%.2f".format(10.0)), quota)
+    }
+
+    @Test
     fun `non numeric result is returned as is`() = runTest {
         val setting = ProviderSetting.Claude()
         val query = setting.quotaQuery.copy(enabled = true, url = "https://x.example.com/me", resultPath = "plan")

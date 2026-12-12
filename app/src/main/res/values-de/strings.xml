@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">Aus Datei importieren</string>
   <string name="text_area_import_success">Datei erfolgreich importiert</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">Schritte: %1$d</string>
+  <string name="chain_of_thought_summary_tools">Verwendete Tools: %1$d</string>
   <string name="deep_thinking">Tiefes Denken</string>
   <string name="deep_thinking_seconds">%1$.1f Sekunden nachgedacht</string>
   <string name="reasoning_picker_hint">Nicht alle Modelle unterstützen die Anpassung der Denktiefe. Weitere Informationen findest du in der Dokumentation zum Modell und Anbieter.</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">Schriftstärke von fettem Text festlegen. Bereich: 100 - 900, leer lassen, um den Standardwert zu verwenden.</string>
   <string name="setting_display_page_bold_font_weight_title">Schriftstärke fett</string>
   <string name="setting_display_page_bubble_opacity_title">Blasendeckkraft</string>
+  <string name="setting_display_page_chain_of_thought_style_card">Karte</string>
+  <string name="setting_display_page_chain_of_thought_style_text">Text</string>
+  <string name="setting_display_page_chain_of_thought_style_title">Stil für Denken &amp; Tool-Schritte</string>
   <string name="setting_display_page_chat_font_family_custom">Benutzerdefiniert</string>
   <string name="setting_display_page_chat_font_family_default">Standard</string>
   <string name="setting_display_page_chat_font_family_monospace">Monospace</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">Bildbearbeitung überspringen</string>
   <string name="setting_display_page_split_assistant_bubble_desc">Jeden Absatz einer Assistentenantwort in einer eigenen Blase anzeigen</string>
   <string name="setting_display_page_split_assistant_bubble_title">Blasen nach Absatz aufteilen</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">Wische auf der Chat-Seite nach links, um die Konversationskarte zu öffnen. Deaktiviere dies, um zu vermeiden, dass sie beim Scrollen durch Formeln oder Code versehentlich geöffnet wird</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">Nach links wischen für Konversationskarte</string>
   <string name="setting_display_page_thinking_mode_collapsed">Eingeklappt</string>
   <string name="setting_display_page_thinking_mode_expanded">Ausgeklappt</string>
   <string name="setting_display_page_thinking_mode_preview">Vorschau</string>

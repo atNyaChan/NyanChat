@@ -80,6 +80,7 @@ import me.rerere.rikkahub.BuildConfig
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.datastore.AUTO_COMPRESS_THRESHOLD_RANGE
 import me.rerere.rikkahub.data.datastore.BackgroundEffectSelection
+import me.rerere.rikkahub.data.datastore.ChainOfThoughtStyle
 import me.rerere.rikkahub.data.datastore.ChatFontFamily
 import me.rerere.rikkahub.data.datastore.ChatScrollMode
 import me.rerere.rikkahub.data.datastore.DisplaySetting
@@ -377,6 +378,12 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                         },
                         supportingContent = { Text(stringResource(R.string.setting_display_page_send_on_enter_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_display_page_send_on_enter_title)) },
+                    )
+                    switchItem(
+                        checked = displaySetting.swipeToConversationMap,
+                        onCheckedChange = { updateDisplaySetting(displaySetting.copy(swipeToConversationMap = it)) },
+                        supportingContent = { Text(stringResource(R.string.setting_display_page_swipe_to_conversation_map_desc)) },
+                        headlineContent = { Text(stringResource(R.string.setting_display_page_swipe_to_conversation_map_title)) },
                     )
                     switchItem(
                         checked = settings.enableAutoCompress,
@@ -698,6 +705,23 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
+                    }
+                    FormItem(
+                        label = { Text(stringResource(R.string.setting_display_page_chain_of_thought_style_title)) },
+                    ) {
+                        ConnectedChoiceButtons(
+                            options = ChainOfThoughtStyle.entries,
+                            selected = displaySetting.chainOfThoughtStyle,
+                            onSelect = { updateDisplaySetting(displaySetting.copy(chainOfThoughtStyle = it)) },
+                        ) { style, selected ->
+                            ConnectedChoiceLabel(
+                                text = when (style) {
+                                    ChainOfThoughtStyle.CARD -> stringResource(R.string.setting_display_page_chain_of_thought_style_card)
+                                    ChainOfThoughtStyle.TEXT -> stringResource(R.string.setting_display_page_chain_of_thought_style_text)
+                                },
+                                selected = selected,
+                            )
+                        }
                     }
                     FormItem(
                         label = { Text(stringResource(R.string.setting_display_page_show_thinking_content_title)) },

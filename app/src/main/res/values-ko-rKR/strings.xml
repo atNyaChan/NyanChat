@@ -121,6 +121,8 @@
   <string name="text_area_import_from_file">파일에서 가져오기</string>
   <string name="text_area_import_success">파일이 성공적으로 가져왔습니다</string>
   <!-- Thinking -->
+  <string name="chain_of_thought_summary_steps">단계: %1$d</string>
+  <string name="chain_of_thought_summary_tools">사용된 도구: %1$d</string>
   <string name="deep_thinking">심층 사고</string>
   <string name="deep_thinking_seconds">%1$.1f 초 동안 생각했습니다</string>
   <string name="reasoning_picker_hint">모든 모델이 깊이 조정을 지원하는 것은 아닙니다. 모델 및 제공자 문서를 참조하세요.</string>
@@ -1228,6 +1230,9 @@
   <string name="setting_display_page_bold_font_weight_desc">굵은 글꼴의 두께를 설정합니다. 범위: 100 - 900, 비워 두면 기본값을 사용합니다.</string>
   <string name="setting_display_page_bold_font_weight_title">굵은 글꼴 두께</string>
   <string name="setting_display_page_bubble_opacity_title">버블 불투명도</string>
+  <string name="setting_display_page_chain_of_thought_style_card">카드</string>
+  <string name="setting_display_page_chain_of_thought_style_text">텍스트</string>
+  <string name="setting_display_page_chain_of_thought_style_title">사고 및 도구 단계 스타일</string>
   <string name="setting_display_page_chat_font_family_custom">사용자 지정</string>
   <string name="setting_display_page_chat_font_family_default">기본</string>
   <string name="setting_display_page_chat_font_family_monospace">고정폭</string>
@@ -1306,6 +1311,8 @@
   <string name="setting_display_page_skip_crop_image_title">이미지 편집 건너뛰기</string>
   <string name="setting_display_page_split_assistant_bubble_desc">어시스턴트 답변의 각 문단을 별도의 말풍선으로 표시</string>
   <string name="setting_display_page_split_assistant_bubble_title">문단별 말풍선 분할</string>
+  <string name="setting_display_page_swipe_to_conversation_map_desc">채팅 페이지에서 왼쪽으로 스와이프하면 대화 맵이 열립니다. 수식이나 코드를 스크롤할 때 실수로 열리지 않게 하려면 끄세요</string>
+  <string name="setting_display_page_swipe_to_conversation_map_title">왼쪽으로 스와이프하여 대화 맵 보기</string>
   <string name="setting_display_page_thinking_mode_collapsed">접기</string>
   <string name="setting_display_page_thinking_mode_expanded">펼치기</string>
   <string name="setting_display_page_thinking_mode_preview">미리 보기</string>

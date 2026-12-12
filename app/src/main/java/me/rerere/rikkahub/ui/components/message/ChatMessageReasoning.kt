@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -58,12 +59,16 @@ import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.hugeicons.stroke.Idea01
 import me.rerere.hugeicons.stroke.Message01
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.datastore.ChainOfThoughtStyle
 import me.rerere.rikkahub.data.model.Assistant
 import me.rerere.rikkahub.data.model.AssistantAffectScope
 import me.rerere.rikkahub.data.model.replaceRegexes
 import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
 import me.rerere.rikkahub.ui.components.richtext.SelectableContent
 import me.rerere.rikkahub.ui.components.ui.ChainOfThoughtScope
+import me.rerere.rikkahub.ui.components.ui.stepIconTint
+import me.rerere.rikkahub.ui.components.ui.stepLabelColor
+import me.rerere.rikkahub.ui.components.ui.stepLabelTextStyle
 import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.rikkahub.ui.modifier.shimmer
 import me.rerere.rikkahub.utils.extractThinkingTitle
@@ -97,7 +102,10 @@ private class ReasoningState(
 }
 
 @Composable
-private fun rememberReasoningState(reasoning: UIMessagePart.Reasoning): Pair<ReasoningState, Boolean> {
+private fun rememberReasoningState(
+    reasoning: UIMessagePart.Reasoning,
+    previewWhileLoading: Boolean,
+): Pair<ReasoningState, Boolean> {
     val settings = LocalSettings.current
     val loading = reasoning.finishedAt == null
     val scrollState = rememberScrollState()
@@ -125,7 +133,7 @@ private fun rememberReasoningState(reasoning: UIMessagePart.Reasoning): Pair<Rea
 
     LaunchedEffect(reasoning.reasoning, loading) {
         if (loading) {
-            if (!state.expandState.value.expanded && defaultState != ReasoningCardState.Collapsed)
+            if (!state.expandState.value.expanded && defaultState != ReasoningCardState.Collapsed && previewWhileLoading)
                 state.expandState.value = defaultState
             scrollState.animateScrollTo(scrollState.maxValue)
         } else if (!finishedHandled) {
@@ -230,7 +238,12 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
     fadeHeight: Float = 64f,
     collapsedAdaptiveWidth: Boolean = false,
 ) {
-    val (state, loading) = rememberReasoningState(reasoning)
+    // 文本样式默认收起，生成中也不自动展开预览
+    val previewWhileLoading = style == ChainOfThoughtStyle.CARD
+    val (state, loading) = rememberReasoningState(
+        reasoning = reasoning,
+        previewWhileLoading = previewWhileLoading,
+    )
     val thinkingTitle = reasoning.reasoning.extractThinkingTitle()
     val showThinkingTitle = loading && thinkingTitle != null
     val chatFontFamily = LocalTextStyle.current.fontFamily
@@ -263,25 +276,35 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
         }
     }
 
+    val expanded = state.expandState.value.expanded
+    // 标题右侧的计时与（展开后的）词数/复制按钮；两者都没有时不给 extra，
+    // 否则文本样式下「思考了 N 秒」和箭头之间会多出一段空白
+    val showDurationBadge = showThinkingTitle && state.duration > 0.seconds
+
     ControlledChainOfThoughtStep(
         expanded = state.expandState.value == ReasoningCardState.Expanded,
-        onExpandedChange = { state.onExpandedChange(it, loading, defaultState) },
+        // 不预览时，生成中收起就直接收起，而不是退回预览
+        onExpandedChange = { state.onExpandedChange(it, loading && previewWhileLoading, defaultState) },
         icon = {
             Icon(
                 imageVector = HugeIcons.Idea01,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.secondary,
+                tint = stepIconTint(cardTint = MaterialTheme.colorScheme.secondary),
             )
         },
         label = {
             if (showThinkingTitle) {
-                ReasoningTitle(title = thinkingTitle)
+                ReasoningTitle(
+                    title = thinkingTitle,
+                    style = stepLabelTextStyle.copy(fontFamily = chatFontFamily),
+                    color = stepLabelColor(),
+                )
             } else if (messageEdited && !loading && state.duration <= Duration.ZERO) {
                 Text(
                     text = stringResource(R.string.reasoning_title),
-                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = chatFontFamily),
-                    color = MaterialTheme.colorScheme.secondary,
+                    style = stepLabelTextStyle.copy(fontFamily = chatFontFamily),
+                    color = stepLabelColor(),
                 )
             } else {
                 Text(
@@ -289,64 +312,68 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
                         R.string.deep_thinking_seconds,
                         state.duration.toDouble(DurationUnit.SECONDS).toFloat()
                     ),
-                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = chatFontFamily),
-                    color = MaterialTheme.colorScheme.secondary,
+                    style = stepLabelTextStyle.copy(fontFamily = chatFontFamily),
+                    color = stepLabelColor(),
                     modifier = Modifier.shimmer(isLoading = loading),
                 )
             }
         },
-        extra = {
-            Row(
-                modifier = Modifier.padding(end = 4.dp),
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-            ) {
-                if (showThinkingTitle && state.duration > 0.seconds) {
-                    Text(
-                        text = state.duration.toString(DurationUnit.SECONDS, 1),
-                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = chatFontFamily),
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.shimmer(isLoading = loading),
-                    )
-                }
-                if (state.expandState.value.expanded) {
-                    if (settings.displaySetting.showTokenUsage) ProvideTextStyle(
-                        MaterialTheme.typography.labelSmall.copy(
-                            color = reasoningStatsColor,
-                            fontFamily = chatFontFamily,
-                        )
-                    ) {
-                        ExpandableCountStatsItem(
-                            value = wordCount,
-                            suffix = " word",
-                            icon = {
-                                Icon(
-                                    imageVector = HugeIcons.Message01,
-                                    contentDescription = "Words",
-                                    modifier = Modifier.size(12.dp),
-                                    tint = reasoningStatsColor,
-                                )
-                            },
+        extra = if (showDurationBadge || expanded) {
+            {
+                Row(
+                    modifier = Modifier.padding(end = 4.dp),
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    if (showDurationBadge) {
+                        Text(
+                            text = state.duration.toString(DurationUnit.SECONDS, 1),
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = chatFontFamily),
+                            color = stepLabelColor(),
+                            modifier = Modifier.shimmer(isLoading = loading),
                         )
                     }
-                    Icon(
-                        imageVector = HugeIcons.Copy01,
-                        contentDescription = stringResource(R.string.copy),
-                        tint = reasoningStatsColor,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .clickable {
-                                scope.launch {
-                                    clipboard.setClipEntry(
-                                        ClipEntry(ClipData.newPlainText("reasoning.md", reasoning.reasoning))
+                    if (expanded) {
+                        if (settings.displaySetting.showTokenUsage) ProvideTextStyle(
+                            MaterialTheme.typography.labelSmall.copy(
+                                color = reasoningStatsColor,
+                                fontFamily = chatFontFamily,
+                            )
+                        ) {
+                            ExpandableCountStatsItem(
+                                value = wordCount,
+                                suffix = " word",
+                                icon = {
+                                    Icon(
+                                        imageVector = HugeIcons.Message01,
+                                        contentDescription = "Words",
+                                        modifier = Modifier.size(12.dp),
+                                        tint = reasoningStatsColor,
                                     )
+                                },
+                            )
+                        }
+                        Icon(
+                            imageVector = HugeIcons.Copy01,
+                            contentDescription = stringResource(R.string.copy),
+                            tint = reasoningStatsColor,
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .clickable {
+                                    scope.launch {
+                                        clipboard.setClipEntry(
+                                            ClipEntry(ClipData.newPlainText("reasoning.md", reasoning.reasoning))
+                                        )
+                                    }
                                 }
-                            }
-                            .padding(4.dp)
-                            .size(14.dp),
-                    )
+                                .padding(4.dp)
+                                .size(14.dp),
+                        )
+                    }
                 }
             }
+        } else {
+            null
         },
         collapsedAdaptiveWidth = collapsedAdaptiveWidth,
         contentVisible = state.expandState.value != ReasoningCardState.Collapsed,
@@ -365,8 +392,7 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
 
 
 @Composable
-private fun ReasoningTitle(title: String) {
-    val chatFontFamily = LocalTextStyle.current.fontFamily
+private fun ReasoningTitle(title: String, style: TextStyle, color: Color) {
     AnimatedContent(
         targetState = title,
         transitionSpec = {
@@ -377,8 +403,8 @@ private fun ReasoningTitle(title: String) {
     ) {
         Text(
             text = it,
-            style = MaterialTheme.typography.titleSmall.copy(fontFamily = chatFontFamily),
-            color = MaterialTheme.colorScheme.secondary,
+            style = style,
+            color = color,
             modifier = Modifier
                 .padding(horizontal = 4.dp)
                 .shimmer(true),

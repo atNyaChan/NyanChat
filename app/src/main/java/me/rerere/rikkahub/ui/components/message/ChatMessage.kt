@@ -360,9 +360,25 @@ private fun MessagePartsBlock(
                 if (block.steps.isNotEmpty()) {
                     // 只有单个思考步骤时标题行才自适应宽度；块内存在多个步骤（多个思考、思考与工具混合、多个工具）时标题行全部全宽
                     val isSingleReasoningBlock = block.steps.size == 1 && block.steps.single() is ThinkingStep.ReasoningStep
+                    // 等待审批的工具不能折叠起来，否则用户看不到审批按钮，这一轮会一直卡在等待审批
+                    val firstPendingIndex = block.steps.indexOfFirst { it is ThinkingStep.ToolStep && it.tool.isPending }
+                    val pendingStepCount = if (firstPendingIndex == -1) 0 else block.steps.size - firstPendingIndex
+                    val chainOfThoughtStyle = settings.displaySetting.chainOfThoughtStyle
+                    // 只有一个步骤时摘要和步骤本身说的是同一件事，直接显示步骤
+                    val isSingleStep = block.steps.size == 1
+                    // 文本样式默认整组收成一行摘要，只露出等待审批的步骤
+                    val collapsedVisibleCount = if (isSingleStep) 1 else pendingStepCount
                     ChainOfThought(
                         modifier = Modifier.animateContentSize(),
                         steps = block.steps,
+                        collapsedVisibleCount = collapsedVisibleCount,
+                        collapsedAdaptiveWidth = isSingleReasoningBlock,
+                        style = chainOfThoughtStyle,
+                        collapsedSummary = if (isSingleStep) {
+                            null
+                        } else {
+                            { ThinkingStepsSummary(steps = block.steps, loading = loading) }
+                        },
                         cardColors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = settings.displaySetting.bubbleOpacity),
                         ),

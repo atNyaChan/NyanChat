@@ -31,6 +31,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
 
         tasks.withType<KotlinCompile>().configureEach {
             compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
+            // runCatching 的结果在全项目里普遍是有意丢弃的（关闭、释放、清理等尽力而为的操作），
+            // 关掉 Kotlin 2.5 新增的「未使用返回值」警告，避免编译输出被这类提示刷屏
+            compilerOptions.freeCompilerArgs.add("-Xwarning-level=RETURN_VALUE_NOT_USED:disabled")
+            compilerOptions.freeCompilerArgs.add("-Xwarning-level=RETURN_VALUE_NOT_USED_COERCION:disabled")
         }
     }
 }
