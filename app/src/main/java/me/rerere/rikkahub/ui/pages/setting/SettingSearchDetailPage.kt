@@ -21,7 +21,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -35,22 +34,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import me.rerere.bettertext.highlight.LocalCodeHighlighter
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.nav.BackButton
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeOutputTransformation
+import me.rerere.rikkahub.ui.components.richtext.CodeTextField
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.DeleteConfirmDialog
-import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.context.LocalNavController
 import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.rikkahub.ui.theme.CustomColors
 import me.rerere.rikkahub.ui.theme.JetbrainsMono
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
 import me.rerere.rikkahub.ui.theme.codeFontFeatureSettings
 import me.rerere.rikkahub.utils.plus
 import me.rerere.search.DoubaoSearchMode
@@ -271,45 +267,6 @@ private fun CardGroupScope.textItem(
             modifier = Modifier.fillMaxWidth(),
         )
     })
-}
-
-// 带代码高亮的脚本输入框，等宽字体与连字跟随设置
-@Composable
-private fun CodeTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: @Composable (TextFieldLabelScope.() -> Unit),
-    minLines: Int,
-    maxLines: Int,
-    placeholder: (@Composable () -> Unit)? = null,
-    supportingText: (@Composable () -> Unit)? = null,
-) {
-    val highlighter = LocalCodeHighlighter.current
-    val darkMode = LocalDarkMode.current
-    val state = rememberSyncedTextFieldState(value, onValueChange)
-    val transformation = remember(highlighter, darkMode) {
-        HighlightCodeOutputTransformation(
-            language = "javascript",
-            highlighter = highlighter,
-            darkMode = darkMode,
-        )
-    }
-    OutlinedTextField(
-        state = state,
-        label = label,
-        placeholder = placeholder,
-        supportingText = supportingText,
-        lineLimits = TextFieldLineLimits.MultiLine(
-            minHeightInLines = minLines,
-            maxHeightInLines = maxLines,
-        ),
-        outputTransformation = transformation,
-        textStyle = MaterialTheme.typography.bodySmall.merge(
-            fontFamily = JetbrainsMono,
-            fontFeatureSettings = LocalSettings.current.displaySetting.enableCodeLigatures.codeFontFeatureSettings,
-        ),
-        modifier = Modifier.fillMaxWidth(),
-    )
 }
 
 // 选项型配置项：标题在上，连接式单选按钮组在下（与设置里的颜色模式一致）
@@ -622,9 +579,12 @@ private fun CardGroupScope.CustomJsOptions(
         CodeTextField(
             value = options.searchScript,
             onValueChange = { onUpdateOptions(options.copy(searchScript = it)) },
+            language = "javascript",
             label = { Text(stringResource(R.string.search_detail_search_script)) },
-            minLines = 8,
-            maxLines = 20,
+            lineLimits = TextFieldLineLimits.MultiLine(
+                minHeightInLines = 8,
+                maxHeightInLines = 20,
+            ),
         )
     })
 
@@ -636,9 +596,12 @@ private fun CardGroupScope.CustomJsOptions(
         CodeTextField(
             value = options.scrapeScript,
             onValueChange = { onUpdateOptions(options.copy(scrapeScript = it)) },
+            language = "javascript",
             label = { Text(stringResource(R.string.search_detail_scrape_script)) },
-            minLines = 4,
-            maxLines = 20,
+            lineLimits = TextFieldLineLimits.MultiLine(
+                minHeightInLines = 4,
+                maxHeightInLines = 20,
+            ),
             supportingText = {
                 Text(stringResource(R.string.search_detail_scrape_script_desc))
             },

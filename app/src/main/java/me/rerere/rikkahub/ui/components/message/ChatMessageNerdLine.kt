@@ -1,5 +1,6 @@
 package me.rerere.rikkahub.ui.components.message
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,25 +13,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,7 +39,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import kotlinx.datetime.toJavaLocalDateTime
 import me.rerere.ai.core.TokenUsage
 import me.rerere.ai.ui.UIMessage
@@ -59,7 +55,11 @@ import me.rerere.hugeicons.stroke.Zap
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.datastore.findModelById
 import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.theme.rememberScreenEdgeCornerShape
+import me.rerere.rikkahub.ui.components.ui.AppBottomSheet
+import me.rerere.rikkahub.ui.components.ui.BottomSheetColumn
+import me.rerere.rikkahub.ui.components.ui.BottomSheetTitle
+import me.rerere.rikkahub.ui.components.ui.CardGroup
+import me.rerere.rikkahub.ui.components.ui.CardGroupScope
 import me.rerere.rikkahub.utils.formatNumber
 import me.rerere.rikkahub.utils.toFixed
 import me.rerere.rikkahub.utils.wordCount
@@ -391,7 +391,6 @@ fun StatsItem(
  *
  * 多轮工具调用时 usage 是各步累计值，行内只显示最后一次请求的上下文占用，累计值放在详情里。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ConciseNerdLine(
     message: UIMessage,
@@ -405,84 +404,103 @@ private fun ConciseNerdLine(
     val contextLength = remember(settings.providers, message.modelId) {
         settings.findModelById(message.modelId)?.contextLength?.takeIf { it > 0 }
     }
-    val tooltipState = rememberTooltipState(isPersistent = true)
-    val scope = rememberCoroutineScope()
+    var showDetails by rememberSaveable(message.id) { mutableStateOf(false) }
 
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = {
-            Surface(
-                shape = rememberScreenEdgeCornerShape(),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 3.dp,
-                shadowElevation = 6.dp,
+    ProvideTextStyle(MaterialTheme.typography.labelSmall.copy(color = color)) {
+        CompositionLocalProvider(LocalContentColor provides color) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { showDetails = true }
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
             ) {
-                // 沿用 Material RichTooltip 的排版：标题用 titleMedium，正文用 bodyMedium
-                ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = stringResource(R.string.chat_message_usage_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        UsageDetails(stats, contextLength)
-                    }
-                }
-            }
-        },
-        state = tooltipState,
-        enableUserInput = false,
-        modifier = modifier,
-    ) {
-        ProvideTextStyle(MaterialTheme.typography.labelSmall.copy(color = color)) {
-            CompositionLocalProvider(LocalContentColor provides color) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { scope.launch { tooltipState.show() } }
-                        .padding(horizontal = 4.dp, vertical = 2.dp),
-                ) {
-                    if (stats.steps > 1) {
-                        StatsItem(
-                            icon = {
-                                StatsIcon(
-                                    HugeIcons.Repeat,
-                                    stringResource(R.string.chat_message_usage_step_count),
-                                )
-                            },
-                            content = {
-                                Text(text = stringResource(R.string.chat_message_usage_steps, stats.steps))
-                            },
-                        )
-                    }
-                    if (stats.tps != null) {
-                        StatsItem(
-                            icon = { StatsIcon(HugeIcons.Zap, stringResource(R.string.chat_message_usage_speed)) },
-                            content = { Text(text = "${stats.tps.toFixed(1)} tok/s") },
-                        )
-                    }
+                if (stats.steps > 1) {
                     StatsItem(
                         icon = {
-                            StatsIcon(HugeIcons.Layers01, stringResource(R.string.chat_message_usage_context))
+                            StatsIcon(
+                                HugeIcons.Repeat,
+                                stringResource(R.string.chat_message_usage_step_count),
+                            )
                         },
                         content = {
+                            Text(text = stringResource(R.string.chat_message_usage_steps, stats.steps))
+                        },
+                    )
+                }
+                if (stats.tps != null) {
+                    StatsItem(
+                        icon = { StatsIcon(HugeIcons.Zap, stringResource(R.string.chat_message_usage_speed)) },
+                        content = { Text(text = "${stats.tps.toFixed(1)} tok/s") },
+                    )
+                }
+                StatsItem(
+                    icon = {
+                        StatsIcon(HugeIcons.Layers01, stringResource(R.string.chat_message_usage_context))
+                    },
+                    content = {
+                        Text(
+                            text = stringResource(
+                                R.string.chat_message_usage_context_short,
+                                stats.contextTokens.formatNumber(),
+                            )
+                        )
+                        val cached = stats.lastUsage.cachedTokens
+                        if (cached > 0) {
                             Text(
                                 text = stringResource(
-                                    R.string.chat_message_usage_context_short,
-                                    stats.contextTokens.formatNumber(),
+                                    R.string.chat_message_usage_cached_short,
+                                    cached.formatNumber(),
                                 )
                             )
-                            val cached = stats.lastUsage.cachedTokens
-                            if (cached > 0) {
-                                Text(
-                                    text = stringResource(
-                                        R.string.chat_message_usage_cached_short,
-                                        cached.formatNumber(),
-                                    )
-                                )
-                            }
-                        },
+                        }
+                    },
+                )
+            }
+        }
+    }
+
+    if (showDetails) {
+        UsageSheet(
+            stats = stats,
+            contextLength = contextLength,
+            onDismiss = { showDetails = false },
+        )
+    }
+}
+
+@Composable
+private fun UsageSheet(
+    stats: NerdStats,
+    contextLength: Int?,
+    onDismiss: () -> Unit,
+) {
+    AppBottomSheet(onDismissRequest = onDismiss) {
+        // 卡片组下方的留白与左右留白一致（16dp），不用统一的 8dp
+        BottomSheetColumn(
+            bottomPadding = 16.dp,
+            modifier = Modifier.verticalScroll(rememberScrollState()),
+        ) {
+            BottomSheetTitle(stringResource(R.string.chat_message_usage_title))
+            CardGroup {
+                contextUsageItem(lastUsage = stats.lastUsage, contextLength = contextLength)
+                val total = stats.total
+                if (stats.steps > 1) {
+                    usageItem(R.string.chat_message_usage_step_count, stats.steps.toString())
+                    usageItem(R.string.chat_message_usage_total_input, total.promptTokens.exact())
+                    if (total.cachedTokens > 0) {
+                        usageItem(R.string.chat_message_usage_total_cached, total.cachedTokens.exact())
+                    }
+                    usageItem(R.string.chat_message_usage_total_output, total.completionTokens.exact())
+                }
+                if (stats.tps != null) {
+                    usageItem(R.string.chat_message_usage_speed, "${stats.tps.toFixed(1)} tok/s")
+                }
+                if (stats.durationMillis != null) {
+                    usageItem(
+                        R.string.chat_message_usage_duration,
+                        "${(stats.durationMillis / 1000f).toFixed(1)}s",
                     )
                 }
             }
@@ -490,54 +508,53 @@ private fun ConciseNerdLine(
     }
 }
 
+private fun CardGroupScope.usageItem(
+    @StringRes label: Int,
+    value: String,
+) = item(
+    headlineContent = { Text(stringResource(label)) },
+    trailingContent = { UsageValue(value) },
+)
+
 @Composable
-private fun UsageDetails(stats: NerdStats, contextLength: Int?) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-    ) {
-        val total = stats.total
-        ContextUsageBar(
-            lastUsage = stats.lastUsage,
-            contextLength = contextLength,
-            modifier = Modifier.padding(bottom = 8.dp),
-        )
-        if (stats.steps > 1) {
-            UsageDetailRow(
-                stringResource(R.string.chat_message_usage_step_count),
-                stats.steps.toString(),
-            )
-            UsageDetailRow(
-                stringResource(R.string.chat_message_usage_total_input),
-                total.promptTokens.exact(),
-            )
-            if (total.cachedTokens > 0) {
-                UsageDetailRow(
-                    stringResource(R.string.chat_message_usage_total_cached),
-                    total.cachedTokens.exact(),
-                )
-            }
-            UsageDetailRow(
-                stringResource(R.string.chat_message_usage_total_output),
-                total.completionTokens.exact(),
-            )
-        }
-        if (stats.tps != null) {
-            UsageDetailRow(
-                stringResource(R.string.chat_message_usage_speed),
-                "${stats.tps.toFixed(1)} tok/s",
-            )
-        }
-        if (stats.durationMillis != null) {
-            UsageDetailRow(
-                stringResource(R.string.chat_message_usage_duration),
-                "${(stats.durationMillis / 1000f).toFixed(1)}s",
-            )
-        }
-    }
+private fun UsageValue(text: String, color: Color = Color.Unspecified) {
+    Text(
+        text = text,
+        color = color,
+        // 等宽数字，各行的数值对得齐
+        style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+    )
 }
 
 private data class UsageSegment(val label: String, val tokens: Int, val color: Color)
+
+/**
+ * 最后一次请求的上下文占用：缓存命中、未命中的输入、输出依次排开，剩下的是窗口里的空余
+ */
+private fun CardGroupScope.contextUsageItem(
+    lastUsage: TokenUsage,
+    contextLength: Int?,
+) {
+    val contextTokens = lastUsage.promptTokens + lastUsage.completionTokens
+    FormItem(
+        label = { Text(stringResource(R.string.chat_message_usage_context)) },
+        tail = {
+            if (contextLength != null) {
+                val fraction = contextTokens.toFloat() / contextLength
+                UsageValue(
+                    text = "${contextTokens.formatNumber()} / ${contextLength.formatNumber()}" +
+                        " · ${(fraction * 100).toFixed(0)}%",
+                    color = if (fraction >= 0.9f) MaterialTheme.colorScheme.error else Color.Unspecified,
+                )
+            } else {
+                UsageValue(contextTokens.exact())
+            }
+        },
+        fullWidthContent = true,
+    ) {
+        ContextUsageBar(lastUsage = lastUsage, contextLength = contextLength)
+    }
+}
 
 /**
  * 最后一次请求的上下文占用：缓存命中、未命中的输入、输出依次排开，剩下的是窗口里的空余
@@ -546,7 +563,6 @@ private data class UsageSegment(val label: String, val tokens: Int, val color: C
 private fun ContextUsageBar(
     lastUsage: TokenUsage,
     contextLength: Int?,
-    modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val segments = listOf(
@@ -572,27 +588,7 @@ private fun ContextUsageBar(
     val hasFreeSpace = capacity > contextTokens
     val trackColor = colorScheme.surfaceContainerHighest
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = modifier,
-    ) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.chat_message_usage_context),
-                color = LocalContentColor.current.copy(alpha = 0.7f),
-                modifier = Modifier.weight(1f),
-            )
-            if (contextLength != null) {
-                val fraction = contextTokens.toFloat() / contextLength
-                Text(
-                    text = "${contextTokens.formatNumber()} / ${contextLength.formatNumber()}" +
-                        " · ${(fraction * 100).toFixed(0)}%",
-                    color = if (fraction >= 0.9f) colorScheme.error else Color.Unspecified,
-                )
-            } else {
-                Text(text = contextTokens.exact())
-            }
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -638,26 +634,12 @@ private fun ContextUsageBar(
                     )
                     Text(
                         text = "${segment.label} ${segment.tokens.exact()}",
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colorScheme.onSurfaceVariant,
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun UsageDetailRow(label: String, value: String) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.Start),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(
-            text = label,
-            color = LocalContentColor.current.copy(alpha = 0.7f),
-            modifier = Modifier.weight(1f),
-        )
-        Text(text = value)
     }
 }
 

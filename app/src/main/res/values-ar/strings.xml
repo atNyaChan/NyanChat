@@ -35,6 +35,7 @@
   <string name="back">رجوع</string>
   <string name="calculating">جارٍ الحساب...</string>
   <string name="cancel_edit">إلغاء التعديل</string>
+  <string name="clear">مسح</string>
   <string name="common_add">إضافة</string>
   <string name="common_all">الكل</string>
   <string name="common_cancel">إلغاء</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">تأكيد الحذف</string>
   <string name="copied">تم النسخ</string>
   <string name="copy">نسخ</string>
+  <string name="download">تنزيل</string>
   <string name="edit">تعديل</string>
   <string name="editing">جارٍ التعديل</string>
   <string name="more_options">خيارات إضافية</string>
+  <string name="select_toggle_options">عرض الخيارات</string>
   <string name="send">إرسال</string>
   <string name="stop">إيقاف</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">لا تدعم جميع النماذج ضبط العمق. راجع وثائق النموذج والمزوّد.</string>
   <string name="reasoning_picker_title">ضبط عمق التفكير</string>
   <string name="reasoning_title">التفكير</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">اختر مساعدًا</string>
+  <string name="home_page_detail_placeholder">اختر محادثة للبدء</string>
+  <string name="home_page_empty_hint">اضغط على الزر في الأسفل لبدء محادثتك الأولى</string>
+  <string name="home_page_replying">جارٍ الرد…</string>
+  <string name="home_page_tab_assistants">المساعدون</string>
+  <string name="home_page_tab_conversations">المحادثات</string>
+  <string name="profile_page_tools">أدوات</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">توليد العنوان تلقائيًا</string>
   <string name="chat_page_check_fast_model_settings">تحقق من إعدادات النموذج السريع</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">توليد الصور</string>
   <string name="chat_page_message_count">%d رسالة</string>
   <string name="chat_page_new_chat">دردشة جديدة</string>
+  <string name="chat_page_new_conversation">محادثة جديدة</string>
   <string name="chat_page_nickname_placeholder">يرجى إدخال الاسم المستعار</string>
   <string name="chat_page_no_conversations">لا توجد محادثات</string>
+  <string name="chat_page_open_conversation_list">قائمة المحادثات</string>
+  <string name="chat_page_regenerate_title">إعادة إنشاء العنوان</string>
   <string name="chat_page_scroll_to_bottom">التمرير إلى الأسفل</string>
   <string name="chat_page_select_all">تحديد الكل</string>
+  <string name="chat_page_select_messages_to_export">حدد الرسائل المراد تصديرها</string>
   <string name="chat_page_select_model_first">يُرجى اختيار نموذج أولًا</string>
   <string name="chat_page_stop_generation_before_action">أوقف الإنشاء أولاً، ثم يمكنك %1$s الرسائل</string>
   <string name="chat_page_today">اليوم</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">ترتيب المحادثات</string>
   <string name="chat_page_uncategorized">غير مصنّف</string>
   <string name="conversation_cancel_selection">إلغاء التحديد</string>
+  <string name="conversation_list_generating">جارٍ التوليد</string>
+  <string name="conversation_list_pinned">مثبتة</string>
   <string name="conversation_move_to">نقل إلى…</string>
   <string name="conversation_multi_select">تحديد متعدد</string>
   <string name="conversation_select_all">تحديد الكل</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">إضافة إلى المفضلة</string>
   <string name="chat_message_attachment_deleted">حُذف المرفق</string>
   <string name="chat_message_cannot_edit_tool_call">لا يمكن تحرير الرسائل التي تحتوي على استدعاءات أدوات</string>
+  <string name="chat_message_next_branch">الفرع التالي</string>
+  <string name="chat_message_previous_branch">الفرع السابق</string>
   <string name="chat_message_remove_favorite">إزالة من المفضلة</string>
   <string name="chat_message_usage_cached">مخزّن مؤقتًا</string>
   <string name="chat_message_usage_cached_short">(%1$s مخزّن مؤقتًا)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">لا توجد رسائل جديدة لضغطها منذ آخر ملخّص</string>
   <string name="chat_page_compress_tool_call_response">حاول النموذج استدعاء أداة بدلاً من كتابة الملخص. يرجى المحاولة مرة أخرى.</string>
   <string name="chat_page_compressing">جارٍ الضغط...</string>
+  <string name="compress_context_decrease">تقليل</string>
+  <string name="compress_context_increase">زيادة</string>
   <string name="error_title_compress_conversation">فشل ضغط المحادثة</string>
   <!-- Translation -->
   <string name="collapse_translation">طي الترجمة</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">إضافة أصل الإطار الأول</string>
   <string name="media_creation_page_add_last_frame_asset">إضافة أصل الإطار الأخير</string>
   <string name="media_creation_page_add_reference_asset">إضافة أصل مرجعي</string>
+  <string name="media_creation_page_add_reference_image">إضافة صورة مرجعية</string>
   <string name="media_creation_page_asset_add_failed">تعذّر إضافة هذا الأصل</string>
   <string name="media_creation_page_cancelled_task_running">تم إيقاف الانتظار. قد تكون المهمة لا تزال قيد التشغيل على الخادم.</string>
   <string name="media_creation_page_clear_input">مسح الإدخال</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">توليد ألوان سمة التطبيق ديناميكيًا من خلفية الشاشة</string>
   <string name="setting_page_font_settings">الخطوط</string>
   <string name="setting_page_formula_code_settings">الصيغ والتعليمات البرمجية</string>
+  <string name="setting_page_im_mode">وضع المراسلة الفورية</string>
+  <string name="setting_page_im_mode_desc">عرض جميع الدردشات على الشاشة الرئيسية بدلاً من فصلها حسب المساعد</string>
   <string name="setting_page_interface_settings">إعدادات الواجهة</string>
   <string name="setting_page_lorebook_desc">إدارة كتب المعرفة المستوردة</string>
   <string name="setting_page_mcp_desc">تكوين خوادم MCP</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">فشل تحليل رمز QR: %s</string>
   <string name="setting_provider_page_quota_variables">المتغيرات: %1$s. يُرسَل مفتاح API إلى عنوان URL هذا مع الترويسات أعلاه.</string>
   <string name="setting_provider_page_reasoning">الاستدلال</string>
+  <string name="setting_provider_page_remove_provider_override">إزالة تجاوز المزوّد</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">قد تكون غير متوافقة</string>
   <string name="setting_provider_page_scan_qr_code">مسح رمز QR</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">مطلوب للاتصال بالخدمات المستضافة ذاتيًا على الشبكة المحلية، وللسماح للأجهزة الأخرى بالوصول إلى خادم الويب</string>
   <string name="setting_page_permission_notification">الإشعارات</string>
 <string name="setting_page_permission_notification_card_desc">اسمح بالإشعارات لرؤية تقدم المهام في الخلفية مثل توليد الذكاء الاصطناعي وخادم الويب</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">إلى الأمام</string>
   <!-- Web server -->
   <string name="setting_page_web_server">خادم الويب</string>
   <string name="setting_page_web_server_desc">يتيح لك الوصول إلى NyanChat عبر الويب</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">الاسترداد</string>
   <string name="debug_page_token_conversation_title">اختبار محادثة بحوالي %1$d ألف رمز</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">نسخ رسالة الخطأ</string>
   <string name="error_fast_model_not_found">لم يتم العثور على النموذج السريع. يرجى اختيار واحد في الإعدادات.</string>
   <string name="error_fast_model_provider_not_found">لم يتم العثور على مزوّد النموذج السريع</string>
   <string name="error_mcp_auth_failed">فشل التفويض: %1$s</string>

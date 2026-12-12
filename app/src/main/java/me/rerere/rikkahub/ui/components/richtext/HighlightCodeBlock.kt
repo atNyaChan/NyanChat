@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -50,7 +48,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -62,8 +59,6 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import me.rerere.bettertext.highlight.HighlightTextColorPalette
-import me.rerere.bettertext.highlight.buildHighlightText
-import me.rerere.bettertext.highlight.CodeHighlighter
 import me.rerere.bettertext.highlight.rememberHighlightedCode
 import me.rerere.bettertext.text.BetterText
 import me.rerere.hugeicons.HugeIcons
@@ -589,34 +584,5 @@ private fun buildCodePreviewHtml(code: String, language: String): String {
         """<!DOCTYPE html><html><body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;">$code</body></html>"""
     } else {
         code
-    }
-}
-
-/**
- * 给可编辑的代码输入框加语法高亮。
- *
- * 旧实现用的是已弃用的 `VisualTransformation`，改成有状态输入框的 `OutputTransformation`：
- * 只往缓冲区里加样式，不改动文本内容，因此光标位置与选区都不需要额外映射。
- */
-class HighlightCodeOutputTransformation(
-    val language: String,
-    val highlighter: CodeHighlighter,
-    val darkMode: Boolean
-) : OutputTransformation {
-    override fun TextFieldBuffer.transformOutput() {
-        if (length == 0) return
-        val text = asCharSequence().toString()
-        val colorPalette = if (darkMode) AtomOneDarkPalette else AtomOneLightPalette
-        val highlighted = try {
-            buildAnnotatedString {
-                highlighter.highlight(text, language).forEach { token ->
-                    buildHighlightText(token, colorPalette)
-                }
-            }
-        } catch (e: Exception) {
-            return
-        }
-        highlighted.spanStyles.forEach { addStyle(it.item, it.start, it.end) }
-        highlighted.paragraphStyles.forEach { addStyle(it.item, it.start, it.end) }
     }
 }

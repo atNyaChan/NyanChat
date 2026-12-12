@@ -35,6 +35,7 @@
   <string name="back">뒤로</string>
   <string name="calculating">계산 중...</string>
   <string name="cancel_edit">편집 취소</string>
+  <string name="clear">지우기</string>
   <string name="common_add">추가</string>
   <string name="common_all">전체</string>
   <string name="common_cancel">취소</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">삭제 확인</string>
   <string name="copied">복사됨</string>
   <string name="copy">복사</string>
+  <string name="download">다운로드</string>
   <string name="edit">편집</string>
   <string name="editing">편집 중</string>
   <string name="more_options">추가 옵션</string>
+  <string name="select_toggle_options">옵션 표시</string>
   <string name="send">전송</string>
   <string name="stop">중지</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">모든 모델이 깊이 조정을 지원하는 것은 아닙니다. 모델 및 제공자 문서를 참조하세요.</string>
   <string name="reasoning_picker_title">사고 깊이 조정</string>
   <string name="reasoning_title">생각</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">어시스턴트를 선택하세요</string>
+  <string name="home_page_detail_placeholder">시작할 채팅을 선택하세요</string>
+  <string name="home_page_empty_hint">첫 채팅을 시작하려면 하단의 버튼을 탭하세요</string>
+  <string name="home_page_replying">답변 중…</string>
+  <string name="home_page_tab_assistants">어시스턴트</string>
+  <string name="home_page_tab_conversations">채팅</string>
+  <string name="profile_page_tools">도구</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">제목 자동 생성</string>
   <string name="chat_page_check_fast_model_settings">빠른 모델 설정 확인</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">이미지 생성</string>
   <string name="chat_page_message_count">%d개 메시지</string>
   <string name="chat_page_new_chat">새 채팅</string>
+  <string name="chat_page_new_conversation">새 대화</string>
   <string name="chat_page_nickname_placeholder">이름을 입력하세요</string>
   <string name="chat_page_no_conversations">대화 없음</string>
+  <string name="chat_page_open_conversation_list">대화 목록</string>
+  <string name="chat_page_regenerate_title">제목 다시 생성</string>
   <string name="chat_page_scroll_to_bottom">맨 아래로 스크롤</string>
   <string name="chat_page_select_all">전체 선택</string>
+  <string name="chat_page_select_messages_to_export">내보낼 메시지 선택</string>
   <string name="chat_page_select_model_first">먼저 모델을 선택하세요</string>
   <string name="chat_page_stop_generation_before_action">메시지를 %1$s하기 전에 생성을 중지하세요</string>
   <string name="chat_page_today">오늘</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">채팅 정렬</string>
   <string name="chat_page_uncategorized">미분류</string>
   <string name="conversation_cancel_selection">다중 선택 취소</string>
+  <string name="conversation_list_generating">생성 중</string>
+  <string name="conversation_list_pinned">고정됨</string>
   <string name="conversation_move_to">이동…</string>
   <string name="conversation_multi_select">다중 선택</string>
   <string name="conversation_select_all">모두 선택</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">즐겨찌기 추가</string>
   <string name="chat_message_attachment_deleted">첨부 파일이 삭제되었습니다</string>
   <string name="chat_message_cannot_edit_tool_call">도구 호출이 포함된 메시지는 편집할 수 없습니다</string>
+  <string name="chat_message_next_branch">다음 분기</string>
+  <string name="chat_message_previous_branch">이전 브랜치</string>
   <string name="chat_message_remove_favorite">즐겨찾기 제거</string>
   <string name="chat_message_usage_cached">캐시됨</string>
   <string name="chat_message_usage_cached_short">(%1$s 캐시됨)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">마지막 요약 이후로 압축할 새 메시지가 없습니다</string>
   <string name="chat_page_compress_tool_call_response">모델이 요약을 작성하지 않고 도구를 호출하려 했습니다. 다시 시도해 주세요.</string>
   <string name="chat_page_compressing">압축 중...</string>
+  <string name="compress_context_decrease">줄이기</string>
+  <string name="compress_context_increase">늘리기</string>
   <string name="error_title_compress_conversation">대화 압축 실패</string>
   <!-- Translation -->
   <string name="collapse_translation">번역 접기</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">첫 프레임 애셋 추가</string>
   <string name="media_creation_page_add_last_frame_asset">마지막 프레임 애셋 추가</string>
   <string name="media_creation_page_add_reference_asset">레퍼런스 애셋 추가</string>
+  <string name="media_creation_page_add_reference_image">참조 이미지 추가</string>
   <string name="media_creation_page_asset_add_failed">이 에셋을 추가하지 못했습니다</string>
   <string name="media_creation_page_cancelled_task_running">대기를 중지했습니다. 작업은 서버에서 계속 실행 중일 수 있습니다.</string>
   <string name="media_creation_page_clear_input">입력 지우기</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">배경화면을 기반으로 앱 테마 색상을 동적으로 생성</string>
   <string name="setting_page_font_settings">글꼴</string>
   <string name="setting_page_formula_code_settings">수식 및 코드</string>
+  <string name="setting_page_im_mode">IM 모드</string>
+  <string name="setting_page_im_mode_desc">어시스턴트별로 구분하지 않고 홈 화면에 모든 채팅을 표시합니다</string>
   <string name="setting_page_interface_settings">인터페이스 설정</string>
   <string name="setting_page_lorebook_desc">가져온 로어북 관리</string>
   <string name="setting_page_mcp_desc">MCP 서버 구성</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">QR 코드 파싱 실패: %s</string>
   <string name="setting_provider_page_quota_variables">변수: %1$s. API 키는 위의 헤더와 함께 이 URL로 전송됩니다.</string>
   <string name="setting_provider_page_reasoning">추론</string>
+  <string name="setting_provider_page_remove_provider_override">제공자 재정의 제거</string>
   <string name="setting_provider_page_response_api">응답 API</string>
   <string name="setting_provider_page_response_api_not_compatible">호환되지 않을 수 있습니다</string>
   <string name="setting_provider_page_scan_qr_code">QR 코드 스캔</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">로컬 네트워크의 자체 호스팅 서비스에 연결하거나 다른 기기에서 Web 서버에 접근하려면 필요합니다</string>
   <string name="setting_page_permission_notification">알림</string>
 <string name="setting_page_permission_notification_card_desc">AI 생성 및 웹 서버와 같은 백그라운드 작업의 진행 상황을 확인하려면 알림을 허용하세요</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">앞으로</string>
   <!-- Web server -->
   <string name="setting_page_web_server">웹 서버</string>
   <string name="setting_page_web_server_desc">웹을 통해 NyanChat 접근</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">복구</string>
   <string name="debug_page_token_conversation_title">약 %1$dk 토큰 대화 테스트</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">오류 메시지 복사</string>
   <string name="error_fast_model_not_found">빠른 모델을 찾을 수 없습니다. 설정에서 하나를 선택해 주세요.</string>
   <string name="error_fast_model_provider_not_found">빠른 모델의 제공자를 찾을 수 없습니다</string>
   <string name="error_mcp_auth_failed">인증 실패: %1$s</string>

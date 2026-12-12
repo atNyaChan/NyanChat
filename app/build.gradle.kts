@@ -28,7 +28,7 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = 1
-        versionName = "${buildDate()}+3.3.4"
+        versionName = "${buildDate()}+3.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -91,7 +91,8 @@ android {
     androidResources {
         generateLocaleConfig = true
         // 仅保留应用实际支持的语言，避免把依赖库的近百种翻译打进未压缩的 resources.arsc。
-        localeFilters.addAll(listOf("en", "ar", "de", "ja", "ko-rKR", "ru", "th", "zh", "zh-rTW"))
+        // 库的简体中文放在 values-zh-rCN，只写 zh 会被滤掉，TalkBack 就会读出英文的 Close sheet、Not selected 等。
+        localeFilters.addAll(listOf("en", "ar", "de", "ja", "ko-rKR", "ru", "th", "zh", "zh-rCN", "zh-rTW"))
     }
     packaging {
         dex {

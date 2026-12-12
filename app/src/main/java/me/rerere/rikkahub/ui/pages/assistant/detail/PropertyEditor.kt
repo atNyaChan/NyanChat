@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,18 +27,12 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import me.rerere.ai.provider.CustomBody
 import me.rerere.ai.provider.CustomHeader
-import me.rerere.bettertext.highlight.LocalCodeHighlighter
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
 import me.rerere.rikkahub.ui.components.ui.SelectTextField
-import me.rerere.rikkahub.ui.components.ui.rememberSyncedTextFieldState
 import me.rerere.rikkahub.ui.components.ui.DeleteConfirmDialog
-import me.rerere.rikkahub.ui.components.richtext.HighlightCodeOutputTransformation
-import me.rerere.rikkahub.ui.context.LocalSettings
-import me.rerere.rikkahub.ui.theme.JetbrainsMono
-import me.rerere.rikkahub.ui.theme.LocalDarkMode
-import me.rerere.rikkahub.ui.theme.codeFontFeatureSettings
+import me.rerere.rikkahub.ui.components.richtext.CodeTextField
 
 private val jsonLenient = Json {
     ignoreUnknownKeys = true
@@ -215,8 +209,19 @@ fun CustomBodies(
             item(
                 supportingContent = {
                     var bodyKey by remember(body.key) { mutableStateOf(body.key) }
-                    var bodyValueString by remember(body.value) {
+                    var bodyValueString by remember {
                         mutableStateOf(jsonLenient.encodeToString(JsonElement.serializer(), body.value))
+                    }
+                    // 行按位置复用，上面的某行被删掉后这一行会显示另一条 body，那时才替换文本；
+                    // 刚输入的合法 JSON 不回写，避免每次输入都被重新格式化
+                    LaunchedEffect(body.value) {
+                        val typed = runCatching {
+                            jsonLenient.parseToJsonElement(bodyValueString)
+                        }.getOrNull()
+                        if (typed != body.value) {
+                            bodyValueString =
+                                jsonLenient.encodeToString(JsonElement.serializer(), body.value)
+                        }
                     }
                     var jsonParseError by remember { mutableStateOf<String?>(null) }
 
@@ -235,34 +240,26 @@ fun CustomBodies(
                             label = { Text(stringResource(R.string.assistant_page_body_key)) },
                             modifier = Modifier.fillMaxWidth()
                         )
-                        val highlighter = LocalCodeHighlighter.current
-                        val darkMode = LocalDarkMode.current
-                        val bodyValueState = rememberSyncedTextFieldState(bodyValueString) { newString ->
-                            bodyValueString = newString
-                            try {
-                                val newJsonValue = jsonLenient.parseToJsonElement(newString)
-                                val updatedBodies = customBodies.toMutableList()
-                                updatedBodies[index] =
-                                    updatedBodies[index].copy(value = newJsonValue)
-                                onUpdate(updatedBodies)
-                                jsonParseError = null
-                            } catch (e: Exception) {
-                                jsonParseError =
-                                    context.getString(
-                                        R.string.assistant_page_invalid_json,
-                                        e.message?.take(100) ?: ""
-                                    )
-                            }
-                        }
-                        val bodyValueTransformation = remember(highlighter, darkMode) {
-                            HighlightCodeOutputTransformation(
-                                language = "json",
-                                highlighter = highlighter,
-                                darkMode = darkMode,
-                            )
-                        }
-                        OutlinedTextField(
-                            state = bodyValueState,
+                        CodeTextField(
+                            value = bodyValueString,
+                            onValueChange = { newString ->
+                                bodyValueString = newString
+                                try {
+                                    val newJsonValue = jsonLenient.parseToJsonElement(newString)
+                                    val updatedBodies = customBodies.toMutableList()
+                                    updatedBodies[index] =
+                                        updatedBodies[index].copy(value = newJsonValue)
+                                    onUpdate(updatedBodies)
+                                    jsonParseError = null
+                                } catch (e: Exception) {
+                                    jsonParseError =
+                                        context.getString(
+                                            R.string.assistant_page_invalid_json,
+                                            e.message?.take(100) ?: ""
+                                        )
+                                }
+                            },
+                            language = "json",
                             label = { Text(stringResource(R.string.assistant_page_body_value)) },
                             modifier = Modifier.fillMaxWidth(),
                             isError = jsonParseError != null,
@@ -272,11 +269,6 @@ fun CustomBodies(
                             lineLimits = TextFieldLineLimits.MultiLine(
                                 minHeightInLines = 3,
                                 maxHeightInLines = 5,
-                            ),
-                            outputTransformation = bodyValueTransformation,
-                            textStyle = LocalTextStyle.current.merge(
-                                fontFamily = JetbrainsMono,
-                                fontFeatureSettings = LocalSettings.current.displaySetting.enableCodeLigatures.codeFontFeatureSettings,
                             ),
                         )
                     }

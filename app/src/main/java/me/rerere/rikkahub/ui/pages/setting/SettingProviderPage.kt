@@ -411,7 +411,7 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
     IconButton(
         onClick = { showSheet = true }
     ) {
-        Icon(HugeIcons.Add01, "Add")
+        Icon(HugeIcons.Add01, stringResource(R.string.common_add))
     }
 
     if (showSheet) {

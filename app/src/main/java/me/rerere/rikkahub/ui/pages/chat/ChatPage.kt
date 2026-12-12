@@ -63,6 +63,7 @@ import kotlinx.coroutines.launch
 import me.rerere.ai.provider.Model
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.LeftToRightListBullet
 import me.rerere.hugeicons.stroke.Menu03
@@ -100,6 +101,7 @@ import me.rerere.rikkahub.ui.context.Navigator
 import me.rerere.rikkahub.ui.hooks.ChatInputState
 import me.rerere.rikkahub.ui.hooks.EditStateContent
 import me.rerere.rikkahub.ui.hooks.useEditState
+import me.rerere.rikkahub.ui.pages.home.isHomeTwoPane
 import me.rerere.rikkahub.utils.base64Decode
 import me.rerere.rikkahub.utils.navigateToChatPage
 import me.rerere.rikkahub.utils.wordCount
@@ -109,10 +111,16 @@ import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
 
 @Composable
-fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null) {
+fun ChatPage(
+    id: Uuid,
+    text: String?,
+    files: List<Uri>,
+    nodeId: Uuid? = null,
+    assistantId: Uuid? = null,
+) {
     val vm: ChatVM = koinViewModel(
         parameters = {
-            parametersOf(id.toString())
+            parametersOf(id.toString(), assistantId?.toString())
         }
     )
     val filesManager: FilesManager = koinInject()
@@ -131,8 +139,10 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null) {
     // 新会话发出第一条消息前，跟随抽屉当前选中的文件夹
     val drawerVm: ChatDrawerVM = koinViewModel(viewModelStoreOwner = LocalContext.current as ComponentActivity)
     val selectedFolderId by drawerVm.selectedFolderId.collectAsStateWithLifecycle()
-    LaunchedEffect(selectedFolderId) {
-        vm.updateDraftFolder(selectedFolderId)
+    // IM 模式没有抽屉，新会话不归入任何文件夹
+    val imMode = navController.isImMode
+    LaunchedEffect(selectedFolderId, imMode) {
+        vm.updateDraftFolder(if (imMode) null else selectedFolderId)
     }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -140,7 +150,8 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null) {
     val focusManager = LocalFocusManager.current
 
     // Handle back press when drawer is open
-    BackHandler(enabled = drawerState.isOpen) {
+    // IM 模式不显示抽屉：从打开的抽屉进设置再开启 IM 模式时，恢复出的抽屉状态仍是打开的，不能拦截返回
+    BackHandler(enabled = !imMode && drawerState.isOpen) {
         scope.launch {
             drawerState.close()
         }
@@ -290,6 +301,35 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null) {
     }
 
     when {
+        // IM 模式下聊天页是从 Home 推进来的二级页面，不带抽屉；宽屏时它在首页右侧，不需要返回按钮
+        imMode -> {
+            ChatPageContent(
+                onStartVoiceMode = startVoiceMode,
+                inputState = inputState,
+                requestWordCount = requestWordCount,
+                requestToolCount = cachedRequestToolCount,
+                requestFileCount = cachedRequestFileCount,
+                onRequestWordCountRefresh = refreshRequestWordCount,
+                loadingJob = loadingJob,
+                processingStatus = processingStatus,
+                setting = setting,
+                conversation = conversation,
+                drawerState = drawerState,
+                navController = navController,
+                vm = vm,
+                chatListState = chatListState,
+                assistant = assistant,
+                currentChatModel = currentChatModel,
+                bigScreen = isHomeTwoPane(),
+                imMode = true,
+                errors = errors,
+                translatingMessageIds = translatingMessageIds,
+                onDismissError = { vm.dismissError(it) },
+                onClearAllErrors = { vm.clearAllErrors() },
+                hazeState = hazeState,
+            )
+        }
+
         isBigScreen -> {
             PermanentNavigationDrawer(
                 drawerContent = {
@@ -391,6 +431,7 @@ private fun ChatPageContent(
     setting: Settings,
     assistant: Assistant,
     bigScreen: Boolean,
+    imMode: Boolean = false,
     conversation: Conversation,
     drawerState: DrawerState,
     navController: Navigator,
@@ -473,6 +514,7 @@ private fun ChatPageContent(
                     folderName = folderName,
                     bigScreen = bigScreen,
                     drawerState = drawerState,
+                    onBack = if (imMode && !bigScreen) navController::popBackStack else null,
                     hazeState = hazeState,
                     onNewChat = {
                         navigateToChatPage(navController)
@@ -693,7 +735,8 @@ private fun ChatPageContent(
                 showDeleteConfirm = false
                 scope.launch {
                     vm.deleteConversation(conversation).join()
-                    navigateToChatPage(navController)
+                    // IM 模式删完回到会话列表，经典模式开一个新会话
+                    if (imMode) navController.popBackStack() else navigateToChatPage(navController)
                 }
             },
             onDismiss = { showDeleteConfirm = false },
@@ -791,6 +834,7 @@ private fun TopBar(
     folderName: String?,
     drawerState: DrawerState,
     bigScreen: Boolean,
+    onBack: (() -> Unit)?,
     hazeState: HazeState,
     onNewChat: () -> Unit,
     onShowOverview: () -> Unit,
@@ -821,13 +865,17 @@ private fun TopBar(
                 shape = topBarShape,
             ),
         navigationIcon = {
-            if (!bigScreen) {
+            if (onBack != null) {
+                IconButton(onClick = onBack) {
+                    Icon(HugeIcons.ArrowLeft01, stringResource(R.string.back))
+                }
+            } else if (!bigScreen) {
                 IconButton(
                     onClick = {
                         scope.launch { drawerState.open() }
                     }
                 ) {
-                    Icon(HugeIcons.Menu03, "Messages")
+                    Icon(HugeIcons.Menu03, stringResource(R.string.chat_page_open_conversation_list))
                 }
             }
         },
@@ -893,7 +941,7 @@ private fun TopBar(
                     onNewChat()
                 }
             ) {
-                Icon(HugeIcons.MessageAdd01, "New Message")
+                Icon(HugeIcons.MessageAdd01, stringResource(R.string.chat_page_new_conversation))
             }
         },
     )

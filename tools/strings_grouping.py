@@ -47,7 +47,7 @@ GROUPS: list[tuple[str, list[str]]] = [
     ("Common actions", [
         r"^common_", r"^back$", r"^send$", r"^stop$", r"^more_options$",
         r"^confirm_delete$", r"^cancel_edit$", r"^copied$", r"^copy$",
-        r"^edit$", r"^editing$", r"^calculating$",
+        r"^edit$", r"^editing$", r"^calculating$", r"^clear$", r"^download$", r"^select_toggle_options$",
     ]),
     ("Media and attachments", [
         r"^(photo|video|audio|file)$", r"^take_picture$", r"^sketch",
@@ -68,6 +68,9 @@ GROUPS: list[tuple[str, list[str]]] = [
     ]),
 
     # ---------------- Chat ----------------
+    ("Home page", [
+        r"^home_page_", r"^profile_page_",
+    ]),
     ("Chat page", [
         r"^chat_page_new_chat$", r"^chat_page_no_conversations$", r"^chat_page_scroll_to_bottom$",
         r"^chat_page_edit_title", r"^chat_page_edit_nickname$", r"^chat_page_nickname_placeholder$",
@@ -80,6 +83,8 @@ GROUPS: list[tuple[str, list[str]]] = [
         r"^chat_page_menu_", r"^use_web_search$",
         r"^chat_page_export_",
         r"^chat_page_select_all$", r"^chat_page_deselect_all$", r"^chat_page_clear_selection$",
+        r"^chat_page_select_messages_to_export$", r"^chat_page_open_conversation_list$",
+        r"^chat_page_new_conversation$", r"^chat_page_regenerate_title$",
     ]),
     ("Chat history and favorites", [
         r"^chat_page_uncategorized$", r"^chat_page_current_location$",
@@ -98,7 +103,7 @@ GROUPS: list[tuple[str, list[str]]] = [
     ("Chat message", [
         r"^chat_message_add_favorite$", r"^chat_message_remove_favorite$",
         r"^chat_message_attachment_deleted$", r"^chat_message_cannot_edit_tool_call$",
-        r"^chat_message_usage_",
+        r"^chat_message_usage_", r"^chat_message_(previous|next)_branch$",
         r"^regenerate", r"^chat_generation_",
     ]),
     ("Chat message tools", [
@@ -117,7 +122,7 @@ GROUPS: list[tuple[str, list[str]]] = [
         r"^chat_page_voice_",
     ]),
     ("Chat history compression", [
-        r"^chat_page_compress", r"^error_title_compress_conversation$",
+        r"^chat_page_compress", r"^compress_context_", r"^error_title_compress_conversation$",
     ]),
     ("Translation", [
         r"^translate$", r"^translating$", r"^translation_", r"^translator_page_",
@@ -178,7 +183,7 @@ GROUPS: list[tuple[str, list[str]]] = [
         r"^setting_page_chat_settings$", r"^setting_page_interface_settings$",
         r"^setting_page_system_settings$", r"^setting_page_more_settings$",
         r"^setting_page_media", r"^setting_page_color_mode",
-        r"^setting_page_quick_start",
+        r"^setting_page_quick_start", r"^setting_page_im_mode",
     ]),
     ("Quick start", [
         r"^quick_start_",
@@ -236,6 +241,9 @@ GROUPS: list[tuple[str, list[str]]] = [
     ]),
     ("Permissions", [
         r"^permission_", r"^setting_page_permission_(local_network|notification)", r"^phone_use_",
+    ]),
+    ("Web view", [
+        r"^webview_page_",
     ]),
     ("Web server", [
         r"^setting_page_web_server",

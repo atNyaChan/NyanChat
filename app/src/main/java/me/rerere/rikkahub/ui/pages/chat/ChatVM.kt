@@ -77,6 +77,8 @@ private val STATS_SAMPLE_INTERVAL = 100.milliseconds
 
 class ChatVM(
     id: String,
+    // 会话还不存在时用这个助手新建，为空则用当前助手
+    private val assistantId: String?,
     private val context: Application,
     private val settingsStore: SettingsStore,
     private val conversationRepo: ConversationRepository,
@@ -195,7 +197,7 @@ class ChatVM(
 
     @OptIn(FlowPreview::class)
     private fun launchDraftSync() = viewModelScope.launch {
-        chatService.initializeConversation(_conversationId)
+        chatService.initializeConversation(_conversationId, assistantId?.let { Uuid.parse(it) })
         draftRestored.complete(restoreDraft())
         launch {
             chatService.conversationDeletedFlow.collect { id ->

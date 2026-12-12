@@ -35,6 +35,7 @@
   <string name="back">Назад</string>
   <string name="calculating">Вычисление...</string>
   <string name="cancel_edit">Отменить редактирование</string>
+  <string name="clear">Очистить</string>
   <string name="common_add">Добавить</string>
   <string name="common_all">Все</string>
   <string name="common_cancel">Отмена</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">Подтвердить удаление</string>
   <string name="copied">Скопировано</string>
   <string name="copy">Копировать</string>
+  <string name="download">Скачать</string>
   <string name="edit">Редактировать</string>
   <string name="editing">Редактирование</string>
   <string name="more_options">Дополнительные параметры</string>
+  <string name="select_toggle_options">Показать параметры</string>
   <string name="send">Отправить</string>
   <string name="stop">Остановить</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">Не все модели поддерживают настройку глубины. См. документацию модели и провайдера.</string>
   <string name="reasoning_picker_title">Настройка глубины мышления</string>
   <string name="reasoning_title">Размышление</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">Выберите ассистента</string>
+  <string name="home_page_detail_placeholder">Выберите чат, чтобы начать</string>
+  <string name="home_page_empty_hint">Нажмите кнопку внизу, чтобы начать первый чат.</string>
+  <string name="home_page_replying">Отвечает…</string>
+  <string name="home_page_tab_assistants">Ассистенты</string>
+  <string name="home_page_tab_conversations">Чаты</string>
+  <string name="profile_page_tools">Инструменты</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">Создать заголовок автоматически</string>
   <string name="chat_page_check_fast_model_settings">Проверьте настройки быстрой модели</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">Генерация изображений</string>
   <string name="chat_page_message_count">%d сообщений</string>
   <string name="chat_page_new_chat">Новый чат</string>
+  <string name="chat_page_new_conversation">Новый диалог</string>
   <string name="chat_page_nickname_placeholder">Введите никнейм</string>
   <string name="chat_page_no_conversations">Нет бесед</string>
+  <string name="chat_page_open_conversation_list">Список чатов</string>
+  <string name="chat_page_regenerate_title">Сгенерировать заголовок заново</string>
   <string name="chat_page_scroll_to_bottom">Прокрутить вниз</string>
   <string name="chat_page_select_all">Выбрать все</string>
+  <string name="chat_page_select_messages_to_export">Выберите сообщения для экспорта</string>
   <string name="chat_page_select_model_first">Сначала выберите модель</string>
   <string name="chat_page_stop_generation_before_action">Сначала остановите генерацию, затем можно %1$s сообщения</string>
   <string name="chat_page_today">Сегодня</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">Сортировать чаты</string>
   <string name="chat_page_uncategorized">Без категории</string>
   <string name="conversation_cancel_selection">Отменить выбор</string>
+  <string name="conversation_list_generating">Генерация</string>
+  <string name="conversation_list_pinned">Закреплённые</string>
   <string name="conversation_move_to">Переместить…</string>
   <string name="conversation_multi_select">Выбрать несколько</string>
   <string name="conversation_select_all">Выбрать все</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">Добавить в избранное</string>
   <string name="chat_message_attachment_deleted">Вложение удалено</string>
   <string name="chat_message_cannot_edit_tool_call">Невозможно редактировать сообщения, содержащие вызовы инструментов</string>
+  <string name="chat_message_next_branch">Следующая ветка</string>
+  <string name="chat_message_previous_branch">Предыдущая ветка</string>
   <string name="chat_message_remove_favorite">Удалить из избранного</string>
   <string name="chat_message_usage_cached">Кэшировано</string>
   <string name="chat_message_usage_cached_short">(%1$s из кэша)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">Нет новых сообщений для сжатия с момента последней сводки</string>
   <string name="chat_page_compress_tool_call_response">Модель попыталась вызвать инструмент вместо написания сводки. Повторите попытку.</string>
   <string name="chat_page_compressing">Сжатие...</string>
+  <string name="compress_context_decrease">Уменьшить</string>
+  <string name="compress_context_increase">Увеличить</string>
   <string name="error_title_compress_conversation">Сжатие переписки не удалось</string>
   <!-- Translation -->
   <string name="collapse_translation">Свернуть перевод</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">Добавить первый кадр</string>
   <string name="media_creation_page_add_last_frame_asset">Добавить последний кадр</string>
   <string name="media_creation_page_add_reference_asset">Добавить референс</string>
+  <string name="media_creation_page_add_reference_image">Добавить референсное изображение</string>
   <string name="media_creation_page_asset_add_failed">Не удалось добавить этот ресурс</string>
   <string name="media_creation_page_cancelled_task_running">Ожидание остановлено. Задача может всё ещё выполняться на сервере.</string>
   <string name="media_creation_page_clear_input">Очистить ввод</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">Динамически создавать цвета темы приложения на основе обоев</string>
   <string name="setting_page_font_settings">Шрифты</string>
   <string name="setting_page_formula_code_settings">Формулы и код</string>
+  <string name="setting_page_im_mode">Режим IM</string>
+  <string name="setting_page_im_mode_desc">Показывать все чаты на главном экране, не разделяя их по ассистентам</string>
   <string name="setting_page_interface_settings">Настройки интерфейса</string>
   <string name="setting_page_lorebook_desc">Управление импортированными книгами знаний</string>
   <string name="setting_page_mcp_desc">Настроить серверы MCP</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">Не удалось распознать QR-код: %s</string>
   <string name="setting_provider_page_quota_variables">Переменные: %1$s. API-ключ отправляется на этот URL с заголовками, указанными выше.</string>
   <string name="setting_provider_page_reasoning">Размышления</string>
+  <string name="setting_provider_page_remove_provider_override">Удалить переопределение провайдера</string>
   <string name="setting_provider_page_response_api">API ответов</string>
   <string name="setting_provider_page_response_api_not_compatible">Может быть несовместимо</string>
   <string name="setting_provider_page_scan_qr_code">Сканировать QR-код</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">Необходимо для подключения к собственным сервисам в локальной сети и для доступа других устройств к веб-серверу</string>
   <string name="setting_page_permission_notification">Уведомление</string>
 <string name="setting_page_permission_notification_card_desc">Разрешите уведомления, чтобы отслеживать выполнение фоновых задач, таких как генерация ИИ и работа веб-сервера</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">Вперёд</string>
   <!-- Web server -->
   <string name="setting_page_web_server">Веб-сервер</string>
   <string name="setting_page_web_server_desc">Доступ к NyanChat через веб</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">Восстановление</string>
   <string name="debug_page_token_conversation_title">Тест разговора на ~%1$d тыс. токенов</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">Копировать сообщение об ошибке</string>
   <string name="error_fast_model_not_found">Быстрая модель не найдена. Пожалуйста, выберите её в настройках.</string>
   <string name="error_fast_model_provider_not_found">Провайдер быстрой модели не найден</string>
   <string name="error_mcp_auth_failed">Не удалось авторизовать: %1$s</string>

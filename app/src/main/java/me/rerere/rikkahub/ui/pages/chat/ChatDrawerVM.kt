@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.ai.MemoryConsolidationScheduler
 import me.rerere.rikkahub.data.datastore.ConversationSortOrder
 import me.rerere.rikkahub.data.datastore.SettingsStore
@@ -29,9 +28,6 @@ import me.rerere.rikkahub.data.repository.ConversationRepository
 import me.rerere.rikkahub.data.repository.FolderRepository
 import me.rerere.rikkahub.data.repository.memoryId
 import me.rerere.rikkahub.service.ChatService
-import me.rerere.rikkahub.utils.toLocalString
-import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.uuid.Uuid
 
 class ChatDrawerVM(
@@ -216,27 +212,6 @@ class ChatDrawerVM(
         }
     }
 
-    private fun getDateLabel(date: LocalDate): String {
-        val today = LocalDate.now()
-        val yesterday = today.minusDays(1)
-        return when (date) {
-            today -> context.getString(R.string.chat_page_today)
-            yesterday -> context.getString(R.string.chat_page_yesterday)
-            else -> date.toLocalString(date.year != today.year)
-        }
-    }
-
-    /**
-     * 日期分组跟随排序依据：按创建时间排序时以创建日期分组。
-     */
-    private fun Conversation.sortDate(sortOrder: ConversationSortOrder): LocalDate {
-        val instant = when (sortOrder) {
-            ConversationSortOrder.UPDATE_TIME -> updateAt
-            ConversationSortOrder.CREATE_TIME -> createAt
-        }
-        return instant.atZone(ZoneId.systemDefault()).toLocalDate()
-    }
-
     /**
      * 在一列按「置顶优先、排序依据倒序」排序的会话前插入对应的置顶/日期标题。
      * 结果总长度略大于原列表，完全在内存中构建，供侧栏全量列表一次展示。
@@ -257,7 +232,7 @@ class ChatDrawerVM(
                         val afterDate = after.conversation.sortDate(sortOrder)
                         result += ConversationListItem.DateHeader(
                             date = afterDate,
-                            label = getDateLabel(afterDate),
+                            label = context.conversationDateLabel(afterDate),
                             sortOrder = sortOrder,
                         )
                     }
@@ -267,7 +242,7 @@ class ChatDrawerVM(
                     val afterDate = after.conversation.sortDate(sortOrder)
                     result += ConversationListItem.DateHeader(
                         date = afterDate,
-                        label = getDateLabel(afterDate),
+                        label = context.conversationDateLabel(afterDate),
                         sortOrder = sortOrder,
                     )
                 }
@@ -278,7 +253,7 @@ class ChatDrawerVM(
                     if (beforeDate != afterDate) {
                         result += ConversationListItem.DateHeader(
                             date = afterDate,
-                            label = getDateLabel(afterDate),
+                            label = context.conversationDateLabel(afterDate),
                             sortOrder = sortOrder,
                         )
                     }

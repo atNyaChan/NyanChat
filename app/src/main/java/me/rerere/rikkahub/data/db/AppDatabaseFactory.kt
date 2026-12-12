@@ -10,11 +10,13 @@ import me.rerere.rikkahub.data.db.migrations.Migration_100_101
 import me.rerere.rikkahub.data.db.migrations.Migration_101_102
 import me.rerere.rikkahub.data.db.migrations.Migration_102_103
 import me.rerere.rikkahub.data.db.migrations.Migration_103_104
+import me.rerere.rikkahub.data.db.migrations.Migration_104_105
 import me.rerere.rikkahub.data.db.migrations.Migration_30_31
 import me.rerere.rikkahub.data.db.migrations.Migration_31_32
 import me.rerere.rikkahub.data.db.migrations.Migration_32_33
 import me.rerere.rikkahub.data.db.migrations.Migration_33_34
-import me.rerere.rikkahub.data.db.migrations.Migration_34_104
+import me.rerere.rikkahub.data.db.migrations.Migration_34_35
+import me.rerere.rikkahub.data.db.migrations.Migration_35_105
 
 /** Shared schema and legacy cleanup for the app and staged backup validation. */
 internal object AppDatabaseFactory {
@@ -33,10 +35,23 @@ internal object AppDatabaseFactory {
     ): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, name)
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
-            .addMigrations(Migration_100_101, Migration_101_102, Migration_102_103, Migration_103_104)
+            .addMigrations(
+                Migration_100_101,
+                Migration_101_102,
+                Migration_102_103,
+                Migration_103_104,
+                Migration_104_105
+            )
             .apply {
                 if (allowLegacyMigration) {
-                    addMigrations(Migration_30_31, Migration_31_32, Migration_32_33, Migration_33_34, Migration_34_104)
+                    addMigrations(
+                        Migration_30_31,
+                        Migration_31_32,
+                        Migration_32_33,
+                        Migration_33_34,
+                        Migration_34_35,
+                        Migration_35_105,
+                    )
                 }
             }
             .addCallback(object : RoomDatabase.Callback() {

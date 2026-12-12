@@ -35,6 +35,7 @@
   <string name="back">กลับ</string>
   <string name="calculating">กำลังคำนวณ...</string>
   <string name="cancel_edit">ยกเลิกการแก้ไข</string>
+  <string name="clear">ล้าง</string>
   <string name="common_add">เพิ่ม</string>
   <string name="common_all">ทั้งหมด</string>
   <string name="common_cancel">ยกเลิก</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">ยืนยันการลบ</string>
   <string name="copied">คัดลอกแล้ว</string>
   <string name="copy">คัดลอก</string>
+  <string name="download">ดาวน์โหลด</string>
   <string name="edit">แก้ไข</string>
   <string name="editing">กำลังแก้ไข</string>
   <string name="more_options">ตัวเลือกเพิ่มเติม</string>
+  <string name="select_toggle_options">แสดงตัวเลือก</string>
   <string name="send">ส่ง</string>
   <string name="stop">หยุด</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">โมเดลบางรุ่นไม่รองรับการปรับความลึก โปรดดูเอกสารของโมเดลและผู้ให้บริการ</string>
   <string name="reasoning_picker_title">ปรับความลึกของการคิด</string>
   <string name="reasoning_title">กำลังคิด</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">เลือกผู้ช่วย</string>
+  <string name="home_page_detail_placeholder">เลือกแชทเพื่อเริ่มต้น</string>
+  <string name="home_page_empty_hint">แตะปุ่มด้านล่างเพื่อเริ่มแชทครั้งแรกของคุณ</string>
+  <string name="home_page_replying">กำลังตอบกลับ…</string>
+  <string name="home_page_tab_assistants">ผู้ช่วย</string>
+  <string name="home_page_tab_conversations">แชท</string>
+  <string name="profile_page_tools">เครื่องมือ</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">สร้างชื่ออัตโนมัติ</string>
   <string name="chat_page_check_fast_model_settings">ตรวจสอบการตั้งค่าโมเดลแบบเร็ว</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">การสร้างรูปภาพ</string>
   <string name="chat_page_message_count">%d ข้อความ</string>
   <string name="chat_page_new_chat">แชทใหม่</string>
+  <string name="chat_page_new_conversation">บทสนทนาใหม่</string>
   <string name="chat_page_nickname_placeholder">กรุณากรอกชื่อเล่น</string>
   <string name="chat_page_no_conversations">ไม่มีบทสนทนา</string>
+  <string name="chat_page_open_conversation_list">รายการบทสนทนา</string>
+  <string name="chat_page_regenerate_title">สร้างชื่อเรื่องใหม่</string>
   <string name="chat_page_scroll_to_bottom">เลื่อนไปด้านล่าง</string>
   <string name="chat_page_select_all">เลือกทั้งหมด</string>
+  <string name="chat_page_select_messages_to_export">เลือกข้อความที่จะส่งออก</string>
   <string name="chat_page_select_model_first">กรุณาเลือกโมเดลก่อน</string>
   <string name="chat_page_stop_generation_before_action">หยุดการสร้างก่อน แล้วจึง%1$sข้อความได้</string>
   <string name="chat_page_today">วันนี้</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">เรียงลำดับแชท</string>
   <string name="chat_page_uncategorized">ไม่ได้จัดหมวดหมู่</string>
   <string name="conversation_cancel_selection">ยกเลิกการเลือก</string>
+  <string name="conversation_list_generating">กำลังสร้าง</string>
+  <string name="conversation_list_pinned">ที่ปักหมุด</string>
   <string name="conversation_move_to">ย้ายไป…</string>
   <string name="conversation_multi_select">เลือกหลายรายการ</string>
   <string name="conversation_select_all">เลือกทั้งหมด</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">เพิ่มในรายการโปรด</string>
   <string name="chat_message_attachment_deleted">ลบไฟล์แนบแล้ว</string>
   <string name="chat_message_cannot_edit_tool_call">ไม่สามารถแก้ไขข้อความที่มีการเรียกใช้เครื่องมือได้</string>
+  <string name="chat_message_next_branch">แขนงถัดไป</string>
+  <string name="chat_message_previous_branch">แขนงก่อนหน้า</string>
   <string name="chat_message_remove_favorite">นำออกจากรายการโปรด</string>
   <string name="chat_message_usage_cached">แคช</string>
   <string name="chat_message_usage_cached_short">(%1$s แคช)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">ไม่มีข้อความใหม่ให้บีบอัดตั้งแต่บทสรุปครั้งล่าสุด</string>
   <string name="chat_page_compress_tool_call_response">โมเดลพยายามเรียกใช้เครื่องมือแทนการเขียนสรุป โปรดลองอีกครั้ง</string>
   <string name="chat_page_compressing">กำลังบีบอัด...</string>
+  <string name="compress_context_decrease">ลด</string>
+  <string name="compress_context_increase">เพิ่ม</string>
   <string name="error_title_compress_conversation">การบีบอัดบทสนทนาล้มเหลว</string>
   <!-- Translation -->
   <string name="collapse_translation">ย่อคำแปล</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">เพิ่มแอสเซ็ตเฟรมแรก</string>
   <string name="media_creation_page_add_last_frame_asset">เพิ่มแอสเซ็ตเฟรมสุดท้าย</string>
   <string name="media_creation_page_add_reference_asset">เพิ่มแอสเซ็ตอ้างอิง</string>
+  <string name="media_creation_page_add_reference_image">เพิ่มรูปภาพอ้างอิง</string>
   <string name="media_creation_page_asset_add_failed">ไม่สามารถเพิ่มแอสเซ็ตนี้ได้</string>
   <string name="media_creation_page_cancelled_task_running">หยุดรอแล้ว งานอาจยังดำเนินอยู่บนเซิร์ฟเวอร์</string>
   <string name="media_creation_page_clear_input">ล้างข้อมูลที่ป้อน</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">สร้างสีธีมของแอปแบบไดนามิกจากวอลเปเปอร์ของคุณ</string>
   <string name="setting_page_font_settings">ฟอนต์</string>
   <string name="setting_page_formula_code_settings">สูตรและโค้ด</string>
+  <string name="setting_page_im_mode">โหมด IM</string>
+  <string name="setting_page_im_mode_desc">แสดงแชททั้งหมดบนหน้าจอหลักแทนการแยกตามผู้ช่วย</string>
   <string name="setting_page_interface_settings">การตั้งค่าอินเทอร์เฟซ</string>
   <string name="setting_page_lorebook_desc">จัดการสมุดเนื้อเรื่องที่นำเข้า</string>
   <string name="setting_page_mcp_desc">กำหนดค่าเซิร์ฟเวอร์ MCP</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">ไม่สามารถแยกวิเคราะห์ QR code ได้: %s</string>
   <string name="setting_provider_page_quota_variables">ตัวแปร: %1$s. คีย์ API จะถูกส่งไปยัง URL นี้พร้อมกับเฮดเดอร์ด้านบน</string>
   <string name="setting_provider_page_reasoning">การให้เหตุผล</string>
+  <string name="setting_provider_page_remove_provider_override">ลบการแทนที่ของผู้ให้บริการ</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">อาจเข้ากันไม่ได้</string>
   <string name="setting_provider_page_scan_qr_code">สแกน QR Code</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">จำเป็นสำหรับการเชื่อมต่อกับบริการที่โฮสต์เองในเครือข่ายภายในของคุณ และเพื่อให้อุปกรณ์อื่นเข้าถึงเว็บเซิร์ฟเวอร์ได้</string>
   <string name="setting_page_permission_notification">การแจ้งเตือน</string>
 <string name="setting_page_permission_notification_card_desc">อนุญาตการแจ้งเตือนเพื่อดูความคืบหน้าของงานเบื้องหลัง เช่น การสร้างด้วย AI และเว็บเซิร์ฟเวอร์</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">ไปข้างหน้า</string>
   <!-- Web server -->
   <string name="setting_page_web_server">เว็บเซิร์ฟเวอร์</string>
   <string name="setting_page_web_server_desc">อนุญาตให้คุณเข้าถึง NyanChat ผ่านเว็บ</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">การกู้คืน</string>
   <string name="debug_page_token_conversation_title">ทดสอบแชท ~%1$dk โทเค็น</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">คัดลอกข้อความข้อผิดพลาด</string>
   <string name="error_fast_model_not_found">ไม่พบโมเดลแบบเร็ว โปรดเลือกโมเดลในการตั้งค่า</string>
   <string name="error_fast_model_provider_not_found">ไม่พบผู้ให้บริการของโมเดลแบบเร็ว</string>
   <string name="error_mcp_auth_failed">การอนุญาตไม่สำเร็จ: %1$s</string>

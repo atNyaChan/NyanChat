@@ -1,5 +1,9 @@
 package me.rerere.rikkahub.ui.pages.chat
 
+import android.content.Context
+import androidx.paging.PagingData
+import androidx.paging.insertSeparators
+import androidx.paging.map
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Forward02
 import me.rerere.hugeicons.stroke.CheckList
@@ -69,7 +73,9 @@ import me.rerere.rikkahub.data.datastore.ConversationSortOrder
 import me.rerere.rikkahub.data.model.Conversation
 import me.rerere.rikkahub.ui.theme.extendColors
 import me.rerere.rikkahub.utils.mirrorForRtl
+import me.rerere.rikkahub.utils.toLocalString
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.uuid.Uuid
 
 /**
@@ -86,6 +92,55 @@ sealed class ConversationListItem {
         val conversation: Conversation
     ) : ConversationListItem()
 }
+
+/** 会话在列表里归入哪一天：按创建时间排序时以创建日期分组，否则以更新日期分组 */
+fun Conversation.sortDate(sortOrder: ConversationSortOrder): LocalDate {
+    val instant = when (sortOrder) {
+        ConversationSortOrder.UPDATE_TIME -> updateAt
+        ConversationSortOrder.CREATE_TIME -> createAt
+    }
+    return instant.atZone(ZoneId.systemDefault()).toLocalDate()
+}
+
+/** 日期分组标题：今天、昨天，更早的显示日期（跨年时带年份） */
+fun Context.conversationDateLabel(date: LocalDate): String {
+    val today = LocalDate.now()
+    return when (date) {
+        today -> getString(R.string.chat_page_today)
+        today.minusDays(1) -> getString(R.string.chat_page_yesterday)
+        else -> date.toLocalString(date.year != today.year)
+    }
+}
+
+/** 给按「置顶优先、再按时间」排好序的会话插入置顶标题和日期分组标题 */
+fun PagingData<Conversation>.withConversationHeaders(
+    sortOrder: ConversationSortOrder,
+    dateLabel: (LocalDate) -> String,
+): PagingData<ConversationListItem> = map { ConversationListItem.Item(it) }
+    .insertSeparators<ConversationListItem.Item, ConversationListItem> { before, after ->
+        when {
+            after == null -> null
+            after.conversation.isPinned -> {
+                if (before == null) ConversationListItem.PinnedHeader else null
+            }
+
+            else -> {
+                val afterDate = after.conversation.sortDate(sortOrder)
+                val sameGroup = before != null &&
+                    !before.conversation.isPinned &&
+                    before.conversation.sortDate(sortOrder) == afterDate
+                if (sameGroup) {
+                    null
+                } else {
+                    ConversationListItem.DateHeader(
+                        date = afterDate,
+                        label = dateLabel(afterDate),
+                        sortOrder = sortOrder,
+                    )
+                }
+            }
+        }
+    }
 
 @Composable
 fun ColumnScope.ConversationList(
@@ -431,19 +486,20 @@ private fun ConversationItem(
             AnimatedVisibility(conversation.isPinned) {
                 Icon(
                     imageVector = HugeIcons.Pin,
-                    contentDescription = "Pinned",
+                    contentDescription = stringResource(R.string.conversation_list_pinned),
                     modifier = Modifier.size(12.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
             AnimatedVisibility(loading) {
+                val generatingLabel = stringResource(R.string.conversation_list_generating)
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(MaterialTheme.extendColors.green6)
                         .size(4.dp)
                         .semantics {
-                            contentDescription = "Loading"
+                            contentDescription = generatingLabel
                         }
                 )
             }

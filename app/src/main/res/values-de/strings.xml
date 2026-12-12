@@ -35,6 +35,7 @@
   <string name="back">Zurück</string>
   <string name="calculating">Wird berechnet...</string>
   <string name="cancel_edit">Bearbeiten abbrechen</string>
+  <string name="clear">Leeren</string>
   <string name="common_add">Hinzufügen</string>
   <string name="common_all">Alle</string>
   <string name="common_cancel">Abbrechen</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">Löschen bestätigen</string>
   <string name="copied">Kopiert</string>
   <string name="copy">Kopieren</string>
+  <string name="download">Herunterladen</string>
   <string name="edit">Bearbeiten</string>
   <string name="editing">Bearbeitung</string>
   <string name="more_options">Weitere Optionen</string>
+  <string name="select_toggle_options">Optionen anzeigen</string>
   <string name="send">Senden</string>
   <string name="stop">Stopp</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">Nicht alle Modelle unterstützen die Anpassung der Denktiefe. Weitere Informationen findest du in der Dokumentation zum Modell und Anbieter.</string>
   <string name="reasoning_picker_title">Denktiefe anpassen</string>
   <string name="reasoning_title">Denken</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">Wähle einen Assistenten</string>
+  <string name="home_page_detail_placeholder">Wähle einen Chat aus, um zu beginnen</string>
+  <string name="home_page_empty_hint">Tippe unten auf die Schaltfläche, um deinen ersten Chat zu starten</string>
+  <string name="home_page_replying">Antwortet…</string>
+  <string name="home_page_tab_assistants">Assistenten</string>
+  <string name="home_page_tab_conversations">Chats</string>
+  <string name="profile_page_tools">Tools</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">Titel automatisch erstellen</string>
   <string name="chat_page_check_fast_model_settings">Einstellungen für schnelles Modell prüfen</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">Bildgenerierung</string>
   <string name="chat_page_message_count">%d Nachrichten</string>
   <string name="chat_page_new_chat">Neuer Chat</string>
+  <string name="chat_page_new_conversation">Neue Unterhaltung</string>
   <string name="chat_page_nickname_placeholder">Bitte gib einen Spitznamen ein</string>
   <string name="chat_page_no_conversations">Keine Unterhaltungen</string>
+  <string name="chat_page_open_conversation_list">Unterhaltungsliste</string>
+  <string name="chat_page_regenerate_title">Titel neu generieren</string>
   <string name="chat_page_scroll_to_bottom">Nach unten scrollen</string>
   <string name="chat_page_select_all">Alle auswählen</string>
+  <string name="chat_page_select_messages_to_export">Nachrichten zum Exportieren auswählen</string>
   <string name="chat_page_select_model_first">Bitte wähle zuerst ein Modell</string>
   <string name="chat_page_stop_generation_before_action">Stoppe zuerst die Generierung, danach ist %1$s möglich</string>
   <string name="chat_page_today">Heute</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">Chats sortieren</string>
   <string name="chat_page_uncategorized">Nicht kategorisiert</string>
   <string name="conversation_cancel_selection">Auswahl abbrechen</string>
+  <string name="conversation_list_generating">Wird generiert</string>
+  <string name="conversation_list_pinned">Angepinnt</string>
   <string name="conversation_move_to">Verschieben nach…</string>
   <string name="conversation_multi_select">Mehrfachauswahl</string>
   <string name="conversation_select_all">Alle auswählen</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">Zu Favoriten hinzufügen</string>
   <string name="chat_message_attachment_deleted">Anhang gelöscht</string>
   <string name="chat_message_cannot_edit_tool_call">Nachrichten mit Tool-Aufrufen können nicht bearbeitet werden</string>
+  <string name="chat_message_next_branch">Nächster Zweig</string>
+  <string name="chat_message_previous_branch">Vorheriger Zweig</string>
   <string name="chat_message_remove_favorite">Aus Favoriten entfernen</string>
   <string name="chat_message_usage_cached">Zwischengespeichert</string>
   <string name="chat_message_usage_cached_short">(%1$s im Cache)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">Keine neuen Nachrichten seit der letzten Zusammenfassung zum Komprimieren</string>
   <string name="chat_page_compress_tool_call_response">Das Modell hat versucht, ein Tool aufzurufen, statt die Zusammenfassung zu schreiben. Bitte versuche es erneut.</string>
   <string name="chat_page_compressing">Wird komprimiert...</string>
+  <string name="compress_context_decrease">Verringern</string>
+  <string name="compress_context_increase">Erhöhen</string>
   <string name="error_title_compress_conversation">Komprimierung der Unterhaltung fehlgeschlagen</string>
   <!-- Translation -->
   <string name="collapse_translation">Übersetzung einklappen</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">Erstes Frame-Asset hinzufügen</string>
   <string name="media_creation_page_add_last_frame_asset">Letztes Frame-Asset hinzufügen</string>
   <string name="media_creation_page_add_reference_asset">Referenz-Asset hinzufügen</string>
+  <string name="media_creation_page_add_reference_image">Referenzbild hinzufügen</string>
   <string name="media_creation_page_asset_add_failed">Dieses Asset konnte nicht hinzugefügt werden</string>
   <string name="media_creation_page_cancelled_task_running">Warten beendet. Die Aufgabe läuft möglicherweise noch auf dem Server weiter.</string>
   <string name="media_creation_page_clear_input">Eingabe löschen</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">Erzeuge die Designfarben der App dynamisch aus deinem Hintergrundbild</string>
   <string name="setting_page_font_settings">Schriftarten</string>
   <string name="setting_page_formula_code_settings">Formeln und Code</string>
+  <string name="setting_page_im_mode">IM-Modus</string>
+  <string name="setting_page_im_mode_desc">Alle Chats auf dem Startbildschirm anzeigen, statt sie nach Assistent zu trennen</string>
   <string name="setting_page_interface_settings">Oberflächen-Einstellungen</string>
   <string name="setting_page_lorebook_desc">Importierte Lorebooks verwalten</string>
   <string name="setting_page_mcp_desc">MCP-Server konfigurieren</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">QR-Code konnte nicht verarbeitet werden: %s</string>
   <string name="setting_provider_page_quota_variables">Variablen: %1$s. Der API-Schlüssel wird mit den oben genannten Headern an diese URL gesendet.</string>
   <string name="setting_provider_page_reasoning">Reasoning</string>
+  <string name="setting_provider_page_remove_provider_override">Anbieter-Überschreibung entfernen</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">Möglicherweise nicht kompatibel</string>
   <string name="setting_provider_page_scan_qr_code">QR-Code scannen</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">Erforderlich, um eine Verbindung zu selbst gehosteten Diensten im lokalen Netzwerk herzustellen und anderen Geräten den Zugriff auf den Webserver zu ermöglichen</string>
   <string name="setting_page_permission_notification">Benachrichtigung</string>
 <string name="setting_page_permission_notification_card_desc">Erlaube Benachrichtigungen, um den Fortschritt von Hintergrundaufgaben wie KI-Generierung und Webserver zu sehen</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">Vorwärts</string>
   <!-- Web server -->
   <string name="setting_page_web_server">Webserver</string>
   <string name="setting_page_web_server_desc">Über das Web auf NyanChat zugreifen</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">Wiederherstellung</string>
   <string name="debug_page_token_conversation_title">~%1$dk-Token-Unterhaltungstest</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">Fehlermeldung kopieren</string>
   <string name="error_fast_model_not_found">Schnelles Modell nicht gefunden. Bitte wähle eines in den Einstellungen aus.</string>
   <string name="error_fast_model_provider_not_found">Anbieter des schnellen Modells nicht gefunden</string>
   <string name="error_mcp_auth_failed">Autorisierung fehlgeschlagen: %1$s</string>

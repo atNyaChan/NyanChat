@@ -103,7 +103,7 @@ fun CompressContextDialog(
                         )
                         StepperIconButton(
                             icon = HugeIcons.Remove01,
-                            contentDescription = "Decrease",
+                            contentDescription = stringResource(R.string.compress_context_decrease),
                             enabled = keepRecentMessages > 0,
                             onStep = { keepRecentText = (keepRecentMessages - 1).toString() },
                         )
@@ -128,7 +128,7 @@ fun CompressContextDialog(
                         )
                         StepperIconButton(
                             icon = HugeIcons.Add01,
-                            contentDescription = "Increase",
+                            contentDescription = stringResource(R.string.compress_context_increase),
                             onStep = { keepRecentText = (keepRecentMessages + 1).toString() },
                         )
                     }

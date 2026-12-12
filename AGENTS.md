@@ -207,7 +207,7 @@ Do not raise `minSdk` or change the Java/Kotlin target per module.
 ## Database Schema and Backup Compatibility
 
 The fork’s `AppDatabase` version and upstream RikkaHub’s schema version are independent: the fork is
-currently at `104`, upstream is at `34`. Both must be kept in sync when a new schema lands.
+currently at `105`, upstream is at `35`. Both must be kept in sync when a new schema lands.
 
 When adding a new schema version (fork target `N`, matching upstream version `U`):
 
@@ -215,14 +215,14 @@ When adding a new schema version (fork target `N`, matching upstream version `U`
    The schema JSON’s `identityHash` is computed by Room when the project is compiled; do not try to
    derive it by hand. Copy the previous version’s JSON, adjust the version/createSql/fields, and leave
    the hash for the compile to regenerate.
-2. Add `Migration(previousForkVersion, N)` for the fork’s own databases (for example `103 -> 104`).
-3. Add `Migration(previousUpstreamVersion, U)` for upstream archives (for example `33 -> 34`).
-4. Add `Migration(U, N)` bridging the upstream schema to the fork schema (for example `34 -> 104`).
+2. Add `Migration(previousForkVersion, N)` for the fork’s own databases (for example `104 -> 105`).
+3. Add `Migration(previousUpstreamVersion, U)` for upstream archives (for example `34 -> 35`).
+4. Add `Migration(U, N)` bridging the upstream schema to the fork schema (for example `35 -> 105`).
    Keep it idempotent: legacy ZIP archives may already have been partially converted by
    `ManagedFilesArchive` before Room runs. Attachment URL rewrites and `upload` renames stay in
    `ManagedFilesArchive.convertLegacyDatabase`, never in a SQL-only migration.
-5. Register fork migrations (`100 -> 101`, `101 -> 102`, `102 -> 103`, `103 -> 104`, ...) unconditionally in `AppDatabaseFactory`;
-   register the upstream chain (`30 -> 31`, `31 -> 32`, `32 -> 33`, `33 -> 34`, `34 -> N`) only under `allowLegacyMigration`,
+5. Register fork migrations (`100 -> 101`, `101 -> 102`, `102 -> 103`, `103 -> 104`, `104 -> 105`, ...) unconditionally in `AppDatabaseFactory`;
+   register the upstream chain (`30 -> 31`, `31 -> 32`, `32 -> 33`, `33 -> 34`, `34 -> 35`, `35 -> N`) only under `allowLegacyMigration`,
    which `BackupManager` enables only for legacy `.zip` restores, so the app itself still refuses to
    open an old upstream database in place and old TAR backups are rejected.
    A `.tar` backup must already use the fork’s CAS schema (`>= 100`); no upstream migration chain runs
@@ -235,10 +235,11 @@ When adding a new schema version (fork target `N`, matching upstream version `U`
    describe the migration mechanism itself or their own fixed transition, never the newest schema
    endpoint. Only `docs/NyanwChanges.md` records the current version details.
 
-Example — adding upstream `34` to the fork at `104` requires `LEGACY_SCHEMA_VERSION = 34` plus the
-`33 -> 34`, `34 -> 104`, and `103 -> 104` migrations. Upstream restore chains are
-`30 -> 31 -> 32 -> 33 -> 34 -> 104` (or `31 -> 32 -> 33 -> 34 -> 104` / `32 -> 33 -> 34 -> 104` /
-`33 -> 34 -> 104` / `34 -> 104`), while the fork’s own databases use `100 -> 101 -> 102 -> 103 -> 104`.
+Example — adding upstream `35` to the fork at `105` requires `LEGACY_SCHEMA_VERSION = 35` plus the
+`34 -> 35`, `35 -> 105`, and `104 -> 105` migrations. Upstream restore chains are
+`30 -> 31 -> 32 -> 33 -> 34 -> 35 -> 105` (or `31 -> 32 -> 33 -> 34 -> 35 -> 105` /
+`32 -> 33 -> 34 -> 35 -> 105` / `33 -> 34 -> 35 -> 105` / `34 -> 35 -> 105` / `35 -> 105`), while the
+fork’s own databases use `100 -> 101 -> 102 -> 103 -> 104 -> 105`.
 
 ## Agent Change Workflow
 
@@ -426,12 +427,12 @@ one session, STOP and ask the user before starting.
   splitting or removing a section, or adding a key that no pattern matches, requires editing `GROUPS`
   accordingly. Run `check` to confirm, and never leave the script stale relative to `strings.xml`.
 - Current sections, in order: App; Common actions; Media and attachments; Avatars, emoji and tags; Export and
-  formatting utilities; Thinking; Chat page; Chat history and favorites; Message search; Chat input and
+  formatting utilities; Thinking; Home page; Chat page; Chat history and favorites; Message search; Chat input and
   attachments; Chat message; Chat message tools; Chat charts; Chat queue; Voice mode; Chat history compression;
   Translation; Pickers; Assistant memory; Assistant settings; Prompt extensions; Skills; Workspace; Media
   creation; Image generation; Settings home; Quick start; Display settings; Theme settings; Model settings;
   Provider settings; MCP settings; Search settings; TTS settings; ASR settings; File settings; Media settings;
-  Notification settings; Notifications; Backup; Request and permission logs; Permissions; Web server;
+  Notification settings; Notifications; Backup; Request and permission logs; Permissions; Web view; Web server;
   Statistics; Debug; Errors; Delete dialogs.
 - In Simplified and Traditional Chinese, separate adjacent CJK and Latin text with a space; do not add spaces
   around 「」『』 quotes and their contents.

@@ -39,8 +39,8 @@ internal object ManagedFilesArchive {
 
     private val ATTACHMENT_TYPES = setOf("image", "document", "video", "audio")
 
-    /** 兼容 ZIP 里数据库声明的 schema 版本：上游 RikkaHub 当前版本（34 = 工作区共享存储挂载列）。 */
-    private const val LEGACY_SCHEMA_VERSION = 34
+    /** 兼容 ZIP 里数据库声明的 schema 版本：上游 RikkaHub 当前版本（35 = 会话预览列）。 */
+    private const val LEGACY_SCHEMA_VERSION = 35
 
     /** 本分支的 CAS schema 版本；数据库达到该版本时 `upload` 已是内容寻址，不能再做迁移。 */
     const val CAS_SCHEMA_VERSION = 100
@@ -62,7 +62,7 @@ internal object ManagedFilesArchive {
 
     /**
      * 把 [filesRoot]/upload 里的普通文件统一成以内容 sha256 命名的实体，相同内容只保留一份。
-     * 只在导入旧库（版本 < [CAS_SCHEMA_VERSION]，上游 RikkaHub 为 30 / 31 / 32 / 33 / 34）时调用：旧库里可能仍有
+     * 只在导入旧库（版本 < [CAS_SCHEMA_VERSION]，上游 RikkaHub 为 30 / 31 / 32 / 33 / 34 / 35）时调用：旧库里可能仍有
      * 名字已经是 sha256 的文件，这里也按内容重新命名/校验，并返回每个旧文件名到 sha256 的映射
      * 供改写消息/设置里的 url 使用。
      */

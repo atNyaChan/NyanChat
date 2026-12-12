@@ -19,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Tick01
@@ -81,8 +83,11 @@ internal fun ChatSelectionToolbar(
             targetOffsetY = { it * 2 },
         ),
     ) {
+        // 进入多选只是底部多出一条工具栏，读屏用户察觉不到；标成窗格让 TalkBack 出现时播报
+        val paneName = stringResource(R.string.chat_page_select_messages_to_export)
         HorizontalFloatingToolbar(
             expanded = true,
+            modifier = Modifier.semantics { paneTitle = paneName },
             colors = CustomColors.floatingToolbarColors,
         ) {
             Tooltip(
@@ -91,7 +96,7 @@ internal fun ChatSelectionToolbar(
                 }
             ) {
                 IconButton(onClick = { state.cancel() }) {
-                    Icon(HugeIcons.Cancel01, null)
+                    Icon(HugeIcons.Cancel01, stringResource(R.string.chat_page_clear_selection))
                 }
             }
             // 图标看不出是全选，直接写文字；全部选中时变成取消全选
@@ -109,7 +114,7 @@ internal fun ChatSelectionToolbar(
                 }
             ) {
                 FilledIconButton(onClick = onConfirm) {
-                    Icon(HugeIcons.Tick01, null)
+                    Icon(HugeIcons.Tick01, stringResource(R.string.common_confirm_action))
                 }
             }
         }

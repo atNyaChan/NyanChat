@@ -2259,7 +2259,10 @@ private fun ProviderOverrideSettings(
                                 onUpdateProviderOverride(null)
                             }
                         ) {
-                            Icon(HugeIcons.Cancel01, contentDescription = "Remove override")
+                            Icon(
+                                HugeIcons.Cancel01,
+                                contentDescription = stringResource(R.string.setting_provider_page_remove_provider_override),
+                            )
                         }
                     }
                 }

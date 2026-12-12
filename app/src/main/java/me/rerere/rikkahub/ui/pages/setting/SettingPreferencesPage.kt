@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowRight01
+import me.rerere.rikkahub.IM_MODE_PREFERENCE
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.Screen
 import me.rerere.rikkahub.data.datastore.DisplaySetting
@@ -31,6 +32,7 @@ import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceButtons
 import me.rerere.rikkahub.ui.components.ui.ConnectedChoiceLabel
 import me.rerere.rikkahub.ui.components.ui.switchItem
 import me.rerere.rikkahub.ui.context.LocalNavController
+import me.rerere.rikkahub.ui.hooks.rememberSharedPreferenceBoolean
 import me.rerere.rikkahub.ui.theme.CustomColors
 import me.rerere.rikkahub.utils.plus
 import org.koin.androidx.compose.koinViewModel
@@ -80,7 +82,17 @@ fun SettingPreferencesPage(vm: SettingVM = koinViewModel()) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
+                var imMode by rememberSharedPreferenceBoolean(IM_MODE_PREFERENCE, false)
                 CardGroup(modifier = Modifier.padding(horizontal = 8.dp)) {
+                    switchItem(
+                        checked = imMode,
+                        onCheckedChange = {
+                            imMode = it
+                            navController.applyImMode(it)
+                        },
+                        supportingContent = { Text(stringResource(R.string.setting_page_im_mode_desc)) },
+                        headlineContent = { Text(stringResource(R.string.setting_page_im_mode)) },
+                    )
                     switchItem(
                         checked = displaySetting.showUserAvatar,
                         onCheckedChange = {

@@ -35,6 +35,7 @@
   <string name="back">Back</string>
   <string name="calculating">Calculating...</string>
   <string name="cancel_edit">Cancel Edit</string>
+  <string name="clear">Clear</string>
   <string name="common_add">Add</string>
   <string name="common_all">All</string>
   <string name="common_cancel">Cancel</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">Confirm Delete</string>
   <string name="copied">Copied</string>
   <string name="copy">Copy</string>
+  <string name="download">Download</string>
   <string name="edit">Edit</string>
   <string name="editing">Editing</string>
   <string name="more_options">More options</string>
+  <string name="select_toggle_options">Show options</string>
   <string name="send">Send</string>
   <string name="stop">Stop</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">Not all models support depth adjustment. Refer to the model and provider documentation.</string>
   <string name="reasoning_picker_title">Adjust Thinking Depth</string>
   <string name="reasoning_title">Thinking</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">Choose an assistant</string>
+  <string name="home_page_detail_placeholder">Select a chat to start</string>
+  <string name="home_page_empty_hint">Tap the button at the bottom to start your first chat</string>
+  <string name="home_page_replying">Replying…</string>
+  <string name="home_page_tab_assistants">Assistants</string>
+  <string name="home_page_tab_conversations">Chats</string>
+  <string name="profile_page_tools">Tools</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">Auto-generate title</string>
   <string name="chat_page_check_fast_model_settings">Check fast model settings</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">Image Generation</string>
   <string name="chat_page_message_count">%d messages</string>
   <string name="chat_page_new_chat">New Chat</string>
+  <string name="chat_page_new_conversation">New conversation</string>
   <string name="chat_page_nickname_placeholder">Please enter nickname</string>
   <string name="chat_page_no_conversations">No conversations</string>
+  <string name="chat_page_open_conversation_list">Conversation list</string>
+  <string name="chat_page_regenerate_title">Regenerate title</string>
   <string name="chat_page_scroll_to_bottom">Scroll to bottom</string>
   <string name="chat_page_select_all">Select all</string>
+  <string name="chat_page_select_messages_to_export">Select messages to export</string>
   <string name="chat_page_select_model_first">Please select a model first</string>
   <string name="chat_page_stop_generation_before_action">Stop generating first, then you can %1$s messages</string>
   <string name="chat_page_today">Today</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">Sort chats</string>
   <string name="chat_page_uncategorized">Uncategorized</string>
   <string name="conversation_cancel_selection">Cancel selection</string>
+  <string name="conversation_list_generating">Generating</string>
+  <string name="conversation_list_pinned">Pinned</string>
   <string name="conversation_move_to">Move to…</string>
   <string name="conversation_multi_select">Select multiple</string>
   <string name="conversation_select_all">Select all</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">Add Favorite</string>
   <string name="chat_message_attachment_deleted">Attachment deleted</string>
   <string name="chat_message_cannot_edit_tool_call">Cannot edit messages containing tool calls</string>
+  <string name="chat_message_next_branch">Next branch</string>
+  <string name="chat_message_previous_branch">Previous branch</string>
   <string name="chat_message_remove_favorite">Remove Favorite</string>
   <string name="chat_message_usage_cached">Cached</string>
   <string name="chat_message_usage_cached_short">(%1$s cached)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">No new messages to compress since the last summary</string>
   <string name="chat_page_compress_tool_call_response">The model tried to call a tool instead of writing the summary. Please try again.</string>
   <string name="chat_page_compressing">Compressing...</string>
+  <string name="compress_context_decrease">Decrease</string>
+  <string name="compress_context_increase">Increase</string>
   <string name="error_title_compress_conversation">Conversation compression failed</string>
   <!-- Translation -->
   <string name="collapse_translation">Collapse Translation</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">Add first frame asset</string>
   <string name="media_creation_page_add_last_frame_asset">Add last frame asset</string>
   <string name="media_creation_page_add_reference_asset">Add reference asset</string>
+  <string name="media_creation_page_add_reference_image">Add reference image</string>
   <string name="media_creation_page_asset_add_failed">Couldn’t add this asset</string>
   <string name="media_creation_page_cancelled_task_running">Stopped waiting. The task may still be running on the server.</string>
   <string name="media_creation_page_clear_input">Clear input</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">Generate the app theme colors dynamically from your wallpaper</string>
   <string name="setting_page_font_settings">Fonts</string>
   <string name="setting_page_formula_code_settings">Formulas and Code</string>
+  <string name="setting_page_im_mode">IM mode</string>
+  <string name="setting_page_im_mode_desc">Show all chats on the home screen instead of separating them by assistant</string>
   <string name="setting_page_interface_settings">Interface Settings</string>
   <string name="setting_page_lorebook_desc">Manage imported lorebooks</string>
   <string name="setting_page_mcp_desc">Configure MCP Servers</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">Failed to parse QR code: %s</string>
   <string name="setting_provider_page_quota_variables">Variables: %1$s. The API key is sent to this URL with the headers above.</string>
   <string name="setting_provider_page_reasoning">Reasoning</string>
+  <string name="setting_provider_page_remove_provider_override">Remove provider override</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">May be incompatible</string>
   <string name="setting_provider_page_scan_qr_code">Scan QR Code</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">Required to connect to self-hosted services on your local network, and to let other devices access the web server</string>
   <string name="setting_page_permission_notification">Notification</string>
 <string name="setting_page_permission_notification_card_desc">Allow notifications to see the progress of background tasks such as AI generation and the web server</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">Forward</string>
   <!-- Web server -->
   <string name="setting_page_web_server">Web Server</string>
   <string name="setting_page_web_server_desc">Access NyanChat via Web</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">Recovery</string>
   <string name="debug_page_token_conversation_title">~%1$dk token conversation test</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">Copy error message</string>
   <string name="error_fast_model_not_found">Fast model not found. Please select one in settings.</string>
   <string name="error_fast_model_provider_not_found">Provider of the fast model not found</string>
   <string name="error_mcp_auth_failed">Authorization failed: %1$s</string>

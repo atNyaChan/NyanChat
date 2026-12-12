@@ -35,6 +35,7 @@
   <string name="back">戻る</string>
   <string name="calculating">計算中...</string>
   <string name="cancel_edit">編集をキャンセル</string>
+  <string name="clear">クリア</string>
   <string name="common_add">追加</string>
   <string name="common_all">すべて</string>
   <string name="common_cancel">キャンセル</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">削除を確認</string>
   <string name="copied">コピーしました</string>
   <string name="copy">コピー</string>
+  <string name="download">ダウンロード</string>
   <string name="edit">編集</string>
   <string name="editing">編集中</string>
   <string name="more_options">その他のオプション</string>
+  <string name="select_toggle_options">オプションを表示</string>
   <string name="send">送信</string>
   <string name="stop">停止</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">すべてのモデルが深さ調整に対応しているわけではありません。モデルおよびプロバイダーのドキュメントを参照してください。</string>
   <string name="reasoning_picker_title">思考の深さを調整</string>
   <string name="reasoning_title">思考</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">アシスタントを選択</string>
+  <string name="home_page_detail_placeholder">チャットを選択して開始</string>
+  <string name="home_page_empty_hint">下のボタンをタップして、最初のチャットを始めましょう</string>
+  <string name="home_page_replying">応答中…</string>
+  <string name="home_page_tab_assistants">アシスタント</string>
+  <string name="home_page_tab_conversations">チャット</string>
+  <string name="profile_page_tools">ツール</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">タイトルを自動生成</string>
   <string name="chat_page_check_fast_model_settings">高速モデル設定を確認</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">画像生成</string>
   <string name="chat_page_message_count">%d件のメッセージ</string>
   <string name="chat_page_new_chat">新しいチャット</string>
+  <string name="chat_page_new_conversation">新しい会話</string>
   <string name="chat_page_nickname_placeholder">ニックネームを入力してください</string>
   <string name="chat_page_no_conversations">会話がありません</string>
+  <string name="chat_page_open_conversation_list">会話一覧</string>
+  <string name="chat_page_regenerate_title">タイトルを再生成</string>
   <string name="chat_page_scroll_to_bottom">一番下へスクロール</string>
   <string name="chat_page_select_all">すべて選択</string>
+  <string name="chat_page_select_messages_to_export">エクスポートするメッセージを選択</string>
   <string name="chat_page_select_model_first">先にモデルを選択してください</string>
   <string name="chat_page_stop_generation_before_action">メッセージを%1$sする前に生成を停止してください</string>
   <string name="chat_page_today">今日</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">チャットを並べ替え</string>
   <string name="chat_page_uncategorized">未分類</string>
   <string name="conversation_cancel_selection">複数選択を解除</string>
+  <string name="conversation_list_generating">生成中</string>
+  <string name="conversation_list_pinned">ピン留め</string>
   <string name="conversation_move_to">移動先…</string>
   <string name="conversation_multi_select">複数選択</string>
   <string name="conversation_select_all">すべて選択</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">お気に入りに追加</string>
   <string name="chat_message_attachment_deleted">添付ファイルは削除されました</string>
   <string name="chat_message_cannot_edit_tool_call">ツール呼び出しを含むメッセージは編集できません</string>
+  <string name="chat_message_next_branch">次のブランチ</string>
+  <string name="chat_message_previous_branch">前のブランチ</string>
   <string name="chat_message_remove_favorite">お気に入りから削除</string>
   <string name="chat_message_usage_cached">キャッシュ済み</string>
   <string name="chat_message_usage_cached_short">(%1$s キャッシュ済み)</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">前回の要約以降、圧縮する新しいメッセージはありません</string>
   <string name="chat_page_compress_tool_call_response">モデルが要約を書かずにツールを呼び出そうとしました。もう一度お試しください。</string>
   <string name="chat_page_compressing">圧縮中…</string>
+  <string name="compress_context_decrease">減らす</string>
+  <string name="compress_context_increase">増やす</string>
   <string name="error_title_compress_conversation">会話の圧縮に失敗しました</string>
   <!-- Translation -->
   <string name="collapse_translation">翻訳を折りたたむ</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">最初のフレーム素材を追加</string>
   <string name="media_creation_page_add_last_frame_asset">最後のフレーム素材を追加</string>
   <string name="media_creation_page_add_reference_asset">参照素材を追加</string>
+  <string name="media_creation_page_add_reference_image">参照画像を追加</string>
   <string name="media_creation_page_asset_add_failed">このアセットを追加できませんでした</string>
   <string name="media_creation_page_cancelled_task_running">待機を停止しました。タスクはサーバー上でまだ実行中の可能性があります。</string>
   <string name="media_creation_page_clear_input">入力をクリア</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">壁紙に基づいてアプリのテーマ配色を動的に生成する</string>
   <string name="setting_page_font_settings">フォント</string>
   <string name="setting_page_formula_code_settings">数式とコード</string>
+  <string name="setting_page_im_mode">IMモード</string>
+  <string name="setting_page_im_mode_desc">アシスタントごとに分けず、すべてのチャットをホーム画面に表示します</string>
   <string name="setting_page_interface_settings">インターフェース設定</string>
   <string name="setting_page_lorebook_desc">インポートしたロアブックを管理</string>
   <string name="setting_page_mcp_desc">MCPサーバーを設定</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">QRコードの解析に失敗しました：%s</string>
   <string name="setting_provider_page_quota_variables">変数: %1$s。APIキーは上記のヘッダーとともにこのURLに送信されます。</string>
   <string name="setting_provider_page_reasoning">推論</string>
+  <string name="setting_provider_page_remove_provider_override">プロバイダーのオーバーライドを削除</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">非対応の可能性があります</string>
   <string name="setting_provider_page_scan_qr_code">QRコードをスキャン</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">ローカルネットワーク上のセルフホストサービスへの接続や、他のデバイスから Web サーバーへのアクセスに必要です</string>
   <string name="setting_page_permission_notification">通知</string>
 <string name="setting_page_permission_notification_card_desc">AI生成やWebサーバーなどのバックグラウンドタスクの進捗を確認するには、通知を許可してください</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">進む</string>
   <!-- Web server -->
   <string name="setting_page_web_server">Webサーバー</string>
   <string name="setting_page_web_server_desc">Web経由でNyanChatにアクセス</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">復元</string>
   <string name="debug_page_token_conversation_title">約 %1$dk トークンの会話テスト</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">エラーメッセージをコピー</string>
   <string name="error_fast_model_not_found">高速モデルが見つかりません。設定で選択してください。</string>
   <string name="error_fast_model_provider_not_found">高速モデルのプロバイダーが見つかりません</string>
   <string name="error_mcp_auth_failed">認可に失敗しました: %1$s</string>

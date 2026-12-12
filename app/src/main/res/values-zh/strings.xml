@@ -35,6 +35,7 @@
   <string name="back">返回</string>
   <string name="calculating">计算中...</string>
   <string name="cancel_edit">取消编辑</string>
+  <string name="clear">清除</string>
   <string name="common_add">添加</string>
   <string name="common_all">全部</string>
   <string name="common_cancel">取消</string>
@@ -65,9 +66,11 @@
   <string name="confirm_delete">确认删除</string>
   <string name="copied">已复制</string>
   <string name="copy">复制</string>
+  <string name="download">下载</string>
   <string name="edit">编辑</string>
   <string name="editing">编辑中</string>
   <string name="more_options">更多选项</string>
+  <string name="select_toggle_options">显示选项</string>
   <string name="send">发送</string>
   <string name="stop">停止</string>
   <!-- Media and attachments -->
@@ -128,6 +131,14 @@
   <string name="reasoning_picker_hint">并非所有模型都支持深度调整。请参考模型和提供商文档。</string>
   <string name="reasoning_picker_title">调整思考深度</string>
   <string name="reasoning_title">思考</string>
+  <!-- Home page -->
+  <string name="home_page_choose_assistant">选择助手</string>
+  <string name="home_page_detail_placeholder">选择一个会话开始聊天</string>
+  <string name="home_page_empty_hint">点底部的按钮，开始第一段对话</string>
+  <string name="home_page_replying">正在回复…</string>
+  <string name="home_page_tab_assistants">助手</string>
+  <string name="home_page_tab_conversations">会话</string>
+  <string name="profile_page_tools">工具</string>
   <!-- Chat page -->
   <string name="chat_page_auto_generate_title">自动生成标题</string>
   <string name="chat_page_check_fast_model_settings">检查快速模型设置</string>
@@ -155,10 +166,14 @@
   <string name="chat_page_menu_image_generation">图像生成</string>
   <string name="chat_page_message_count">%d 条消息</string>
   <string name="chat_page_new_chat">新聊天</string>
+  <string name="chat_page_new_conversation">新建对话</string>
   <string name="chat_page_nickname_placeholder">请输入昵称</string>
   <string name="chat_page_no_conversations">没有对话记录</string>
+  <string name="chat_page_open_conversation_list">对话列表</string>
+  <string name="chat_page_regenerate_title">重新生成标题</string>
   <string name="chat_page_scroll_to_bottom">滚动到底部</string>
   <string name="chat_page_select_all">全选</string>
+  <string name="chat_page_select_messages_to_export">选择要导出的消息</string>
   <string name="chat_page_select_model_first">请先选择模型</string>
   <string name="chat_page_stop_generation_before_action">请先停止生成再%1$s消息</string>
   <string name="chat_page_today">今天</string>
@@ -185,6 +200,8 @@
   <string name="chat_page_sort_conversations">排序方式</string>
   <string name="chat_page_uncategorized">未归类</string>
   <string name="conversation_cancel_selection">取消多选</string>
+  <string name="conversation_list_generating">生成中</string>
+  <string name="conversation_list_pinned">已置顶</string>
   <string name="conversation_move_to">移动到…</string>
   <string name="conversation_multi_select">多选</string>
   <string name="conversation_select_all">全选</string>
@@ -258,6 +275,8 @@
   <string name="chat_message_add_favorite">添加收藏</string>
   <string name="chat_message_attachment_deleted">附件已被删除</string>
   <string name="chat_message_cannot_edit_tool_call">无法编辑含有工具调用的消息</string>
+  <string name="chat_message_next_branch">下一个分支</string>
+  <string name="chat_message_previous_branch">上一个分支</string>
   <string name="chat_message_remove_favorite">取消收藏</string>
   <string name="chat_message_usage_cached">缓存</string>
   <string name="chat_message_usage_cached_short">（已缓存 %1$s）</string>
@@ -431,6 +450,8 @@
   <string name="chat_page_compress_nothing_to_compress">自上次摘要以来没有新消息可压缩</string>
   <string name="chat_page_compress_tool_call_response">模型试图调用工具而不是撰写摘要，请重试</string>
   <string name="chat_page_compressing">正在压缩...</string>
+  <string name="compress_context_decrease">减少</string>
+  <string name="compress_context_increase">增加</string>
   <string name="error_title_compress_conversation">对话压缩失败</string>
   <!-- Translation -->
   <string name="collapse_translation">折叠翻译</string>
@@ -961,6 +982,7 @@
   <string name="media_creation_page_add_first_frame_asset">添加首帧素材</string>
   <string name="media_creation_page_add_last_frame_asset">添加尾帧素材</string>
   <string name="media_creation_page_add_reference_asset">添加参考素材</string>
+  <string name="media_creation_page_add_reference_image">添加参考图片</string>
   <string name="media_creation_page_asset_add_failed">无法添加这个素材</string>
   <string name="media_creation_page_cancelled_task_running">已停止等待，任务可能仍在服务端运行</string>
   <string name="media_creation_page_clear_input">清空输入</string>
@@ -1134,6 +1156,8 @@
   <string name="setting_page_dynamic_color_desc">基于壁纸动态生成 App 主题配色</string>
   <string name="setting_page_font_settings">字体</string>
   <string name="setting_page_formula_code_settings">公式和代码</string>
+  <string name="setting_page_im_mode">IM 模式</string>
+  <string name="setting_page_im_mode_desc">首页显示会话列表，不再按助手区分会话</string>
   <string name="setting_page_interface_settings">界面设置</string>
   <string name="setting_page_lorebook_desc">管理导入的世界书</string>
   <string name="setting_page_mcp_desc">配置 MCP 服务器</string>
@@ -1464,6 +1488,7 @@
   <string name="setting_provider_page_qr_decode_failed">解析二维码失败：%s</string>
   <string name="setting_provider_page_quota_variables">变量：%1$s。API 密钥将随上述请求头发送到此 URL。</string>
   <string name="setting_provider_page_reasoning">推理</string>
+  <string name="setting_provider_page_remove_provider_override">移除提供商重写</string>
   <string name="setting_provider_page_response_api">Response API</string>
   <string name="setting_provider_page_response_api_not_compatible">可能不兼容</string>
   <string name="setting_provider_page_scan_qr_code">扫描二维码</string>
@@ -1917,6 +1942,8 @@
   <string name="setting_page_permission_local_network_desc">连接局域网内的自建服务，以及让其它设备访问 Web 服务器时需要此权限</string>
   <string name="setting_page_permission_notification">通知</string>
 <string name="setting_page_permission_notification_card_desc">允许通知，以便在通知栏查看 AI 生成、Web 服务器等后台任务的进度</string>
+  <!-- Web view -->
+  <string name="webview_page_forward">前进</string>
   <!-- Web server -->
   <string name="setting_page_web_server">Web 服务器</string>
   <string name="setting_page_web_server_desc">通过网页访问 NyanChat</string>
@@ -1987,6 +2014,7 @@
   <string name="debug_page_tab_recovery">恢复</string>
   <string name="debug_page_token_conversation_title">约 %1$dk token 对话测试</string>
   <!-- Errors -->
+  <string name="error_card_copy_message">复制错误消息</string>
   <string name="error_fast_model_not_found">未找到快速模型。请在设置中选择一个。</string>
   <string name="error_fast_model_provider_not_found">未找到快速模型的提供商</string>
   <string name="error_mcp_auth_failed">授权失败: %1$s</string>

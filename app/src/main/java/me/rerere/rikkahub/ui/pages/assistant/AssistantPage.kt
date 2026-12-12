@@ -241,8 +241,9 @@ private fun AssistantTagsFilterRow(
     }
 }
 
+/** 新增助手：首页助手 tab 与助手设置页共用同一套创建流程 */
 @Composable
-private fun AssistantCreationSheet(
+internal fun AssistantCreationSheet(
     state: EditState<Assistant>,
     existingAssistants: List<Assistant>,
     vm: AssistantVM,
