@@ -1838,7 +1838,7 @@
   <string name="backup_page_import_from_other_app">นำเข้าจากแอปอื่น</string>
   <string name="backup_page_import_local">นำเข้าไฟล์ในเครื่อง</string>
   <string name="backup_page_importing">กำลังนำเข้า...</string>
-  <string name="backup_page_legacy_export">ส่งออกรูปแบบเก่า (เข้ากันได้กับ RikkaHub 3.3.0+)</string>
+  <string name="backup_page_legacy_export">ส่งออกรูปแบบเก่า (เข้ากันได้กับ RikkaHub 3.4.0+)</string>
   <string name="backup_page_legacy_export_desc">ลบการตั้งค่าที่เพิ่มโดย fork นี้ซึ่งเข้ากันไม่ได้ สภาพแวดล้อมพื้นที่ทำงานจะไม่ถูกรวม</string>
   <string name="backup_page_loading_failed">ไม่สามารถโหลดไฟล์สำรองข้อมูลได้: %s</string>
   <string name="backup_page_local_backup_export">ส่งออกเป็นไฟล์</string>
