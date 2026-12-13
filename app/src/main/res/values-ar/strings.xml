@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">تحديد الكل</string>
   <string name="chat_page_select_messages_to_export">حدد الرسائل المراد تصديرها</string>
   <string name="chat_page_select_model_first">يُرجى اختيار نموذج أولًا</string>
-  <string name="chat_page_stop_generation_before_action">أوقف الإنشاء أولاً، ثم يمكنك %1$s الرسائل</string>
+  <string name="chat_page_stop_generation_before_action">لا يمكن %1$s الرسائل أثناء إنشاء الرد</string>
   <string name="chat_page_today">اليوم</string>
   <string name="chat_page_use_independent_conversation_settings">استخدام إعدادات محادثة مستقلة</string>
   <string name="chat_page_use_independent_conversation_settings_help">عند التفعيل: لن يتغير نموذج الدردشة ومستوى التفكير ونوع البحث وMCP ومساحة العمل والمهارات وحقن الأوضاع وكتب المعرفة لكل محادثة مع تغيّر إعدادات المساعد.</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">تعليمات إضافية (اختياري)</string>
   <string name="chat_page_compress_additional_prompt_hint">حدد ما يجب الحفاظ عليه أو التركيز عليه</string>
-  <string name="chat_page_compress_blocked_generating">أوقف التوليد قبل ضغط السياق</string>
+  <string name="chat_page_compress_blocked_generating">لا يمكن ضغط السياق أثناء إنشاء الرد</string>
   <string name="chat_page_compress_checkpoint_hint">الرسائل فوق هذا الخط لم تعد تُرسل إلى النموذج؛ هذا الملخص يحل محلها. احذف الملخص لإرسال السجل الكامل مرة أخرى.</string>
   <string name="chat_page_compress_checkpoint_title">تم ضغط الرسائل السابقة في ملخص</string>
   <string name="chat_page_compress_context">ضغط السجل</string>

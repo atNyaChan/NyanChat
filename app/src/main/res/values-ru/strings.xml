@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">Выбрать все</string>
   <string name="chat_page_select_messages_to_export">Выберите сообщения для экспорта</string>
   <string name="chat_page_select_model_first">Сначала выберите модель</string>
-  <string name="chat_page_stop_generation_before_action">Сначала остановите генерацию, затем можно %1$s сообщения</string>
+  <string name="chat_page_stop_generation_before_action">Во время генерации ответа нельзя %1$s сообщения</string>
   <string name="chat_page_today">Сегодня</string>
   <string name="chat_page_use_independent_conversation_settings">Использовать независимые настройки диалога</string>
   <string name="chat_page_use_independent_conversation_settings_help">При включении: чат-модель, уровень рассуждений, тип поиска, MCP, рабочая область, навыки, внедрения режимов и лорбуки каждого диалога не будут меняться при изменении настроек ассистента.</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">Дополнительные инструкции (по желанию)</string>
   <string name="chat_page_compress_additional_prompt_hint">Укажите, что сохранить или на чём сосредоточиться</string>
-  <string name="chat_page_compress_blocked_generating">Остановите генерацию перед сжатием контекста</string>
+  <string name="chat_page_compress_blocked_generating">Во время генерации ответа нельзя сжать контекст</string>
   <string name="chat_page_compress_checkpoint_hint">Сообщения над этой линией больше не отправляются модели; эта сводка заменяет их. Удалите сводку, чтобы снова отправлять всю историю.</string>
   <string name="chat_page_compress_checkpoint_title">Ранние сообщения сжаты в сводку</string>
   <string name="chat_page_compress_context">Сжать историю</string>

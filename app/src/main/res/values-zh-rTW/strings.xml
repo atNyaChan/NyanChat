@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">全選</string>
   <string name="chat_page_select_messages_to_export">選擇要匯出的訊息</string>
   <string name="chat_page_select_model_first">請先選擇模型</string>
-  <string name="chat_page_stop_generation_before_action">請先停止生成再%1$s訊息</string>
+  <string name="chat_page_stop_generation_before_action">生成回覆期間無法%1$s訊息</string>
   <string name="chat_page_today">今天</string>
   <string name="chat_page_use_independent_conversation_settings">使用獨立對話設定</string>
   <string name="chat_page_use_independent_conversation_settings_help">開啟後：各個對話的聊天模型、思考級別、搜尋類型、MCP、工作區、技能開關、模式注入開關、世界書開關都不會隨助手設定的變化而變化。</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">額外指示（選填）</string>
   <string name="chat_page_compress_additional_prompt_hint">指定要保留或聚焦的內容</string>
-  <string name="chat_page_compress_blocked_generating">請先停止生成，再壓縮上下文</string>
+  <string name="chat_page_compress_blocked_generating">生成回覆期間無法壓縮上下文</string>
   <string name="chat_page_compress_checkpoint_hint">此線以上的訊息將不再傳送給模型；此摘要會取代它們。刪除摘要即可再次傳送完整歷史記錄。</string>
   <string name="chat_page_compress_checkpoint_title">先前的訊息已壓縮為摘要</string>
   <string name="chat_page_compress_context">壓縮歷史</string>

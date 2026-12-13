@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">すべて選択</string>
   <string name="chat_page_select_messages_to_export">エクスポートするメッセージを選択</string>
   <string name="chat_page_select_model_first">先にモデルを選択してください</string>
-  <string name="chat_page_stop_generation_before_action">メッセージを%1$sする前に生成を停止してください</string>
+  <string name="chat_page_stop_generation_before_action">返信の生成中はメッセージを%1$sできません</string>
   <string name="chat_page_today">今日</string>
   <string name="chat_page_use_independent_conversation_settings">独立した会話設定を使用</string>
   <string name="chat_page_use_independent_conversation_settings_help">有効にすると：各会話のチャットモデル、思考レベル、検索タイプ、MCP、ワークスペース、スキル、モードインジェクション、ロアブックスはアシスタント設定の変更に追従しません。</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">追加指示（オプション）</string>
   <string name="chat_page_compress_additional_prompt_hint">保持または重点的に扱う内容を指定</string>
-  <string name="chat_page_compress_blocked_generating">コンテキストを圧縮する前に生成を停止してください</string>
+  <string name="chat_page_compress_blocked_generating">返信の生成中はコンテキストを圧縮できません</string>
   <string name="chat_page_compress_checkpoint_hint">この行より上のメッセージはモデルに送信されなくなり、代わりにこの要約が使用されます。要約を削除すると、履歴全体が再び送信されます。</string>
   <string name="chat_page_compress_checkpoint_title">以前のメッセージが要約に圧縮されました</string>
   <string name="chat_page_compress_context">履歴を圧縮</string>

@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">전체 선택</string>
   <string name="chat_page_select_messages_to_export">내보낼 메시지 선택</string>
   <string name="chat_page_select_model_first">먼저 모델을 선택하세요</string>
-  <string name="chat_page_stop_generation_before_action">메시지를 %1$s하기 전에 생성을 중지하세요</string>
+  <string name="chat_page_stop_generation_before_action">응답 생성 중에는 메시지를 %1$s할 수 없습니다</string>
   <string name="chat_page_today">오늘</string>
   <string name="chat_page_use_independent_conversation_settings">독립 대화 설정 사용</string>
   <string name="chat_page_use_independent_conversation_settings_help">활성화하면: 각 대화의 채팅 모델, 사고 수준, 검색 유형, MCP, 작업 공간, 스킬, 모드 주입, 로어북이 어시스턴트 설정 변경을 따르지 않습니다.</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">추가 지침(선택 사항)</string>
   <string name="chat_page_compress_additional_prompt_hint">보존하거나 집중할 내용을 지정하세요</string>
-  <string name="chat_page_compress_blocked_generating">컨텍스트를 압축하기 전에 생성을 중지하세요</string>
+  <string name="chat_page_compress_blocked_generating">응답 생성 중에는 컨텍스트를 압축할 수 없습니다</string>
   <string name="chat_page_compress_checkpoint_hint">이 줄 위의 메시지는 더 이상 모델로 전송되지 않으며, 이 요약이 해당 메시지를 대체합니다. 전체 기록을 다시 보내려면 요약을 삭제하세요.</string>
   <string name="chat_page_compress_checkpoint_title">이전 메시지가 요약으로 압축됨</string>
   <string name="chat_page_compress_context">기록 압축</string>

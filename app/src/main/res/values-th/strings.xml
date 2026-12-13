@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">เลือกทั้งหมด</string>
   <string name="chat_page_select_messages_to_export">เลือกข้อความที่จะส่งออก</string>
   <string name="chat_page_select_model_first">กรุณาเลือกโมเดลก่อน</string>
-  <string name="chat_page_stop_generation_before_action">หยุดการสร้างก่อน แล้วจึง%1$sข้อความได้</string>
+  <string name="chat_page_stop_generation_before_action">ไม่สามารถ%1$sข้อความได้ระหว่างการสร้างคำตอบ</string>
   <string name="chat_page_today">วันนี้</string>
   <string name="chat_page_use_independent_conversation_settings">ใช้การตั้งค่าการสนทนาแยก</string>
   <string name="chat_page_use_independent_conversation_settings_help">เมื่อเปิดใช้งาน: โมเดลแชท ระดับการคิด ประเภทการค้นหา MCP พื้นที่ทำงาน ทักษะ การแทรกโหมด และสมุดเนื้อเรื่องของแต่ละการสนทนาจะไม่เปลี่ยนตามการเปลี่ยนแปลงของการตั้งค่าผู้ช่วย</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">คำสั่งเพิ่มเติม (ไม่บังคับ)</string>
   <string name="chat_page_compress_additional_prompt_hint">ระบุสิ่งที่ต้องการเก็บไว้หรือเน้นเป็นพิเศษ</string>
-  <string name="chat_page_compress_blocked_generating">หยุดการสร้างก่อนบีบอัดบริบท</string>
+  <string name="chat_page_compress_blocked_generating">ไม่สามารถบีบอัดบริบทได้ระหว่างการสร้างคำตอบ</string>
   <string name="chat_page_compress_checkpoint_hint">ข้อความที่อยู่เหนือเส้นนี้จะไม่ถูกส่งไปยังโมเดลอีกต่อไป บทสรุปนี้จะแทนที่ข้อความเหล่านั้น ลบบทสรุปเพื่อส่งประวัติทั้งหมดอีกครั้ง</string>
   <string name="chat_page_compress_checkpoint_title">ข้อความก่อนหน้าถูกบีบอัดเป็นบทสรุป</string>
   <string name="chat_page_compress_context">บีบอัดประวัติ</string>

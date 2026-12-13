@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">Select all</string>
   <string name="chat_page_select_messages_to_export">Select messages to export</string>
   <string name="chat_page_select_model_first">Please select a model first</string>
-  <string name="chat_page_stop_generation_before_action">Stop generating first, then you can %1$s messages</string>
+  <string name="chat_page_stop_generation_before_action">Cannot %1$s messages while generating a reply</string>
   <string name="chat_page_today">Today</string>
   <string name="chat_page_use_independent_conversation_settings">Use independent conversation settings</string>
   <string name="chat_page_use_independent_conversation_settings_help">When enabled: the chat model, reasoning level, search type, MCP, workspace, skills, mode injections, and lorebooks of each conversation will not change with changes to the assistant settings.</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">Additional Instructions (Optional)</string>
   <string name="chat_page_compress_additional_prompt_hint">Specify what to preserve or focus on</string>
-  <string name="chat_page_compress_blocked_generating">Stop the generation before compressing the context</string>
+  <string name="chat_page_compress_blocked_generating">Cannot compress the context while generating a reply</string>
   <string name="chat_page_compress_checkpoint_hint">Messages above this line are no longer sent to the model; this summary replaces them. Delete the summary to send the full history again.</string>
   <string name="chat_page_compress_checkpoint_title">Earlier messages compressed into a summary</string>
   <string name="chat_page_compress_context">Compress History</string>

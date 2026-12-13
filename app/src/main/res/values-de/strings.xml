@@ -175,7 +175,7 @@
   <string name="chat_page_select_all">Alle auswählen</string>
   <string name="chat_page_select_messages_to_export">Nachrichten zum Exportieren auswählen</string>
   <string name="chat_page_select_model_first">Bitte wähle zuerst ein Modell</string>
-  <string name="chat_page_stop_generation_before_action">Stoppe zuerst die Generierung, danach ist %1$s möglich</string>
+  <string name="chat_page_stop_generation_before_action">Während der Antwortgenerierung kannst du Nachrichten nicht %1$s</string>
   <string name="chat_page_today">Heute</string>
   <string name="chat_page_use_independent_conversation_settings">Unabhängige Unterhaltungseinstellungen verwenden</string>
   <string name="chat_page_use_independent_conversation_settings_help">Wenn aktiviert: Chat-Modell, Reasoning-Stufe, Suchtyp, MCP, Arbeitsbereich, Skills, Modus-Injektionen und Lorebooks jeder Unterhaltung ändern sich nicht mit den Einstellungen des Assistenten.</string>
@@ -436,7 +436,7 @@
   <!-- Chat history compression -->
   <string name="chat_page_compress_additional_prompt">Zusätzliche Anweisungen (optional)</string>
   <string name="chat_page_compress_additional_prompt_hint">Gib an, was erhalten bleiben oder im Fokus stehen soll</string>
-  <string name="chat_page_compress_blocked_generating">Stoppe die Generierung, bevor du den Kontext komprimierst</string>
+  <string name="chat_page_compress_blocked_generating">Während der Antwortgenerierung kannst du den Kontext nicht komprimieren</string>
   <string name="chat_page_compress_checkpoint_hint">Nachrichten oberhalb dieser Linie werden nicht mehr an das Modell gesendet; diese Zusammenfassung ersetzt sie. Lösche die Zusammenfassung, um den vollständigen Verlauf erneut zu senden.</string>
   <string name="chat_page_compress_checkpoint_title">Frühere Nachrichten zu einer Zusammenfassung komprimiert</string>
   <string name="chat_page_compress_context">Verlauf komprimieren</string>
