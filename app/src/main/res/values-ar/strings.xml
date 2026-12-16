@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">الواجهة والسمات وتفاعلات الدردشة وإعدادات عامة أخرى</string>
   <string name="setting_page_preferences_network_auto_retry">إعادة المحاولة التلقائية</string>
   <string name="setting_page_preferences_network_auto_retry_desc">إعادة محاولة طلبات النموذج حتى 3 مرات عند حدوث أخطاء الشبكة.</string>
+  <string name="setting_page_preferences_network_force_http1">فرض استخدام HTTP/1.1 (وضع التوافق)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">إرسال طلبات الشبكة باستخدام HTTP/1.1 بدلاً من HTTP/2</string>
   <string name="setting_page_preferences_network_proxy">الوكيل</string>
   <string name="setting_page_preferences_network_proxy_desc">يدعم عناوين URL لوكيل HTTP و SOCKS5. اتركه فارغًا لاستخدام إعدادات النظام.</string>
   <string name="setting_page_preferences_network_proxy_invalid">أدخل عنوان URL صالحًا للوكيل يتضمن مضيفًا ومنفذًا.</string>

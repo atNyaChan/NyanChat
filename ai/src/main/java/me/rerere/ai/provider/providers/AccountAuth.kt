@@ -17,9 +17,9 @@ internal typealias AccountHeaders = Request.Builder.(OAuthCredential) -> Unit
 
 private class AccountRequestTag(val setting: ProviderSetting.Account, val applyHeaders: AccountHeaders)
 
-/** 账号类提供商的 client：请求被 401 拒绝时刷新一次 token 再重试 */
-internal fun OkHttpClient.withAccountAuthenticator(credentials: AccountCredentialProvider): OkHttpClient =
-    newBuilder().authenticator(AccountTokenAuthenticator(credentials)).build()
+/** 给请求配置鉴权器：账号类请求被 401 拒绝时刷新一次 token 再重试 */
+fun OkHttpClient.Builder.withAccountAuthenticator(credentials: AccountCredentialProvider): OkHttpClient.Builder =
+    authenticator(AccountTokenAuthenticator(credentials))
 
 /**
  * 给账号类请求加上鉴权：先放自定义头，鉴权头后写，保证不会被覆盖；

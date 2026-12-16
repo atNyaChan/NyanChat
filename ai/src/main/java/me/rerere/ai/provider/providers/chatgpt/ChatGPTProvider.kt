@@ -25,7 +25,6 @@ import me.rerere.ai.provider.providers.configureAccountAuth
 import me.rerere.ai.provider.providers.openai.ResponseAPI
 import me.rerere.ai.provider.providers.openai.ResponseProviderCapabilities
 import me.rerere.ai.provider.providers.openai.ResponsesEndpoint
-import me.rerere.ai.provider.providers.withAccountAuthenticator
 import me.rerere.ai.ui.StreamChunk
 import me.rerere.ai.ui.StreamChunkHandler
 import me.rerere.ai.ui.UIMessage
@@ -68,11 +67,10 @@ internal val CODEX_CAPABILITIES = ResponseProviderCapabilities(
  * - 鉴权除了 Bearer token，还要带 `ChatGPT-Account-ID` 和 `originator`
  */
 class ChatGPTProvider(
-    client: OkHttpClient,
+    private val client: OkHttpClient,
     private val credentials: AccountCredentialProvider,
 ) : Provider<ProviderSetting.ChatGPT> {
-    private val client = client.withAccountAuthenticator(credentials)
-    private val responseAPI = ResponseAPI(this.client)
+    private val responseAPI = ResponseAPI(client)
 
     override suspend fun listModels(providerSetting: ProviderSetting.ChatGPT): List<Model> {
         val request = Request.Builder()

@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">界面、主题、聊天交互等常规设置</string>
   <string name="setting_page_preferences_network_auto_retry">自动重试</string>
   <string name="setting_page_preferences_network_auto_retry_desc">发生网络错误时自动重试模型请求，最多重试 3 次。</string>
+  <string name="setting_page_preferences_network_force_http1">强制使用 HTTP/1.1（兼容模式）</string>
+  <string name="setting_page_preferences_network_force_http1_desc">发送网络请求时使用 HTTP/1.1 而不是 HTTP/2</string>
   <string name="setting_page_preferences_network_proxy">代理</string>
   <string name="setting_page_preferences_network_proxy_desc">支持 HTTP 和 SOCKS5 代理 URL。留空以使用系统设置。</string>
   <string name="setting_page_preferences_network_proxy_invalid">请输入包含主机和端口的有效代理 URL。</string>

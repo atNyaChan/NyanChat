@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">Интерфейс, тема и общие настройки</string>
   <string name="setting_page_preferences_network_auto_retry">Автоповтор</string>
   <string name="setting_page_preferences_network_auto_retry_desc">Повторять запросы модели до 3 раз при сетевых ошибках.</string>
+  <string name="setting_page_preferences_network_force_http1">Принудительно использовать HTTP/1.1 (режим совместимости)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">Отправлять сетевые запросы по HTTP/1.1 вместо HTTP/2</string>
   <string name="setting_page_preferences_network_proxy">Прокси</string>
   <string name="setting_page_preferences_network_proxy_desc">Поддерживает HTTP и SOCKS5 прокси-URL. Оставьте пустым для использования системных настроек.</string>
   <string name="setting_page_preferences_network_proxy_invalid">Введите корректный URL прокси-сервера с хостом и портом.</string>

@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">UI、テーマ、全般設定</string>
   <string name="setting_page_preferences_network_auto_retry">自動再試行</string>
   <string name="setting_page_preferences_network_auto_retry_desc">ネットワークエラー時、モデルリクエストを最大3回再試行します。</string>
+  <string name="setting_page_preferences_network_force_http1">HTTP/1.1 を強制（互換モード）</string>
+  <string name="setting_page_preferences_network_force_http1_desc">ネットワークリクエストの送信時に HTTP/2 ではなく HTTP/1.1 を使用します</string>
   <string name="setting_page_preferences_network_proxy">プロキシ</string>
   <string name="setting_page_preferences_network_proxy_desc">HTTPおよびSOCKS5プロキシURLをサポートします。空白の場合はシステム設定を使用します。</string>
   <string name="setting_page_preferences_network_proxy_invalid">ホストとポートを含む有効なプロキシURLを入力してください。</string>

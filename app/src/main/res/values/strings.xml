@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">Interface, themes, chat interactions, and other general settings</string>
   <string name="setting_page_preferences_network_auto_retry">Automatic retry</string>
   <string name="setting_page_preferences_network_auto_retry_desc">Retry model requests up to 3 times when network errors occur.</string>
+  <string name="setting_page_preferences_network_force_http1">Force HTTP/1.1 (compatibility mode)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">Send network requests using HTTP/1.1 instead of HTTP/2</string>
   <string name="setting_page_preferences_network_proxy">Proxy</string>
   <string name="setting_page_preferences_network_proxy_desc">Supports HTTP and SOCKS5 proxy URLs. Leave blank to use system settings.</string>
   <string name="setting_page_preferences_network_proxy_invalid">Enter a valid proxy URL with a host and port.</string>

@@ -879,6 +879,20 @@ fun SettingPreferencesMorePage(vm: SettingVM = koinViewModel()) {
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_network_auto_retry_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_network_auto_retry)) },
                     )
+                    switchItem(
+                        checked = settings.networkSetting.forceHttp1,
+                        onCheckedChange = { enabled ->
+                            vm.updateSettings {
+                                it.copy(
+                                    networkSetting = it.networkSetting.copy(
+                                        forceHttp1 = enabled,
+                                    ),
+                                )
+                            }
+                        },
+                        supportingContent = { Text(stringResource(R.string.setting_page_preferences_network_force_http1_desc)) },
+                        headlineContent = { Text(stringResource(R.string.setting_page_preferences_network_force_http1)) },
+                    )
                     item(
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_network_user_agent)) },
                         supportingContent = {

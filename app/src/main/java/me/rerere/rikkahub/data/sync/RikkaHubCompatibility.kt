@@ -65,8 +65,12 @@ internal fun makeRikkaHubCompatible(settings: JsonElement): JsonElement {
         })
     }
 
+    val networkSetting = (compatibleRoot["networkSetting"] as? JsonObject)?.let { network ->
+        network - setOf("forceHttp1")
+    }
     val result = compatibleRoot.toMutableMap()
     displaySetting?.let { result["displaySetting"] = JsonObject(it) }
+    networkSetting?.let { result["networkSetting"] = JsonObject(it) }
     assistants?.let { result["assistants"] = it }
     // 上游的 BackupItem 没有 WORKSPACE
     for (configKey in listOf("webDavConfig", "s3Config", "uploadS3Config")) {

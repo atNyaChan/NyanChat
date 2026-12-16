@@ -25,7 +25,6 @@ import me.rerere.ai.provider.providers.configureAccountAuth
 import me.rerere.ai.provider.providers.openai.ResponseAPI
 import me.rerere.ai.provider.providers.openai.ResponseProviderCapabilities
 import me.rerere.ai.provider.providers.openai.ResponsesEndpoint
-import me.rerere.ai.provider.providers.withAccountAuthenticator
 import me.rerere.ai.ui.StreamChunk
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.util.fetchBody
@@ -87,11 +86,10 @@ private fun grokEffort(level: ReasoningLevel, modelId: String): String? {
  * - 额度查 Grok CLI 的 billing：旧的按周额度，或统一计费的按月额度
  */
 class GrokProvider(
-    client: OkHttpClient,
+    private val client: OkHttpClient,
     private val credentials: AccountCredentialProvider,
 ) : Provider<ProviderSetting.Grok> {
-    private val client = client.withAccountAuthenticator(credentials)
-    private val responseAPI = ResponseAPI(this.client)
+    private val responseAPI = ResponseAPI(client)
 
     override suspend fun listModels(providerSetting: ProviderSetting.Grok): List<Model> = coroutineScope {
         // 两个目录拿到一个就够用

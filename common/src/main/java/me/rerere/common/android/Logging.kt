@@ -28,6 +28,7 @@ sealed class LogEntry {
         override val tag: String,
         val url: String,
         val method: String,
+        val protocol: String? = null,
         val requestHeaders: Map<String, String> = emptyMap(),
         val requestBody: String? = null,
         val responseCode: Int? = null,

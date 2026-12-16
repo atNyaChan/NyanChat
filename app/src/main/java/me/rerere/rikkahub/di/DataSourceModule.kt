@@ -9,7 +9,9 @@ import io.ktor.http.HttpHeaders
 import io.pebbletemplates.pebble.PebbleEngine
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import me.rerere.ai.provider.AccountCredentialProvider
 import me.rerere.ai.provider.ProviderManager
+import me.rerere.ai.provider.providers.withAccountAuthenticator
 import me.rerere.common.http.AcceptLanguageBuilder
 import me.rerere.mediagen.provider.MediaGenerationManager
 import me.rerere.rikkahub.AppScope
@@ -31,6 +33,7 @@ import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.db.AppDatabaseFactory
 import me.rerere.rikkahub.data.db.fts.MessageFtsManager
 import me.rerere.rikkahub.data.remote.ModelsDevUpdater
+import me.rerere.rikkahub.data.remote.ProtocolSelectingOkHttpClient
 import me.rerere.rikkahub.data.remote.RemoteFileStore
 import me.rerere.rikkahub.data.remote.RikkaHubAPI
 import me.rerere.rikkahub.data.remote.SettingsProxyAuthenticator
@@ -41,17 +44,22 @@ import me.rerere.rikkahub.data.sync.S3Sync
 import me.rerere.rikkahub.data.sync.webdav.WebDavSync
 import me.rerere.rikkahub.service.memoryDreamKeepAlive
 import me.rerere.search.SearchService
+import okhttp3.ConnectionPool
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
 val dataSourceModule = module {
+    val providerAccountManagerRef = AtomicReference<ProviderAccountManager?>(null)
+
     single {
         SettingsStore(context = get(), scope = get(), filesManager = get())
     }
@@ -180,8 +188,11 @@ val dataSourceModule = module {
                 initialNetworkSetting.proxyPassword,
             )
         )
+        val appliedForceHttp1 = AtomicBoolean(initialNetworkSetting.forceHttp1)
+        val connectionPool = ConnectionPool()
         lateinit var client: OkHttpClient
-        client = OkHttpClient.Builder()
+        val baseClient = OkHttpClient.Builder()
+            .connectionPool(connectionPool)
             .proxySelector(SettingsProxySelector(settingsStore))
             .proxyAuthenticator(SettingsProxyAuthenticator(settingsStore))
             .connectTimeout(20, TimeUnit.SECONDS)
@@ -190,6 +201,10 @@ val dataSourceModule = module {
             .followSslRedirects(true)
             .followRedirects(true)
             .retryOnConnectionFailure(true)
+            .withAccountAuthenticator(AccountCredentialProvider { setting, rejectedAccessToken ->
+                providerAccountManagerRef.get()?.getCredential(setting, rejectedAccessToken)
+                    ?: error("ProviderAccountManager has not been initialized")
+            })
             .addInterceptor { chain ->
                 val networkSetting = settingsStore.settingsFlow.value.networkSetting
                 val currentProxySetting = Triple(
@@ -197,8 +212,11 @@ val dataSourceModule = module {
                     networkSetting.proxyUsername,
                     networkSetting.proxyPassword,
                 )
-                if (appliedProxySetting.getAndSet(currentProxySetting) != currentProxySetting) {
-                    client.connectionPool.evictAll()
+                val proxyChanged = appliedProxySetting.getAndSet(currentProxySetting) != currentProxySetting
+                val forceHttp1Changed =
+                    appliedForceHttp1.getAndSet(networkSetting.forceHttp1) != networkSetting.forceHttp1
+                if (proxyChanged || forceHttp1Changed) {
+                    connectionPool.evictAll()
                 }
 
                 val originalRequest = chain.request()
@@ -239,6 +257,14 @@ val dataSourceModule = module {
                 level = HttpLoggingInterceptor.Level.HEADERS
             })
             .build()
+        val http1Client = baseClient.newBuilder()
+            .protocols(listOf(Protocol.HTTP_1_1))
+            .build()
+        client = ProtocolSelectingOkHttpClient(
+            defaultClient = baseClient,
+            http1Client = http1Client,
+            forceHttp1 = { settingsStore.settingsFlow.value.networkSetting.forceHttp1 },
+        )
         client.also { SearchService.init(it, get()) }
     }
 
@@ -251,7 +277,7 @@ val dataSourceModule = module {
             settingsStore = get(),
             appScope = get(),
             client = get(),
-        )
+        ).also { providerAccountManagerRef.set(it) }
     }
 
     single {

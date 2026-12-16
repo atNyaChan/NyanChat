@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">UI, 테마 및 일반 설정</string>
   <string name="setting_page_preferences_network_auto_retry">자동 재시도</string>
   <string name="setting_page_preferences_network_auto_retry_desc">네트워크 오류 발생 시 모델 요청을 최대 3회 재시도합니다.</string>
+  <string name="setting_page_preferences_network_force_http1">HTTP/1.1 강제 사용(호환 모드)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">네트워크 요청 시 HTTP/2 대신 HTTP/1.1을 사용합니다</string>
   <string name="setting_page_preferences_network_proxy">프록시</string>
   <string name="setting_page_preferences_network_proxy_desc">HTTP 및 SOCKS5 프록시 URL을 지원합니다. 비워 두면 시스템 설정을 사용합니다.</string>
   <string name="setting_page_preferences_network_proxy_invalid">호스트와 포트가 있는 유효한 프록시 URL을 입력하세요.</string>

@@ -428,6 +428,15 @@ private fun RequestLogCard(log: LogEntry.RequestLog, onClick: () -> Unit) {
     }
 }
 
+private fun formatProtocol(protocol: String): String = when (protocol.lowercase(Locale.ROOT)) {
+    "http/1.0" -> "HTTP/1.0"
+    "http/1.1" -> "HTTP/1.1"
+    "h2", "http/2" -> "HTTP/2"
+    "h3", "http/3" -> "HTTP/3"
+    "spdy/3.1" -> "SPDY/3.1"
+    else -> protocol
+}
+
 @Composable
 private fun RequestLogDetail(log: LogEntry.RequestLog) {
     val dateFormat = remember { SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault()) }
@@ -462,6 +471,9 @@ private fun RequestLogDetail(log: LogEntry.RequestLog) {
                     DetailSection("Time", dateFormat.format(Date(log.timestamp)), codeFontFeatureSettings)
                     DetailSection("URL", log.url, codeFontFeatureSettings)
                     DetailSection("Method", log.method, codeFontFeatureSettings)
+                    log.protocol?.let { protocol ->
+                        DetailSection("Protocol", formatProtocol(protocol), codeFontFeatureSettings)
+                    }
                     log.responseCode?.let { code ->
                         DetailSection("Status Code", code.toString(), codeFontFeatureSettings)
                     }

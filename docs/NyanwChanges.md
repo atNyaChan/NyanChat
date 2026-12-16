@@ -281,6 +281,7 @@
 	- 适配屏幕圆角（默认：全部（读取值小于等于 28dp 时禁用）；可选：禁用、仅输入框、全部、直角；「直角」使已接入适配的组件统一使用 4dp，「禁用」回退 28dp；描述：让组件的圆角适配屏幕边缘。描述末尾会根据系统圆角 API 的读取结果动态追加：读取失败（返回 0）时追加「，当前无法读取屏幕圆角。」；读到非零值时追加「，当前读取到的值为 {xx} dp」，若该值小于等于 28dp 再继续追加「，小于等于 28dp，无法适配屏幕圆角」。默认值为「全部」；当读取失败或读取值小于等于 28dp 时按钮组不提供「全部」选项，且若当前存储值为「全部」会退回「禁用」）
 	- AMOLED 暗色模式（默认：关闭）
 	- 自动重试（默认：开启）
+	- 强制使用 HTTP/1.1（兼容模式）（默认：关闭；描述：发送网络请求时使用 HTTP/1.1 而不是 HTTP/2）
 	- User-Agent（文本框，占位符为 `NyanChat-Android/<版本>`；描述：设置请求时使用的 User Agent 头；输入框自动过滤 OkHttp 不允许的非 ASCII 与控制字符，历史设置里已存的非法字符会在读取设置时被清掉；留空时使用默认 `NyanChat-Android/<版本>`）
 	- 代理（列表项右侧使用箭头图标；描述：设置发送请求时使用的代理服务器；配置框内底部一行依次为「重置为默认」、「测试连接」、「确定」）
 - 「字体」分组
@@ -541,7 +542,7 @@
 - 导入完整备份后扫描消息数据库，把图片、文档、视频和音频记录里的附件 url 统一改写成相对 `filesDir` 的落盘路径（`upload/<sha256>`）。设置里的助手头像、聊天背景与用户头像在写入 DataStore 时同样折叠成相对路径。
 - 导入时按存档数据库版本与其容器格式处理附件：新 `.tar` 必须是 CAS schema（100 及以上），低于 100 的旧 TAR 直接报错；只有旧 ZIP 在版本低于 100 时才把旧的 `managed_files` 表转换成 `managed_files_cas`（一份 sha256 一行，使用记录写入 `usages` 并逐条保存旧文件名与展示名），并把消息/设置里 `upload/<uuid.ext>` 的名字按内容 sha256 改写；消息库里记录了真实文件名（目前文档附件才有）时优先用它作为该次使用的展示名。版本已是 100 及以上的存档直接用恢复后的 `managed_files_cas`，不迁移 `upload`。导入后删除旧 `managed_files` 表（带数据的转换始终在恢复阶段完成；App 自身禁止原地升级：运行路径不注册上游旧版本的迁移，启动读到小于 100 的上游旧库会直接报错，`Migration_30_31`、`Migration_31_32`、……、`Migration_35_105` 只在恢复旧 ZIP 的暂存库上执行）。旧表转 `managed_files_cas` 的整个转换（建表、改写消息 url、删旧表）在单个 SQLite 事务内完成，中途异常会整体回滚，不留下半转换的库。
 - 导入根据文件后缀识别新 `.tar` 与旧 `.zip`，旧 ZIP 备份仍可还原；还原时只读取单个 `rikka_hub.db`，不再合并旧 zip 的 `-wal`/`-shm` 旁路文件。
-- 本地导出额外提供旧 ZIP 兼容格式（移除 Fork 新增的模型价格、排序、显示（含 `detailedTokenUsage`、`enableTitleBarScrim`、`enableBoldHighlight`）、上下文缓存、回传思考、本地工具授权、中途思考、自定义字体字重与内置搜索字段；`chatFontFamily` 的 `outfit` 回落为 `serif`；`webDavConfig`/`s3Config`/`uploadS3Config` 的备份项去除 `WORKSPACE`；过滤官方版本无法反序列化的电池和定位本地工具；并标注「兼容 RikkaHub 3.4.0+」）。
+- 本地导出额外提供旧 ZIP 兼容格式（移除 Fork 新增的模型价格、排序、显示（含 `detailedTokenUsage`、`enableTitleBarScrim`、`enableBoldHighlight`）、上下文缓存、回传思考、本地工具授权、中途思考、自定义字体字重、内置搜索与强制使用 HTTP/1.1 的字段；`chatFontFamily` 的 `outfit` 回落为 `serif`；`webDavConfig`/`s3Config`/`uploadS3Config` 的备份项去除 `WORKSPACE`；过滤官方版本无法反序列化的电池和定位本地工具；并标注「兼容 RikkaHub 3.4.0+」）。
 - 兼容 ZIP 中 `rikka_hub.db` 与 `settings.json` 使用 deflate 5 级压缩，其余附件条目只储存（STORED）不压缩。
 - 兼容 ZIP 只包含名为 `upload` 的附件目录，里面是 `uuid.ext` 形式的真实文件：每份内容按各次消息使用记录（usages 的 `filename`）分别落一份副本，同一附件被使用几次就复制几份；被设置（助手头像/背景、用户头像）引用或完全未被消息引用的内容才用 `filenameBySha` 的基础名落一份。
 - 每条旧的 `managed_files` 行用该次使用的 `display_name`（缺失时退回 `filename`）作展示名。同时把数据库里的 `managed_files_cas` 转回旧 `managed_files` 表（`folder` 固定 `upload`、`relative_path` 用 `upload/<uuid.ext>`、`updated_at` 照抄 `created_at`）。
@@ -584,6 +585,7 @@
 - 请求和对应响应合并为同一个条目，记录双方 headers、正文、HTTP 状态和耗时。请求失败只记录单行错误摘要，不在请求日志页显示 Java 日志或异常堆栈。
 - 无请求记录时在页面中央显示灰色空状态提示。
 - 请求 Details、请求/响应 Headers/Body 均可一键复制并可折叠；Body 默认展开，Body 内的 JSON 树默认全部折叠。
+- 请求 Details 每一行依次为：`Time`、`URL`、`Method`、`Protocol`、`Status Code`、`Duration`。
 - 对 LLM 响应显示 Content，Content 顶部显示请求体中的模型 ID，并依次显示合并后的思考、正文和工具调用。思考、正文显示在含复制按钮的只读文本框中，工具用与请求 Body 格式一样的默认全部折叠的高亮 JSON 树显示。Content 顶部的「模型：」行中，模型 ID 使用主色高亮并保持等宽加粗字体。
 - Content 的思考/正文文本框内部右侧、复制键下方新增 Markdown 预览按钮，点击弹出标题为「预览 Markdown」的弹窗并按 Markdown 渲染原文。
 - 日志详情、请求/响应 headers 默认折叠，字号统一为 12sp（行高 16sp）。

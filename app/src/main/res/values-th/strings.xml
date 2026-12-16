@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">ธีม การแจ้งเตือน UI และการตั้งค่าทั่วไป</string>
   <string name="setting_page_preferences_network_auto_retry">ลองใหม่อัตโนมัติ</string>
   <string name="setting_page_preferences_network_auto_retry_desc">ลองส่งคำขอไปยังโมเดลซ้ำสูงสุด 3 ครั้งเมื่อเกิดข้อผิดพลาดของเครือข่าย</string>
+  <string name="setting_page_preferences_network_force_http1">บังคับใช้ HTTP/1.1 (โหมดความเข้ากันได้)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">ส่งคำขอผ่านเครือข่ายโดยใช้ HTTP/1.1 แทน HTTP/2</string>
   <string name="setting_page_preferences_network_proxy">พร็อกซี</string>
   <string name="setting_page_preferences_network_proxy_desc">รองรับ URL พร็อกซีแบบ HTTP และ SOCKS5 เว้นว่างไว้เพื่อใช้การตั้งค่าของระบบ</string>
   <string name="setting_page_preferences_network_proxy_invalid">กรอก URL พร็อกซีที่ถูกต้องซึ่งมีโฮสต์และพอร์ต</string>

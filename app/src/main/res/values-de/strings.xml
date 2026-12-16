@@ -1170,6 +1170,8 @@
   <string name="setting_page_preferences_desc">Oberfläche, Designs, Chat-Interaktionen und weitere allgemeine Einstellungen</string>
   <string name="setting_page_preferences_network_auto_retry">Automatische Wiederholung</string>
   <string name="setting_page_preferences_network_auto_retry_desc">Modellanfragen bei Netzwerkfehlern bis zu 3-mal wiederholen.</string>
+  <string name="setting_page_preferences_network_force_http1">HTTP/1.1 erzwingen (Kompatibilitätsmodus)</string>
+  <string name="setting_page_preferences_network_force_http1_desc">Netzwerkanfragen mit HTTP/1.1 statt HTTP/2 senden</string>
   <string name="setting_page_preferences_network_proxy">Proxy</string>
   <string name="setting_page_preferences_network_proxy_desc">Unterstützt HTTP- und SOCKS5-Proxy-URLs. Leer lassen, um die Systemeinstellungen zu verwenden.</string>
   <string name="setting_page_preferences_network_proxy_invalid">Gib eine gültige Proxy-URL mit Host und Port ein.</string>
